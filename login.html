@@ -62,7 +62,7 @@ img[src*="logo-redcrew-red"]{filter:brightness(1.7)}   /* 검은 바탕에서 �
 <body>
 <header class="bar"><div class="in">
   <a href="index.html" aria-label="첫 화면으로"><img src="logo-redcrew-red.webp" alt="REDCREW 로고"></a>
-  <a class="mini" href="join.html">회원가입</a>
+  <a class="mini" id="topJoin" href="join.html">회원가입</a>
 </div></header>
 
 <main class="wrap">
@@ -92,7 +92,8 @@ img[src*="logo-redcrew-red"]{filter:brightness(1.7)}   /* 검은 바탕에서 �
     <p class="notice" id="s_msg" role="status" hidden></p>
   </form>
 
-  <p class="below">아직 회원이 아니에요 → <a href="join.html">회원가입</a></p>
+  <p class="below" id="belowJoin">아직 회원이 아니에요 → <a href="join.html">회원가입</a></p>
+  <p class="below" id="belowMember" hidden>이미 로그인되어 있어요 → <a href="mypage.html">마이페이지</a></p>
 </main>
 <footer>© REDCREW · REtro Dance CREW · 상호: 루시드드림 Entertainment</footer>
 
@@ -111,6 +112,13 @@ img[src*="logo-redcrew-red"]{filter:brightness(1.7)}   /* 검은 바탕에서 �
   $('tabLogin').addEventListener('click',function(){ tab('login'); });
   $('tabSet').addEventListener('click',function(){ tab('set'); });
   if(location.hash==='#set') tab('set');
+  // (2026-12-10) 이미 로그인했으면 '회원가입' 대신 '마이페이지'를 보여요
+  (function(){
+    var a=null; try{ a=JSON.parse(localStorage.getItem(AUTH_KEY)||'null'); }catch(e){}
+    if(!(a && /^[0-9a-f]{64}$/.test(a.token||''))) return;
+    $('topJoin').textContent='마이페이지'; $('topJoin').href='mypage.html';
+    $('belowJoin').hidden=true; $('belowMember').hidden=false;
+  })();
 
   function post(body){
     return fetch(LOGIN.APPS_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(function(r){ return r.json(); });

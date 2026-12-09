@@ -94,6 +94,13 @@ img[src*="logo-redcrew-red"]{filter:brightness(1.7)}   /* 검은 바탕에서 �
   <h1>회원가입</h1>
   <p class="lead">수업 신청은 로그인한 회원만 할 수 있어요. 가입 → 수강권 입금 → 운영자가 입금 확인 후 횟수 넣기 → 로그인해서 수업 신청 순서예요. 이미 가입했다면 <a href="login.html" style="color:#fff">로그인</a>해 주세요.</p>
 
+  <!-- (2026-12-10) 이미 로그인한 상태로 들어오면 가입 양식 대신 이 안내를 보여요 -->
+  <div class="done" id="already" hidden>
+    <p><b>이미 회원으로 로그인되어 있어요.</b> 회원가입은 다시 하지 않아도 돼요.</p>
+    <div class="btns"><a class="btn" href="mypage.html">마이페이지</a><a class="btn ghost" href="index.html#recruit">모집 중인 클래스</a></div>
+    <p class="hint" style="margin-top:14px">다른 사람이 새로 가입해야 하면 <a href="#" id="alreadyOut" style="color:#fff">로그아웃하고 가입하기</a>를 눌러 주세요.</p>
+  </div>
+
   <form id="joinForm" novalidate>
     <div class="field"><label for="j_name">이름(별칭)<span class="req">필수</span></label>
       <div class="namerow"><input type="text" id="j_name" name="name" maxlength="30" autocomplete="nickname" aria-describedby="h_name"><button type="button" class="btn ghost small" id="j_namechk">중복 확인</button></div>
@@ -105,7 +112,7 @@ img[src*="logo-redcrew-red"]{filter:brightness(1.7)}   /* 검은 바탕에서 �
     <div class="field"><label for="j_pw">비밀번호<span class="req">필수</span></label><input type="password" id="j_pw" maxlength="64" autocomplete="new-password"><p class="hint">8자 이상, 영문과 숫자를 함께 넣어 주세요. 로그인할 때 연락처와 함께 써요.</p><p class="err" id="e_pw"></p></div>
     <div class="field"><label for="j_pw2">비밀번호 확인<span class="req">필수</span></label><input type="password" id="j_pw2" maxlength="64" autocomplete="new-password"><p class="err" id="e_pw2"></p></div>
     <div class="field"><label for="j_branch">주로 다닐 지점<span class="req">필수</span></label>
-      <select id="j_branch" name="branch"><option value="">지점을 골라 주세요</option><option>상봉</option><option>다산</option><option>의정부</option><option>일산백석</option></select><p class="err" id="e_branch"></p></div>
+      <select id="j_branch" name="branch"><option value="">지점을 골라 주세요</option><option value="상봉">서울동부</option><option>다산</option><option>의정부</option><option>일산백석</option></select><p class="err" id="e_branch"></p></div>
    <fieldset class="field"><legend>레트로 댄스 경험<span class="req">필수</span></legend>
       <div class="radios"><label><input type="radio" name="exp" value="처음">처음이에요</label><label><input type="radio" name="exp" value="조금">조금 해 봤어요</label><label><input type="radio" name="exp" value="많이">많이 해 봤어요</label></div><p class="err" id="e_exp"></p></fieldset>
     <div class="field"><label for="j_source">알게 된 경로<span class="opt">선택</span></label>
@@ -148,6 +155,14 @@ img[src*="logo-redcrew-red"]{filter:brightness(1.7)}   /* 검은 바탕에서 �
 <script>
 (function(){
   var $=function(id){ return document.getElementById(id); };
+  // (2026-12-10) 로그인한 채로 들어오면 가입 양식을 숨겨요
+  (function(){
+    var a=null; try{ a=JSON.parse(localStorage.getItem('redcrew_auth')||'null'); }catch(e){}
+    if(!(a && /^[0-9a-f]{64}$/.test(a.token||''))) return;
+    $('joinForm').hidden=true; $('already').hidden=false;
+    var lead=document.querySelector('.lead'); if(lead) lead.hidden=true;
+    $('alreadyOut').addEventListener('click',function(ev){ ev.preventDefault(); try{ localStorage.removeItem('redcrew_auth'); }catch(e){} $('already').hidden=true; $('joinForm').hidden=false; if(lead) lead.hidden=false; });
+  })();
   var chat=JSON.parse(JSON.stringify(JOIN.OPENCHAT)), region=JSON.parse(JSON.stringify(JOIN.BRANCH_REGION));
   if(JOIN.RETENTION) $('retention').textContent=JOIN.RETENTION;
   // 시트 '설정' 탭의 오픈채팅 주소가 있으면 그걸 써요
