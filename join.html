@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>회원가입 | REDCREW</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script>
+/* =====================================================================
+   회원가입 페이지 설정 (2026-12-02 E 파트).
+   APPS_SCRIPT_URL 은 index.html 맨 위 SITE.APPS_SCRIPT_URL 과 같은 주소를 넣어요.
+   (2026-12-03 F) 가입할 때 비밀번호를 만들고, 가입하면 바로 로그인돼요.
+   비밀번호는 시트에 원래 글자로 남지 않고 '소금$해시'로만 저장돼요.
+   가입하면 시트 '회원' 탭에 '가입신청'으로 들어가고, 대표가 입금 확인 후 '입금 확인·횟수 넣기'를 하면 승인돼요.
+   ===================================================================== */
+var JOIN = {
+  NAME_EN: "REDCREW",
+  LOGO_FILE: "logo-redcrew-red.webp",
+  APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbxQCpxHjKZMVh1lruMSeIwJUnsup-GS-bRCit7-ZmxwAlST2ZDQjvVGxI-Kd8xAHqPC/exec",          // 예: https://script.google.com/macros/s/AKfy.../exec  (비우면 '연결 전' 안내만 나와요)
+  RETENTION: "회원 탈퇴 시 지체 없이 삭제해요. 단, 계약·결제 기록은 5년, 불만·분쟁 처리 기록은 3년 동안 관련 법에 따라 보관해요.",   // 개인정보 보관 기간 (2026-12-04 대표)
+  OPENCHAT: { "서울동부": "", "다산": "", "의정부": "", "일산백석": "" },
+  BRANCH_REGION: { "상봉": "서울동부", "다산": "다산", "의정부": "의정부", "일산백석": "일산백석" }
+};
+</script>
+<style>
+:root{
+  --point:#9C1B26; --point-text:#FF8A91;
+  --bg:#000; --bg2:#0d0d0d; --bg3:#181818; --fg:#fff; --muted:#b9b9b9;
+  --line:rgba(255,255,255,.45); --line-soft:rgba(255,255,255,.18);
+  --head:"Anton","Oswald","Bebas Neue","Impact","Arial Narrow Bold","Malgun Gothic",sans-serif;
+  --body:"Pretendard","Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.75;word-break:keep-all}
+a{color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+[hidden]{display:none !important}
+.bar{position:sticky;top:0;z-index:5;background:rgba(0,0,0,.9);border-bottom:1px solid var(--line-soft)}
+.bar .in{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:760px;margin:0 auto;padding:8px 16px;min-height:56px}
+.bar img{height:64px;width:auto;display:block;margin:-10px 0}
+.mini{white-space:nowrap;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line);text-decoration:none;font-weight:700;font-size:14px}
+.mini:hover{background:#fff;color:#000}
+.wrap{max-width:760px;margin:0 auto;padding:40px 20px 80px}
+.eyebrow{font-family:var(--head);text-transform:uppercase;font-size:clamp(52px,15vw,96px);line-height:1;margin:0 0 10px}
+h1{font-size:clamp(18px,4.6vw,22px);padding-left:12px;border-left:4px solid var(--point);margin:0 0 18px}
+.lead{color:#e6e6e6;margin:0 0 22px}
+form,.done{border:1px solid var(--line);padding:22px;background:var(--bg2)}
+.field{margin:0 0 18px}
+.field label,.field legend{display:block;font-weight:800;margin-bottom:6px;padding:0}
+fieldset.field{border:0;padding:0;margin:0 0 18px;min-width:0}
+.req{display:inline-block;font-size:12px;background:var(--point);color:#fff;padding:0 8px;margin-left:6px;line-height:1.6}
+.opt{display:inline-block;font-size:12px;border:1px solid var(--line);padding:0 8px;margin-left:6px;line-height:1.6;color:var(--muted)}
+input[type=text],input[type=tel],input[type=password],select{width:100%;font:inherit;padding:12px 14px;background:#000;color:#fff;border:1px solid var(--line);border-radius:0;min-height:48px}
+.radios{display:flex;gap:10px;flex-wrap:wrap}
+.radios label{display:inline-flex;align-items:center;gap:6px;font-weight:700;margin:0;border:1px solid var(--line);padding:8px 16px;cursor:pointer;background:#000;min-height:44px}
+.radios input{accent-color:#fff;width:18px;height:18px;margin:0}
+.radios label:has(input:checked){background:var(--point);border-color:#fff}
+.hint{font-size:14px;color:var(--muted);margin:4px 0 0}
+.err{color:var(--point-text);font-weight:700;font-size:14px;margin:6px 0 0}
+.err:empty{display:none}
+.box{border:1px dashed var(--line);padding:14px 16px;margin:6px 0 12px;font-size:15px;background:#000}
+.box dl{display:grid;grid-template-columns:7em 1fr;gap:6px 10px;margin:0}
+.box dt{font-weight:800;color:var(--muted)}
+.box dd{margin:0}
+.consent{display:flex;gap:10px;align-items:flex-start;font-weight:800;margin:10px 0}
+.consent input{width:22px;height:22px;margin-top:4px;accent-color:#fff;flex:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.btn{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:800;font-size:17px;min-height:52px;padding:0 26px;border:1px solid var(--point);background:var(--point);color:#fff;cursor:pointer;text-decoration:none}
+.btn:hover{background:#fff;color:#000;border-color:#fff}
+.btn.ghost{background:transparent;border-color:var(--line)}
+.btn[disabled]{cursor:not-allowed;background:#2a2a2a;color:#d0d0d0;border-color:#555}
+.notice{border:1px solid var(--line);padding:12px 14px;margin:14px 0 0;font-weight:700}
+.notice.error{border-color:var(--point-text);color:var(--point-text)}
+.ph{display:inline-block;min-width:2.2em;padding:0 .35em;border:1px dashed #fff;background:var(--bg3);font-weight:700;text-align:center}
+.namerow{display:flex;gap:8px}
+.namerow input{flex:1;min-width:0}
+.btn.small{min-height:48px;font-size:15px;padding:0 16px;flex:none}
+.notice.ok{border-color:#7fd38a;color:#a9f0b2}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+footer{border-top:1px solid var(--line-soft);padding:24px 20px;text-align:center;color:var(--muted);font-size:14px}
+img[src*="logo-redcrew-red"]{filter:brightness(1.7)}   /* 검은 바탕에서 어두운 빨강이 묻히지 않게 조금 밝게 */
+</style>
+</head>
+<body>
+<header class="bar"><div class="in">
+  <a href="index.html" aria-label="첫 화면으로"><img id="logo" src="logo-redcrew-red.webp" alt="REDCREW 로고"></a>
+  <a class="mini" href="index.html">← 사이트로</a>
+</div></header>
+
+<main class="wrap">
+  <p class="eyebrow">JOIN</p>
+  <h1>회원가입</h1>
+  <p class="lead">수업 신청은 로그인한 회원만 할 수 있어요. 가입 → 수강권 입금 → 운영자가 입금 확인 후 횟수 넣기 → 로그인해서 수업 신청 순서예요. 이미 가입했다면 <a href="login.html" style="color:#fff">로그인</a>해 주세요.</p>
+
+  <form id="joinForm" novalidate>
+    <div class="field"><label for="j_name">이름(별칭)<span class="req">필수</span></label>
+      <div class="namerow"><input type="text" id="j_name" name="name" maxlength="30" autocomplete="nickname" aria-describedby="h_name"><button type="button" class="btn ghost small" id="j_namechk">중복 확인</button></div>
+      <p class="hint" id="h_name">본명으로 가입해도 되고 별칭으로 가입해도 돼요. 다만 <b>오픈채팅방 닉네임과 입금하실 때 입금자명은 여기 적은 이름과 똑같이</b> 써 주세요. 운영자가 이 이름으로 입금과 출석을 확인해요.</p>
+      <p class="notice" id="j_namemsg" role="status" hidden></p>
+      <p class="err" id="e_name"></p></div>
+    <div class="field"><label for="j_phone">연락처(휴대폰)<span class="req">필수</span></label><input type="tel" id="j_phone" name="phone" maxlength="20" placeholder="010-1234-5678" autocomplete="tel"><p class="hint"><b>모든 수업 안내는 카카오톡과 문자로 드려요.</b> 꼭 연락받을 수 있는 번호를 적어 주세요. 한 번호로 한 번만 가입할 수 있어요.</p><p class="err" id="e_phone"></p></div>
+    <div class="field"><label for="j_phone2">연락처 확인<span class="req">필수</span></label><input type="tel" id="j_phone2" maxlength="20" placeholder="위와 같은 번호를 한 번 더" autocomplete="off"><p class="err" id="e_phone2"></p></div>
+    <div class="field"><label for="j_pw">비밀번호<span class="req">필수</span></label><input type="password" id="j_pw" maxlength="64" autocomplete="new-password"><p class="hint">8자 이상, 영문과 숫자를 함께 넣어 주세요. 로그인할 때 연락처와 함께 써요.</p><p class="err" id="e_pw"></p></div>
+    <div class="field"><label for="j_pw2">비밀번호 확인<span class="req">필수</span></label><input type="password" id="j_pw2" maxlength="64" autocomplete="new-password"><p class="err" id="e_pw2"></p></div>
+    <div class="field"><label for="j_branch">주로 다닐 지점<span class="req">필수</span></label>
+      <select id="j_branch" name="branch"><option value="">지점을 골라 주세요</option><option>상봉</option><option>다산</option><option>의정부</option><option>일산백석</option></select><p class="err" id="e_branch"></p></div>
+   <fieldset class="field"><legend>레트로 댄스 경험<span class="req">필수</span></legend>
+      <div class="radios"><label><input type="radio" name="exp" value="처음">처음이에요</label><label><input type="radio" name="exp" value="조금">조금 해 봤어요</label><label><input type="radio" name="exp" value="많이">많이 해 봤어요</label></div><p class="err" id="e_exp"></p></fieldset>
+    <div class="field"><label for="j_source">알게 된 경로<span class="opt">선택</span></label>
+      <select id="j_source" name="source"><option value="">선택 안 함</option><option>인스타그램</option><option>네이버 검색</option><option>지인 소개</option><option>오픈채팅</option><option>간판·전단지</option><option>기타</option></select></div>
+
+    <div class="box" aria-label="개인정보 수집·이용 안내">
+      <p style="margin:0 0 8px;font-weight:800">개인정보 수집·이용 안내</p>
+      <dl>
+        <dt>수집 항목</dt><dd>이름, 연락처, 비밀번호(알아볼 수 없게 바꿔 저장), 주 지점, 레트로 댄스 경험, 알게 된 경로(선택)</dd>
+        <dt>이용 목적</dt><dd>회원 확인·로그인, 수강권·출석 관리, 수업 신청, 수업 안내 연락</dd>
+        <dt>보관 기간</dt><dd id="retention"><span class="ph">[ ]</span></dd>
+        <dt>거부 권리</dt><dd>동의하지 않을 수 있어요. 다만 동의하지 않으면 회원가입과 수업 신청을 할 수 없어요.</dd>
+      </dl>
+    </div>
+    <label class="consent"><input type="checkbox" id="j_consent">개인정보 수집·이용에 동의해요 (필수)</label><p class="err" id="e_consent"></p>
+
+    <div class="box" aria-label="수강권·환불 규정">
+      <p style="margin:0 0 6px;font-weight:800">수강권·환불 규정</p>
+      <p style="margin:0">1회권·4회권은 첫 수업에 참여한 날부터 2개월, 10회권은 3개월 안에 사용해요. <b>4회·10회는 이용 횟수이며 신청 인원이 아닙니다.</b> 수업일 기준 3일 전까지 취소하면 100% 환불(횟수 차감 없음), 수업 2일 전부터는 환불 불가·횟수 차감이에요. <b>4회권과 10회권은 중간 환불이 어렵습니다.</b></p>
+    </div>
+    <label class="consent"><input type="checkbox" id="j_refund">수강권·환불 규정을 확인했어요 (필수)</label><p class="err" id="e_refund"></p>
+    <label class="consent" style="font-weight:700"><input type="checkbox" id="j_marketing">새 클래스·파티 소식을 문자로 받을게요 (선택)</label>
+
+    <div class="hp" aria-hidden="true"><label for="j_web">홈페이지 (비워 두세요)</label><input type="text" id="j_web" tabindex="-1" autocomplete="off"></div>
+    <div class="btns"><button type="submit" class="btn" id="j_submit">가입 신청 보내기</button><a class="btn ghost" href="login.html">이미 회원이에요(로그인)</a></div>
+    <p class="notice" id="j_notice" hidden role="status"></p>
+  </form>
+
+  <div class="done" id="joinDone" hidden tabindex="-1">
+    <p class="eyebrow" style="font-size:clamp(40px,11vw,64px)">WELCOME</p>
+    <h1>가입 신청이 접수됐어요</h1>
+    <p>가입과 함께 로그인됐어요. <b>다음 단계: 수강권 금액을 입금해 주세요.</b> 운영자가 입금을 확인하고 횟수를 넣어 드리면 바로 수업 신청을 할 수 있어요. 모든 수업 안내는 가입하신 연락처로 <b>카카오톡과 문자</b>로 드려요.</p>
+    <p id="payWrap" class="box" style="margin:10px 0">입금 안내: <b id="payInfo">카카오뱅크 7942-37-80852 (예금주 김상훈)</b><br><span style="font-size:14px">수강권: 1회권·4회권(첫 수업일부터 2개월), 10회권(3개월). 입금자명은 <b id="doneName"></b> (가입한 이름) 그대로 해 주세요.</span></p>
+    <p id="doneChatWrap">주로 다닐 지역의 오픈채팅방에 들어와 주세요. 공지·취소 자리·새 클래스 소식을 알려 드려요. <b>오픈채팅방 닉네임도 가입한 이름으로 맞춰 주세요.</b></p>
+    <div class="btns"><a class="btn" id="doneChat" href="#" target="_blank" rel="noopener">오픈채팅방 들어가기</a><a class="btn ghost" href="index.html#pass">수강권 안내 보기</a><a class="btn ghost" href="index.html#recruit">모집 중인 클래스</a></div>
+  </div>
+</main>
+<footer>© REDCREW · REtro Dance CREW · 상호: 루시드드림 Entertainment</footer>
+
+<script>
+(function(){
+  var $=function(id){ return document.getElementById(id); };
+  var chat=JSON.parse(JSON.stringify(JOIN.OPENCHAT)), region=JSON.parse(JSON.stringify(JOIN.BRANCH_REGION));
+  if(JOIN.RETENTION) $('retention').textContent=JOIN.RETENTION;
+  // 시트 '설정' 탭의 오픈채팅 주소가 있으면 그걸 써요
+  if(JOIN.APPS_SCRIPT_URL){
+    fetch(JOIN.APPS_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'public_classes'})})
+      .then(function(r){ return r.json(); }).then(function(j){ if(j&&j.ok){ if(typeof j.payInfo==='string'&&j.payInfo) $('payInfo').textContent=j.payInfo; if(j.chat) Object.keys(j.chat).forEach(function(k){ if(j.chat[k]) chat[k]=j.chat[k]; }); if(j.branchRegion) Object.keys(j.branchRegion).forEach(function(k){ if(j.branchRegion[k]) region[k]=j.branchRegion[k]; }); } }).catch(function(){});
+  }
+  function setErr(k,t){ $('e_'+k).textContent=t||''; }
+  function notice(t,err){ var n=$('j_notice'); n.textContent=t; n.className='notice'+(err?' error':''); n.hidden=false; }
+  var sending=false;
+  /* (J) 이름(별칭) 중복 확인. 확인한 뒤 이름을 바꾸면 다시 확인해야 해요(서버도 가입할 때 한 번 더 막아요) */
+  var checkedName='';
+  function nameKey(s){ return String(s).replace(/\s+/g,'').toLowerCase(); }
+  function nameMsg(t,kind){ var n=$('j_namemsg'); n.textContent=t; n.className='notice'+(kind==='ok'?' ok':kind==='err'?' error':''); n.hidden=!t; }
+  $('j_name').addEventListener('input',function(){ if(nameKey($('j_name').value)!==checkedName){ checkedName=''; nameMsg($('j_name').value.trim()?'이름을 바꿨으면 \'중복 확인\'을 눌러 주세요.':'',''); } });
+  $('j_namechk').addEventListener('click',function(){
+    var nm=$('j_name').value.trim();
+    if(!nm){ nameMsg('이름(별칭)을 먼저 적어 주세요.','err'); $('j_name').focus(); return; }
+    if(/[<>]/.test(nm)){ nameMsg('이름에 < > 는 쓸 수 없어요.','err'); return; }
+    if(!JOIN.APPS_SCRIPT_URL){ checkedName=nameKey(nm); nameMsg('시험 화면이에요. 연결하면 실제 회원 이름과 겹치는지 확인해요.',''); return; }
+    var b=$('j_namechk'); b.disabled=true; b.textContent='확인 중...';
+    fetch(JOIN.APPS_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'check_name',name:nm})})
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        if(j && j.ok && j.available){ checkedName=nameKey(nm); nameMsg("'"+nm+"'은(는) 쓸 수 있는 이름이에요.",'ok'); setErr('name'); }
+        else if(j && j.ok){ checkedName=''; nameMsg("'"+nm+"'은(는) 이미 쓰고 있는 이름이에요. 다른 이름(별칭)으로 정해 주세요. 예) "+nm+"2, "+nm+"_상봉",'err'); }
+        else nameMsg((j&&j.message)||'확인하지 못했어요. 잠시 후 다시 해 주세요.','err');
+      })
+      .catch(function(){ nameMsg('연결에 실패했어요. 잠시 후 다시 해 주세요.','err'); })
+      .then(function(){ b.disabled=false; b.textContent='중복 확인'; });
+  });
+  $('joinForm').addEventListener('submit',function(ev){
+    ev.preventDefault(); if(sending) return;
+    var first=null; function bad(k,t,elm){ setErr(k,t); if(!first) first=elm; }
+    var name=$('j_name').value.trim(); if(!name) bad('name','이름(별칭)을 적어 주세요.',$('j_name')); else if(/[<>]/.test(name)) bad('name','이름에 쓸 수 없는 글자가 있어요.',$('j_name'));
+    else if(checkedName!==nameKey(name)) bad('name','이름 옆의 \'중복 확인\'을 먼저 눌러 주세요.',$('j_namechk')); else setErr('name');
+    var raw=$('j_phone').value.trim(), dg=raw.replace(/\D/g,''), phone='';
+    if(!raw) bad('phone','연락처를 적어 주세요.',$('j_phone'));
+    else if(!/^[0-9\s-]+$/.test(raw) || !/^01[016789]\d{7,8}$/.test(dg)) bad('phone','휴대폰 번호 형식으로 적어 주세요. 예) 010-1234-5678',$('j_phone'));
+    else { phone=dg.slice(0,3)+'-'+dg.slice(3,dg.length-4)+'-'+dg.slice(-4); setErr('phone'); }
+    // 연락처 확인: 하이픈·띄어쓰기는 빼고 숫자만 비교해요
+    var dg2=$('j_phone2').value.replace(/\D/g,'');
+    if(!dg2) bad('phone2','연락처를 한 번 더 적어 주세요.',$('j_phone2'));
+    else if(dg2!==dg) bad('phone2','위에 적은 연락처와 달라요. 다시 확인해 주세요.',$('j_phone2')); else setErr('phone2');
+    var pw=$('j_pw').value, pw2=$('j_pw2').value;
+    if(pw.length<8||pw.length>64) bad('pw','비밀번호는 8~64자로 만들어 주세요.',$('j_pw')); else if(!/[A-Za-z]/.test(pw)||!/\d/.test(pw)) bad('pw','영문과 숫자를 함께 넣어 주세요.',$('j_pw')); else setErr('pw');
+    if(pw2!==pw) bad('pw2','비밀번호가 서로 달라요.',$('j_pw2')); else setErr('pw2');
+    var branch=$('j_branch').value; if(!branch) bad('branch','주로 다닐 지점을 골라 주세요.',$('j_branch')); else setErr('branch');
+   var expEl=document.querySelector('input[name=exp]:checked'); if(!expEl) bad('exp','레트로 댄스 경험을 골라 주세요.',document.querySelector('input[name=exp]')); else setErr('exp');
+    if(!$('j_consent').checked) bad('consent','개인정보 수집·이용에 동의해야 가입할 수 있어요.',$('j_consent')); else setErr('consent');
+    if(!$('j_refund').checked) bad('refund','수강권·환불 규정을 확인하고 체크해 주세요.',$('j_refund')); else setErr('refund');
+    if(first){ first.focus(); return; }
+    if(!JOIN.APPS_SCRIPT_URL){ notice('아직 가입 접수 연결 전이에요. (시험용 화면) 입력 검사까지만 됐고, 내용은 어디로도 전송되지 않았어요.',false); return; }
+    sending=true; var b=$('j_submit'); b.disabled=true; b.textContent='보내는 중...';
+    var payload={action:'join',name:name,phone:phone,branch:branch,exp:expEl.value,source:$('j_source').value,consent:true,refundAgree:true,marketing:$('j_marketing').checked,website:$('j_web').value,password:pw};
+    fetch(JOIN.APPS_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)})
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        sending=false; b.disabled=false; b.textContent='가입 신청 보내기';
+        if(!j||!j.ok){ notice((j&&j.message)||'보내지 못했어요. 잠시 후 다시 시도해 주세요.',true); if(j&&j.error==='exists') $('j_phone').focus(); if(j&&j.error==='name_taken'){ checkedName=''; nameMsg(j.message,'err'); $('j_name').focus(); } return; }
+        $('doneName').textContent=j.name||name;
+        $('j_pw').value=''; $('j_pw2').value='';
+        if(j.token && /^[0-9a-f]{64}$/.test(j.token)){ try{ localStorage.setItem('redcrew_auth',JSON.stringify({token:j.token,name:j.name||name})); }catch(e){} }
+        var rg=region[branch]||'', url=chat[rg]||'';
+        var a=$('doneChat'); a.textContent=(rg?rg+' ':'')+'오픈채팅방 들어가기'+(url?'':' · 준비 중');
+        if(url && /^https:\/\/open\.kakao\.com\//i.test(url)){ a.href=url; a.removeAttribute('aria-disabled'); } else { a.removeAttribute('href'); a.setAttribute('aria-disabled','true'); a.classList.add('ghost'); }
+        $('joinForm').hidden=true; $('joinDone').hidden=false; $('joinDone').focus(); window.scrollTo(0,0);
+      })
+      .catch(function(){ sending=false; b.disabled=false; b.textContent='가입 신청 보내기'; notice('연결에 실패했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.',true); });
+  });
+})();
+</script>
+</body>
+</html>

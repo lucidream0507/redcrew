@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>마이페이지 | REDCREW</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script>
+/* =====================================================================
+   마이페이지 (2026-12-03 L). 로그인한 회원 본인 정보만 보여요.
+   APPS_SCRIPT_URL 은 index.html 맨 위 SITE.APPS_SCRIPT_URL 과 같은 주소를 넣어요.
+   (비우면 시험용 예시 화면이 보여요)
+   ===================================================================== */
+var MY = {
+  APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbxQCpxHjKZMVh1lruMSeIwJUnsup-GS-bRCit7-ZmxwAlST2ZDQjvVGxI-Kd8xAHqPC/exec"
+};
+</script>
+<style>
+:root{
+  --point:#9C1B26; --point-text:#FF8A91;
+  --bg:#000; --bg2:#0d0d0d; --bg3:#181818; --fg:#fff; --muted:#b9b9b9;
+  --line:rgba(255,255,255,.45); --line-soft:rgba(255,255,255,.18);
+  --head:"Anton","Oswald","Bebas Neue","Impact","Arial Narrow Bold","Malgun Gothic",sans-serif;
+  --body:"Pretendard","Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.7;word-break:keep-all}
+a{color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+[hidden]{display:none !important}
+.bar{position:sticky;top:0;z-index:5;background:rgba(0,0,0,.92);border-bottom:1px solid var(--line-soft)}
+.bar .in{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:880px;margin:0 auto;padding:8px 16px;min-height:56px}
+.bar img{height:64px;width:auto;display:block;margin:-10px 0}
+.mini{white-space:nowrap;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line);text-decoration:none;font-weight:700;font-size:14px;background:transparent;color:#fff;font-family:inherit;cursor:pointer}
+.mini:hover{background:#fff;color:#000}
+.wrap{max-width:880px;margin:0 auto;padding:36px 18px 80px}
+.eyebrow{font-family:var(--head);text-transform:uppercase;font-size:clamp(52px,14vw,96px);line-height:1;margin:0 0 10px}
+h1{font-size:clamp(18px,4.6vw,22px);padding-left:12px;border-left:4px solid var(--point);margin:0 0 18px}
+h2{font-size:19px;margin:0 0 10px;padding-left:10px;border-left:4px solid var(--point)}
+.card{border:1px solid var(--line);background:var(--bg2);padding:18px;margin:0 0 16px}
+.grid{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+.big{font-size:30px;font-weight:900;margin:0}
+.muted{color:var(--muted);font-size:14px}
+.bar2{height:10px;background:#333;margin:4px 0 10px}
+.bar2 i{display:block;height:100%;background:var(--point)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid var(--line-soft);padding:7px 6px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:700;white-space:nowrap}
+.tw{overflow-x:auto}
+.chip{display:inline-block;padding:0 8px;border:1px solid var(--line);font-size:13px;font-weight:700}
+.chip.ok{border-color:#7fd38a;color:#a9f0b2}
+.chip.warn{border-color:var(--point-text);color:var(--point-text)}
+.btn{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:800;min-height:48px;padding:0 20px;border:1px solid var(--point);background:var(--point);color:#fff;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;border-color:var(--line)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.notice{border:1px solid var(--line);padding:12px 14px;margin:0 0 16px;font-weight:700}
+.notice.error{border-color:var(--point-text);color:var(--point-text)}
+.ph{display:inline-block;min-width:2.2em;padding:0 .35em;border:1px dashed #fff;background:var(--bg3);font-weight:700;text-align:center}
+.empty{color:var(--muted);font-size:14px;margin:4px 0}
+footer{border-top:1px solid var(--line-soft);padding:24px 20px;text-align:center;color:var(--muted);font-size:14px}
+/* 신청·신청취소 팝업 */
+dialog.ask{width:min(440px,calc(100vw - 32px));border:1px solid #fff;background:#111;color:#fff;padding:22px}
+dialog.ask::backdrop{background:rgba(0,0,0,.75)}
+dialog.ask h3{margin:0 0 10px;font-size:20px}
+dialog.ask p{margin:0 0 14px;white-space:pre-line;line-height:1.6}
+dialog.ask .askbtns{display:flex;flex-wrap:wrap;gap:10px}
+dialog.ask .askbtns .btn{margin:0}
+img[src*="logo-redcrew-red"]{filter:brightness(1.7)}   /* 검은 바탕에서 어두운 빨강이 묻히지 않게 조금 밝게 */
+</style>
+</head>
+<body>
+<header class="bar"><div class="in">
+  <a href="index.html" aria-label="첫 화면으로"><img src="logo-redcrew-red.webp" alt="REDCREW 로고"></a>
+  <div style="display:flex;gap:8px"><a class="mini" href="index.html#recruit">수업 신청</a><button type="button" class="mini" id="logoutBtn">로그아웃</button></div>
+</div></header>
+
+<main class="wrap">
+  <p class="eyebrow">MY PAGE</p>
+  <h1 id="hello">마이페이지</h1>
+  <p class="notice" id="msg" role="status" hidden></p>
+
+  <div id="content" hidden>
+    <div class="grid">
+      <section class="card" aria-labelledby="t_grade">
+        <h2 id="t_grade">내 등급</h2>
+        <p class="big" id="gName"></p>
+        <p class="muted" id="gBenefit"></p>
+        <div id="gNext"></div>
+        <p class="muted" style="margin:8px 0 0">조건을 모두 채우면 자동으로 올라가요. 후기는 로그인하고 띄어쓰기 빼고 50자 이상 쓴 글이 인정돼요. <a href="index.html#grade">등급 안내</a></p>
+      </section>
+      <section class="card" aria-labelledby="t_credit">
+        <h2 id="t_credit">남은 횟수 · 사용 기한</h2>
+        <p class="big" id="cAvail"></p>
+        <p style="margin:4px 0 0;font-weight:800" id="cUntil"></p>
+        <p class="muted" id="cDetail"></p>
+        <div class="btns"><a class="btn" href="index.html#recruit">수업 신청하러 가기</a></div>
+      </section>
+    </div>
+
+    <section class="card" aria-labelledby="t_att"><h2 id="t_att">참석·차감 기록</h2>
+      <p class="muted" id="attSum" style="margin:0 0 6px"></p>
+      <div class="tw"><table><thead><tr><th>수업일</th><th>클래스</th><th>지점</th><th>구분</th><th>차감</th></tr></thead><tbody id="attBody"></tbody></table></div>
+      <p class="empty" id="attEmpty" hidden>아직 기록이 없어요.</p>
+    </section>
+
+    <section class="card" aria-labelledby="t_me">
+      <h2 id="t_me">내 정보</h2>
+      <div class="tw"><table><tbody id="meBody"></tbody></table></div>
+      <p class="muted" style="margin:8px 0 0">모든 수업 안내는 이 연락처로 카카오톡과 문자로 드려요. 정보를 바꾸려면 오픈채팅이나 문의로 알려 주세요.</p>
+      <div class="btns" id="chatBtns"></div>
+      <div class="btns"><button type="button" class="btn ghost" id="leaveBtn">회원탈퇴</button></div>
+    </section>
+
+    <section class="card" aria-labelledby="t_pass"><h2 id="t_pass">내 수강권 내역</h2>
+      <div class="tw"><table><thead><tr><th>수강권</th><th>입금일</th><th>첫 수업일</th><th>사용 기한</th><th>남은/총</th><th>상태</th></tr></thead><tbody id="passBody"></tbody></table></div>
+      <p class="empty" id="passEmpty" hidden>아직 수강권이 없어요. 입금하시면 운영자가 확인 후 넣어 드려요. 입금 계좌: <b id="payInfo"></b></p>
+      <p class="muted" style="margin:6px 0 0">1회권·4회권은 첫 수업에 참여한 날부터 2개월, 10회권은 3개월 안에 사용해요. 4회·10회는 이용 횟수이며 신청 인원이 아닙니다. 4회권과 10회권은 중간 환불이 어렵습니다.</p>
+    </section>
+
+    <section class="card" aria-labelledby="t_app"><h2 id="t_app">신청한 수업</h2>
+      <div class="tw"><table><thead><tr><th>신청일</th><th>클래스</th><th>일정·장소</th><th>시작</th><th>상태</th><th>취소</th></tr></thead><tbody id="appBody"></tbody></table></div>
+      <p class="empty" id="appEmpty" hidden>아직 신청한 수업이 없어요.</p>
+      <p class="muted" style="margin:6px 0 0">'신청취소'를 누르면 취소돼요. 수업일 기준 3일 전까지는 차감 없이 취소돼요. 2일 전이 되면 횟수가 자동으로 차감되고, 취소해도 돌려받을 수 없어요. 정원이 찬 수업은 '대기'로 보이고, 자리가 나면 순서대로 '확정'으로 바뀌어요.</p>
+    </section>
+
+
+    <div class="grid">
+      <section class="card" aria-labelledby="t_rv"><h2 id="t_rv">내 후기</h2>
+        <div class="tw"><table><thead><tr><th>날짜</th><th>내용</th><th>공개</th><th>등급 인정</th></tr></thead><tbody id="rvBody"></tbody></table></div>
+        <p class="empty" id="rvEmpty" hidden>아직 쓴 후기가 없어요.</p>
+        <div class="btns"><a class="btn ghost" href="index.html#review">후기 쓰러 가기</a></div>
+      </section>
+      <section class="card" aria-labelledby="t_ev"><h2 id="t_ev">행사 참여 · 등급 변경</h2>
+        <div class="tw"><table><thead><tr><th>날짜</th><th>내용</th></tr></thead><tbody id="evBody"></tbody></table></div>
+        <p class="empty" id="evEmpty" hidden>아직 기록이 없어요.</p>
+      </section>
+    </div>
+  </div>
+
+  <div id="needLogin" hidden class="card">
+    <p style="margin:0 0 10px"><b>로그인이 필요해요.</b> 마이페이지는 로그인한 회원만 볼 수 있어요.</p>
+    <div class="btns"><a class="btn" href="login.html?next=my">로그인</a><a class="btn ghost" href="join.html">회원가입</a></div>
+  </div>
+</main>
+<dialog class="ask" id="ask" aria-labelledby="askTitle"><h3 id="askTitle"></h3><p id="askText" role="status"></p><div class="askbtns" id="askBtns"></div></dialog>
+<footer>© REDCREW · REtro Dance CREW · 상호: 루시드드림 Entertainment</footer>
+
+<script>
+(function(){
+  var $=function(id){ return document.getElementById(id); };
+  var AUTH_KEY='redcrew_auth';
+  function el(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x!==undefined&&x!==null) e.textContent=x; return e; }
+  function clear(n){ while(n.firstChild) n.removeChild(n.firstChild); }
+  function getAuth(){ try{ var a=JSON.parse(localStorage.getItem(AUTH_KEY)||'null'); return (a && /^[0-9a-f]{64}$/.test(a.token)) ? a : null; }catch(e){ return null; } }
+  function say(t,err){ var m=$('msg'); m.textContent=t; m.className='notice'+(err?' error':''); m.hidden=!t; }
+  function row(tb, cells){ var tr=el('tr'); cells.forEach(function(c){ var td=el('td'); if(c && c.nodeType) td.appendChild(c); else td.textContent=(c==null?'':String(c)); tr.appendChild(td); }); tb.appendChild(tr); }
+  function chip(t,kind){ return el('span','chip'+(kind?' '+kind:''),t); }
+  function fill(tbId, emptyId, list, map){ var tb=$(tbId); clear(tb); $(emptyId).hidden=list.length>0; list.forEach(function(x){ row(tb,map(x)); }); }
+
+  /* 신청·신청취소 팝업. onYes 는 서버 응답(Promise)을 돌려주고, 결과 문장을 같은 팝업에 보여 줘요 */
+  var askBusy=false;
+  $('ask').addEventListener('cancel', function(ev){ if(askBusy) ev.preventDefault(); });
+  function ask(o){
+    var d=$('ask'), box=$('askBtns');
+    $('askTitle').textContent=o.title; $('askText').textContent=o.text; clear(box);
+    (o.links||[]).forEach(function(n){ box.appendChild(n); });
+    if(o.yes){
+      var y=el('button','btn',o.yes); y.type='button'; box.appendChild(y);
+      y.addEventListener('click', function(){
+        askBusy=true; Array.prototype.forEach.call(box.children,function(b){ b.disabled=true; }); y.textContent='처리 중...';
+        o.onYes().catch(function(){ return {title:'연결에 문제가 있어요',text:'처리됐는지 확인하지 못했어요. 새로 고침해서 신청 상태를 먼저 확인해 주세요.'}; })
+          .then(function(r){ askBusy=false; ask(r); });
+      });
+    }
+    var n=el('button','btn ghost',o.no||'닫기'); n.type='button'; n.addEventListener('click', function(){ d.close(); }); box.appendChild(n);
+    if(!d.open) d.showModal();
+  }
+  function cancelText(mode, deduct){
+    if(!deduct) return '신청을 취소할까요?';
+    return mode==='deduct'
+      ? '수업 2일 전부터는 취소해도 '+deduct+'회를 돌려받을 수 없어요.\n다시 신청하면 횟수가 또 필요해요. 그래도 취소할까요?'
+      : '수업 3일 전까지는 횟수 차감 없이 취소돼요. 신청을 취소할까요?';
+  }
+  function cancelBtn(a){
+    if(!a.cancel) return '-';
+    var wait=a.status==='대기', name=wait?'대기취소':'신청취소', b=el('button','btn ghost',name); b.type='button'; b.setAttribute('aria-label',a.className+' '+name);
+    b.addEventListener('click', function(){
+      var au=getAuth(); if(!au || !MY.APPS_SCRIPT_URL) return;
+      ask({title:a.className+' '+name, text:wait?'대기 신청을 취소할까요? 다시 신청하면 맨 뒤 순서가 돼요.':cancelText(a.cancel,a.deduct), yes:a.cancel==='deduct'?'돌려받지 않고 취소':name, no:'돌아가기',
+        onYes:function(){
+          return fetch(MY.APPS_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'cancel_apply',token:au.token,classId:a.classId,agreeDeduct:a.cancel==='deduct'})})
+            .then(function(r){ return r.json(); })
+            .then(function(j){ load(); return {title:(j&&j.ok)?(wait?'대기가 취소됐어요':'신청이 취소됐어요'):'취소하지 못했어요', text:(j&&j.message)||'잠시 후 다시 시도해 주세요.'}; });
+        }});
+    });
+    return b;
+  }
+
+  /* 회원탈퇴: 비밀번호를 다시 확인해요 */
+  var left=0;
+  $('leaveBtn').addEventListener('click', function(){
+    var au=getAuth(); if(!au || !MY.APPS_SCRIPT_URL) return;
+    var l=el('label',null,'비밀번호'), i=el('input'); i.type='password'; i.id='leavePw'; i.autocomplete='current-password'; i.maxLength=64; i.style.cssText='width:100%;padding:10px;font-size:16px'; l.htmlFor='leavePw';
+    ask({title:'정말 탈퇴할까요?',
+      text:'남은 횟수'+(left?' '+left+'회':'')+'와 신청한 수업이 모두 사라지고 되돌릴 수 없어요. 환불이 필요하면 탈퇴하기 전에 먼저 문의해 주세요.\n\n이름·연락처·후기는 바로 지워요. 단, 입금한 기록이 있으면 이름과 연락처를 관련 법에 따라 5년 동안 따로 보관해요.',
+      links:[l,i], yes:'탈퇴하기', no:'돌아가기',
+      onYes:function(){
+        return fetch(MY.APPS_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'withdraw',token:au.token,password:i.value,agree:true})})
+          .then(function(r){ return r.json(); })
+          .then(function(j){
+            if(!j||!j.ok) return {title:'탈퇴하지 못했어요', text:(j&&j.message)||'잠시 후 다시 시도해 주세요.'};
+            try{ localStorage.removeItem(AUTH_KEY); }catch(e){}
+            $('content').hidden=true; $('needLogin').hidden=false; $('hello').textContent='마이페이지';
+            var home=el('a','btn','홈페이지로'); home.href='index.html'; return {title:'탈퇴했어요', text:j.message, links:[home]};
+          });
+      }});
+  });
+
+  function render(d){
+    left=d.credit.remaining;
+    $('hello').textContent=d.me.name+' 님의 마이페이지';
+    // 등급
+    var g=d.grade, c=g.cnt||{attend:0,review:0,event:0};
+    $('gName').textContent=(g.icon?g.icon+' ':'')+(g.name==='없음'?'첫 출석 전':g.name);
+    $('gBenefit').textContent='등급별 이벤트를 진행할 예정이에요. 2026년에는 무료 수업을 진행했고, 2027년에는 더 다양하게 진행할 예정이에요.';
+    var gn=$('gNext'); clear(gn);
+    if(g.next){
+      gn.appendChild(el('p',null,'다음 등급 '+(g.next.icon||'')+' '+g.next.name+'까지'));
+      [['출석','attend'],['후기','review'],['행사','event']].forEach(function(k){
+        var need=g.next[k[1]]; if(!need) return;
+        var have=Math.min(c[k[1]],need);
+        gn.appendChild(el('div','muted',k[0]+' '+have+' / '+need));
+        var b=el('div','bar2'), i=el('i'); i.style.width=Math.round(have/need*100)+'%'; b.appendChild(i); gn.appendChild(b);
+      });
+    } else gn.appendChild(el('p',null,'가장 높은 등급이에요. 👏'));
+    // (2026-12-03) 등급 유지: 최근 6개월 활동 기준
+    if(g.keep){
+      var r=g.recent||{attend:0,review:0,event:0}, mo=g.months||6, parts=['출석 '+Math.min(r.attend,g.keep.attend)+'/'+g.keep.attend];
+      if(g.keep.review) parts.push('후기 '+Math.min(r.review,g.keep.review)+'/'+g.keep.review); if(g.keep.event) parts.push('행사 '+Math.min(r.event,g.keep.event)+'/'+g.keep.event);
+      var kp=el('p','muted','등급 유지(최근 '+mo+'개월): '+parts.join(' · ')+(g.keepOk?' ✓ 충족':''));
+      if(g.held) kp.textContent+=' (심사 보류 중)';
+      gn.appendChild(kp);
+    }
+    // 수강권
+    var cr=d.credit;
+    $('cAvail').textContent='남은 횟수 '+cr.remaining+'회';
+    // 사용 기한: 쓸 수 있는 수강권별로 '~까지' (첫 수업 전이면 첫 수업일부터 n개월)
+    var live=d.passes.filter(function(p){ return p.remaining>0 && p.state.indexOf('사용 가능')===0; });
+    $('cUntil').textContent = !live.length ? '사용할 수 있는 수강권이 없어요.' :
+      '사용 기한: '+live.map(function(p){ return p.product+' '+p.remaining+'회 → '+(p.expiry?p.expiry+'까지':'첫 수업일부터 '+(p.months||'?')+'개월'); }).join(' / ');
+    $('cDetail').textContent='지금 신청할 수 있는 횟수 '+Math.max(0,cr.available)+'회'+(cr.reserved?' (이미 신청해 둔 수업 '+cr.reserved+'회 제외)':'')+(cr.expiredLeft?' · 기한이 지나 못 쓰는 '+cr.expiredLeft+'회':'');
+    if(d.me.status==='가입신청'){ $('cUntil').textContent=''; $('cDetail').textContent='가입 승인(입금 확인) 전이에요. 입금하시면 운영자가 확인 후 횟수를 넣어 드려요.'; }
+    // 내 정보
+    var mb=$('meBody'); clear(mb);
+    [['이름(별칭)',d.me.name],['회원번호',d.me.id],['연락처',d.me.phone],['주 지점',d.me.branch||'-'],['회원 상태',d.me.status],['가입일',d.me.joinDate||'-'],['소식 문자 수신',d.me.marketing?'동의':'미동의']]
+      .forEach(function(r){ var tr=el('tr'); tr.appendChild(el('th',null,r[0])); tr.appendChild(el('td',null,r[1])); mb.appendChild(tr); });
+    var cb=$('chatBtns'); clear(cb);
+    if(d.chat && d.chat.url && /^https:\/\/open\.kakao\.com\//i.test(d.chat.url)){ var a=el('a','btn ghost',d.chat.region+' 오픈채팅방'); a.href=d.chat.url; a.target='_blank'; a.rel='noopener noreferrer'; cb.appendChild(a); }
+    $('payInfo').textContent=d.payInfo||'';
+    // 표
+    fill('passBody','passEmpty',d.passes,function(p){ return [p.product,p.payDate,p.firstUse||'첫 수업 전',p.expiry||('첫 수업일부터 '+(p.months||'?')+'개월'),p.remaining+' / '+p.total+'회',chip(p.state,p.state.indexOf('사용 가능')===0?'ok':(p.state==='기간 지남'?'warn':''))]; });
+    fill('appBody','appEmpty',d.applications,function(a){ return [a.ts.slice(0,10),a.className,[a.branch,a.schedule,a.place?('장소 '+a.place):'장소 오픈채팅방 안내'].filter(Boolean).join(' · '),a.startDate||'-',chip(a.status,a.status==='확정'?'ok':(a.status==='취소'?'warn':'')),cancelBtn(a)]; });
+    var nAtt=d.attendance.filter(function(x){ return x.type==='출석'; });
+    $('attSum').textContent = nAtt.length ? ('지금까지 '+nAtt.length+'번 참석했어요. 최근 참석 '+nAtt[0].date+(nAtt[0].className?' · '+nAtt[0].className:'')) : '';
+    fill('attBody','attEmpty',d.attendance,function(x){ return [x.date,x.className||'-',x.branch||'-',x.type,x.delta?x.delta+'회':'0']; });
+    fill('rvBody','rvEmpty',d.reviews,function(r){ return [r.date,(r.text.length>40?r.text.slice(0,40)+'…':r.text),r.state,chip(r.recog,r.recog==='인정'?'ok':'')]; });
+    var ev=[]; d.events.forEach(function(e){ ev.push({date:e.date,t:'🎉 행사 참여: '+e.name}); }); g.history.forEach(function(h){ ev.push({date:h.date,t:'등급 '+h.from+' → '+h.to}); });
+    ev.sort(function(a,b){ return a.date<b.date?1:-1; });
+    fill('evBody','evEmpty',ev,function(e){ return [e.date,e.t]; });
+    $('content').hidden=false;
+  }
+
+  var DEMO={ today:'', me:{id:'M0001',name:'예시회원',phone:'010-0000-0000',branch:'상봉',status:'이용중',joinDate:'2026-11-01',marketing:true},
+    credit:{remaining:3,reserved:1,available:2,soonestExpiry:'2027-01-08',expiredLeft:0},
+    passes:[{product:'4회권',payDate:'2026-11-05',total:4,remaining:3,firstUse:'2026-11-08',expiry:'2027-01-08',months:2,state:'사용 가능'},{product:'1회권',payDate:'2026-11-01',total:1,remaining:0,firstUse:'2026-11-02',expiry:'2027-01-02',months:2,state:'소진'}],
+    applications:[{ts:'2026-12-02 20:10',className:'레트로 입문 클래스 (예시)',branch:'상봉',schedule:'수요일 20:00~21:00',place:'',startDate:'2026-12-09',status:'확정'}],
+    attendance:[{date:'2026-11-08',type:'출석',className:'레트로 입문 클래스 (예시)',branch:'상봉',delta:-1},{date:'2026-11-02',type:'출석',className:'레트로 입문 클래스 (예시)',branch:'상봉',delta:-1}],
+    reviews:[{date:'2026-11-08',stars:5,text:'예시 후기예요. 마이페이지에서는 내가 쓴 후기와 등급 인정 여부를 볼 수 있어요.',state:'공개',recog:'인정'}],
+    events:[], grade:{name:'루키',icon:'🌱',benefit:'',cnt:{attend:2,review:1,event:0},next:{name:'그루버',icon:'🎶',attend:7,review:2,event:0},history:[{date:'2026-11-02',from:'없음',to:'루키'}]},
+    chat:{region:'서울동부',url:''}, payInfo:'카카오뱅크 7942-37-80852 (예금주 김상훈)' };
+
+  function load(){
+    if(!MY.APPS_SCRIPT_URL){ say('시험 화면이에요. 아래는 예시 회원 정보이고, 연결하면 로그인한 본인 정보가 보여요.',false); render(DEMO); return; }
+    var a=getAuth();
+    if(!a){ $('needLogin').hidden=false; return; }
+    say('불러오는 중...',false);
+    fetch(MY.APPS_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'my_page',token:a.token})})
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        if(j && j.ok){ say('',false); render(j); return; }
+        if(j && j.error==='login_required'){ try{ localStorage.removeItem(AUTH_KEY); }catch(e){} say('',false); $('needLogin').hidden=false; return; }
+        say((j&&j.message)||'불러오지 못했어요. 잠시 후 다시 시도해 주세요.',true);
+      })
+      .catch(function(){ say('연결에 실패했어요. 잠시 후 다시 시도해 주세요.',true); });
+  }
+  $('logoutBtn').addEventListener('click',function(){
+    var a=getAuth(); try{ localStorage.removeItem(AUTH_KEY); }catch(e){}
+    if(a && MY.APPS_SCRIPT_URL) fetch(MY.APPS_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'logout',token:a.token})}).catch(function(){});
+    location.href='index.html';
+  });
+  load();
+})();
+</script>
+</body>
+</html>
