@@ -20,7 +20,7 @@ var JOIN = {
   LOGO_FILE: "logo-redcrew-red.webp",
   APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbxQCpxHjKZMVh1lruMSeIwJUnsup-GS-bRCit7-ZmxwAlST2ZDQjvVGxI-Kd8xAHqPC/exec",          // 예: https://script.google.com/macros/s/AKfy.../exec  (비우면 '연결 전' 안내만 나와요)
   RETENTION: "회원 탈퇴 시 지체 없이 삭제해요. 단, 계약·결제 기록은 5년, 불만·분쟁 처리 기록은 3년 동안 관련 법에 따라 보관해요.",   // 개인정보 보관 기간 (2026-12-04 대표)
-  OPENCHAT: { "서울동부": "", "다산": "", "의정부": "", "일산백석": "" },
+  OPENCHAT: { "서울동부": "https://open.kakao.com/o/g6uImT0i","다산": "", "의정부": "", "일산백석": "" },
   BRANCH_REGION: { "상봉": "서울동부", "다산": "다산", "의정부": "의정부", "일산백석": "일산백석" }
 };
 </script>
@@ -134,7 +134,7 @@ img[src*="logo-redcrew-red"]{filter:brightness(1.7)}   /* 검은 바탕에서 �
       <p style="margin:0">1회권·4회권은 첫 수업에 참여한 날부터 2개월, 10회권은 3개월 안에 사용해요. <b>4회·10회는 이용 횟수이며 신청 인원이 아닙니다.</b> 수업일 기준 3일 전까지 취소하면 100% 환불(횟수 차감 없음), 수업 2일 전부터는 환불 불가·횟수 차감이에요. <b>4회권과 10회권은 중간 환불이 어렵습니다.</b></p>
     </div>
     <label class="consent"><input type="checkbox" id="j_refund">수강권·환불 규정을 확인했어요 (필수)</label><p class="err" id="e_refund"></p>
-    <label class="consent" style="font-weight:700"><input type="checkbox" id="j_marketing">새 클래스·파티 소식을 문자로 받을게요 (선택)</label>
+    <!-- (2026-12-10) 소식 문자 수신 동의는 뺐어요. 새 클래스·파티 소식은 오픈채팅방으로만 알려요 -->
 
     <div class="hp" aria-hidden="true"><label for="j_web">홈페이지 (비워 두세요)</label><input type="text" id="j_web" tabindex="-1" autocomplete="off"></div>
     <div class="btns"><button type="submit" class="btn" id="j_submit">가입 신청 보내기</button><a class="btn ghost" href="login.html">이미 회원이에요(로그인)</a></div>
@@ -217,7 +217,7 @@ img[src*="logo-redcrew-red"]{filter:brightness(1.7)}   /* 검은 바탕에서 �
     if(first){ first.focus(); return; }
     if(!JOIN.APPS_SCRIPT_URL){ notice('아직 가입 접수 연결 전이에요. (시험용 화면) 입력 검사까지만 됐고, 내용은 어디로도 전송되지 않았어요.',false); return; }
     sending=true; var b=$('j_submit'); b.disabled=true; b.textContent='보내는 중...';
-    var payload={action:'join',name:name,phone:phone,branch:branch,exp:expEl.value,source:$('j_source').value,consent:true,refundAgree:true,marketing:$('j_marketing').checked,website:$('j_web').value,password:pw};
+    var payload={action:'join',name:name,phone:phone,branch:branch,exp:expEl.value,source:$('j_source').value,consent:true,refundAgree:true,marketing:false,website:$('j_web').value,password:pw};
     fetch(JOIN.APPS_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)})
       .then(function(r){ return r.json(); })
       .then(function(j){

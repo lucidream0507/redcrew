@@ -256,7 +256,7 @@ img[src*="logo-redcrew-red"]{filter:brightness(1.7)}   /* 검은 바탕에서 �
     if(d.me.status==='가입신청'){ $('cUntil').textContent=''; $('cDetail').textContent='가입 승인(입금 확인) 전이에요. 입금하시면 운영자가 확인 후 횟수를 넣어 드려요.'; }
     // 내 정보
     var mb=$('meBody'); clear(mb);
-    [['이름(별칭)',d.me.name],['회원번호',d.me.id],['연락처',d.me.phone],['주 지점',d.me.branch||'-'],['회원 상태',d.me.status],['가입일',d.me.joinDate||'-'],['소식 문자 수신',d.me.marketing?'동의':'미동의']]
+    [['이름(별칭)',d.me.name],['회원번호',d.me.id],['연락처',d.me.phone],['주 지점',d.me.branch||'-'],['회원 상태',d.me.status],['가입일',d.me.joinDate||'-']]
       .forEach(function(r){ var tr=el('tr'); tr.appendChild(el('th',null,r[0])); tr.appendChild(el('td',null,r[1])); mb.appendChild(tr); });
     var cb=$('chatBtns'); clear(cb);
     if(d.chat && d.chat.url && /^https:\/\/open\.kakao\.com\//i.test(d.chat.url)){ var a=el('a','btn ghost',d.chat.region+' 오픈채팅방'); a.href=d.chat.url; a.target='_blank'; a.rel='noopener noreferrer'; cb.appendChild(a); }
