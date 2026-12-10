@@ -31,7 +31,7 @@ var SITE = {
      시트 '설정' 탭에 값이 있으면(관리자페이지 > 설정) 그 값이 우선이에요. */
   STAFF_CHAT: "",    // 문의용 운영진 오픈채팅방 주소 (2026-12-04 대표). 비면 '준비 중'
   OPENCHAT: {
-    "서울동부": "",    // 상봉 포함 (가정: 대표 확인 필요)
+    "서울동부": "https://open.kakao.com/o/g6uImT0i",    // 상봉 포함 (가정: 대표 확인 필요). 2026-12-10 주소 반영
     "다산":     "",
     "의정부":   "",
     "일산백석": ""
@@ -1432,7 +1432,8 @@ img[src*="logo-redcrew-red"]{filter:brightness(1.7)}   /* 검은 바탕에서 �
   /* ---------------- 모집 중인 클래스 ---------------- */
   var REASON={manual:'모집이 마감됐어요',deadline:'모집 마감일이 지났어요',started:'이미 시작한 수업이에요',full:'정원이 찼어요. 대기 신청을 할 수 있어요'};
   // 대표 확정 수강권 3종(가격 미정). 서버에서 상품 목록을 못 받을 때·시험 화면에서만 써요.
-  var DEFAULT_PASSES=[{name:'1회권',count:1,months:2,price:''},{name:'4회권',count:4,months:2,price:''},{name:'10회권',count:10,months:3,price:''}];
+  // (2026-12-11 대표 확정) 수강권 가격. 관리자페이지 > 설정의 가격이 비어 있으면 이 값을 보여 줘요
+  var DEFAULT_PASSES=[{name:'1회권',count:1,months:2,price:22000},{name:'4회권',count:4,months:2,price:75000},{name:'10회권',count:10,months:3,price:150000}];
   var isDemo=!SITE.APPS_SCRIPT_URL;
 
   // 시험 화면용 예시 모집글 3개: 모집 중 / 정원 참 / 모집 마감일 지남
@@ -1595,20 +1596,42 @@ img[src*="logo-redcrew-red"]{filter:brightness(1.7)}   /* 검은 바탕에서 �
 
   function renderPasses(list){
     var box=$('passInfo'); clearNode(box);
+    function won(n){ return Math.round(n).toLocaleString('ko-KR')+'원'; }
+    // (2026-12-11) 관리자 가격이 비어 있으면 같은 이름의 기본 가격을 써요
+    list=list.map(function(p){
+      var q={}; for(var k in p) q[k]=p[k];
+      if(!(Number(q.price)>0)) DEFAULT_PASSES.forEach(function(dp){ if(dp.name===q.name) q.price=dp.price; });
+      return q;
+    });
+    // 할인율 기준: 1회권 가격
+    var base=0; list.forEach(function(p){ if(Number(p.count)===1 && Number(p.price)>0) base=Number(p.price); });
+    function info(p){
+      var price=Number(p.price), cnt=Number(p.count);
+      if(!(price>0) || !(cnt>0)) return null;
+      var per=price/cnt, off=(base>0 && cnt>1) ? Math.round((1-per/base)*100) : 0;
+      return {price:price, per:per, off:off>0?off:0};
+    }
     list.forEach(function(p){
-      var d=el('div','pass');
+      var d=el('div','pass'), x=info(p);
       d.appendChild(el('b',null,p.name));
       d.appendChild(el('div',null,'이용 '+p.count+'회 · 첫 수업일부터 '+p.months+'개월 안에 사용'));
       var pr=el('div',null,'가격: ');
-      if(p.price!=='' && p.price!==null && p.price!==undefined && !isNaN(Number(p.price))) pr.appendChild(document.createTextNode(Number(p.price).toLocaleString('ko-KR')+'원'));
-      else pr.appendChild(ph());
+      if(x){
+        pr.appendChild(document.createTextNode(won(x.price)));
+        if(x.off) pr.appendChild(el('b',null,' ('+x.off+'% 할인)'));
+      } else pr.appendChild(ph());
       d.appendChild(pr);
+      if(x && Number(p.count)>1) d.appendChild(el('div',null,'회당 '+won(x.per)+(base>0?' (1회권 '+won(base)+' 기준)':'')));
       box.appendChild(d);
     });
     // 클래스 신청 방법 2번 아래에도 같은 금액표
     var copy=$('applyPasses'); clearNode(copy); Array.prototype.forEach.call(box.children,function(n){ copy.appendChild(n.cloneNode(true)); });
-    // 자주 묻는 질문의 수업료 답변도 관리자페이지 금액을 그대로 따라가요
-    var priced=list.filter(function(p){ return Number(p.price)>0; }).map(function(p){ return p.name+' '+Number(p.price).toLocaleString('ko-KR')+'원'; });
+    // 자주 묻는 질문의 수업료 답변도 같은 금액을 따라가요
+    var priced=list.filter(function(p){ return info(p); }).map(function(p){
+      var x=info(p), s=p.name+' '+won(x.price);
+      if(Number(p.count)>1) s+='(회당 '+won(x.per)+(x.off?', '+x.off+'% 할인':'')+')';
+      return s;
+    });
     $('faqPrice').textContent = priced.length ? priced.join(', ')+'이에요. ' : '';
   }
 
