@@ -207,6 +207,8 @@ body.member .guest{display:none!important}
 .contact dl{display:grid;grid-template-columns:6em 1fr;gap:10px 12px;margin:16px 0 22px}
 .contact dt{font-weight:800;color:var(--muted)}
 .contact dd{margin:0}
+.popask{border:1px solid #fff;border-left:6px solid var(--point);background:var(--bg3,#181818);padding:16px 18px;margin:6px 0 0}   /* (2026-12-11) 팝업클래스 수요조사 */
+.popask p{margin:0 0 12px}
 footer{background:#000;color:var(--muted);padding:32px 0 40px;text-align:center;font-size:13px;border-top:1px solid var(--line-soft)}
 footer .flogo{width:280px;max-width:80%;display:block;margin:0 auto 14px}
 footer p{margin:4px 0}
@@ -399,7 +401,7 @@ img[src*="logo-redcrew-red"]{filter:brightness(1.7)}   /* 검은 바탕에서 �
         <li><a class="gnb-top" href="#grade" aria-haspopup="true">멤버십</a>
           <ul class="gnb-sub" id="gnb3"><li><a href="#grade">회원 등급</a></li><li class="guest"><a href="join.html">회원가입</a></li><li class="guest"><a href="login.html">로그인</a></li><li><a href="mypage.html">마이페이지</a></li></ul></li>
         <li><a class="gnb-top" href="#contact" aria-haspopup="true">문의</a>
-          <ul class="gnb-sub" id="gnb5"><li><a href="#contact">문의하기</a></li></ul></li>
+          <ul class="gnb-sub" id="gnb5"><li><a href="#contact">문의하기</a></li><li><a href="popup.html">팝업클래스 수요조사</a></li></ul></li>
       </ul>
     </nav>
     <div class="barr">
@@ -425,7 +427,7 @@ img[src*="logo-redcrew-red"]{filter:brightness(1.7)}   /* 검은 바탕에서 �
     <div class="mgroup"><button type="button" class="big" aria-expanded="false" aria-controls="m3"><span class="en">Membership</span><span class="kr">멤버십</span></button>
       <div class="mlist" id="m3" hidden><a href="#grade">회원 등급</a><a class="guest" href="join.html">회원가입</a><a class="guest" href="login.html">로그인</a><a href="mypage.html">마이페이지</a></div></div>
     <div class="mgroup"><button type="button" class="big" aria-expanded="false" aria-controls="m5"><span class="en">Contact</span><span class="kr">문의</span></button>
-      <div class="mlist" id="m5" hidden><a href="#contact">문의하기</a></div></div>
+      <div class="mlist" id="m5" hidden><a href="#contact">문의하기</a><a href="popup.html">팝업클래스 수요조사</a></div></div>
   </nav>
 </div>
 
@@ -792,6 +794,11 @@ img[src*="logo-redcrew-red"]{filter:brightness(1.7)}   /* 검은 바탕에서 �
       <dt>인스타그램</dt><dd id="ig"></dd>
       <dt id="telT">전화·문자</dt><dd id="tel"></dd>
     </dl>
+    <!-- (2026-12-11) 팝업클래스 수요조사 -->
+    <div class="popask">
+      <p><b>우리 동네에서 이 곡으로 추고 싶다면?</b><br>원하는 곡·지역·요일을 남겨 주세요. 모이면 팝업클래스를 열고, 신청한 분께 먼저 알려 드려요(24시간 우선 예약).</p>
+      <a class="btn" href="popup.html">팝업클래스 수요조사 참여하기</a>
+    </div>
   </div>
 </section>
 </main>
@@ -1465,6 +1472,7 @@ img[src*="logo-redcrew-red"]{filter:brightness(1.7)}   /* 검은 바탕에서 �
     var rg=regionOf(c.branch); if(rg) tags.appendChild(el('span','rchip',rg+' 방'));
     var mine=myApp(c.id), full=c.closed && c.reason==='full';
     tags.appendChild(c.closed ? el('span','badge closed',full?'정원 마감':'마감') : el('span','badge','모집 중'));
+    if(c.priorityUntil && !c.closed) tags.appendChild(el('span','badge','팝업 우선 예약 중'));
     if(mine) tags.appendChild(el('span','badge',mine.wait?'대기 '+mine.wait+'번':'신청했어요'));
     b.appendChild(tags);
     b.appendChild(el('h3',null,c.name));
@@ -1483,6 +1491,8 @@ img[src*="logo-redcrew-red"]{filter:brightness(1.7)}   /* 검은 바탕에서 �
     if(c.deduct===0) row('수강권','없어도 참여할 수 있어요');
     if(c.closed) row('모집', '마감 · '+(REASON[c.reason]||'모집이 마감됐어요'));   // (F) 남은 자리·정원은 보여 주지 않아요
     else row('모집', '모집 중');
+    // (2026-12-11) 팝업클래스: 수요조사 신청자 24시간 우선 예약 중
+    if(c.priorityUntil && !c.closed) row('우선 예약', String(c.priorityUntil).slice(5,16).replace('-','/')+'까지 수요조사 신청자만 예약할 수 있어요. 그 뒤에 누구나 신청할 수 있어요.');
     b.appendChild(dl);
 
     var det=el('details','rmore'); det.appendChild(el('summary',null,'자세히 보기'));

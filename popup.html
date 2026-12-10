@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>팝업클래스 수요조사 | REDCREW</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script>
+/* =====================================================================
+   팝업클래스 수요조사 페이지 (2026-12-11)
+   APPS_SCRIPT_URL 은 index.html 맨 위 SITE.APPS_SCRIPT_URL 과 같은 주소예요.
+   최소 인원·모집 기간·곡 목록은 관리자페이지 > 팝업 수요에서 바꿔요(여기서 고치지 않아요).
+   RETENTION: 수요조사 개인정보 보관 기간. (가정: 대표 확인 필요)
+   ===================================================================== */
+var POPUP = {
+  APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbxQCpxHjKZMVh1lruMSeIwJUnsup-GS-bRCit7-ZmxwAlST2ZDQjvVGxI-Kd8xAHqPC/exec",
+  RETENTION: "이번 수요조사 모집 기간이 끝나고 3개월 뒤 지워요."
+};
+</script>
+<style>
+:root{
+  --point:#9C1B26; --point-text:#FF8A91;
+  --bg:#000; --bg2:#0d0d0d; --bg3:#181818; --fg:#fff; --muted:#b9b9b9;
+  --line:rgba(255,255,255,.45); --line-soft:rgba(255,255,255,.18);
+  --head:"Anton","Oswald","Bebas Neue","Impact","Arial Narrow Bold","Malgun Gothic",sans-serif;
+  --body:"Pretendard","Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.75;word-break:keep-all}
+a{color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+[hidden]{display:none !important}
+.bar{position:sticky;top:0;z-index:5;background:rgba(0,0,0,.9);border-bottom:1px solid var(--line-soft)}
+.bar .in{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:760px;margin:0 auto;padding:8px 16px;min-height:56px}
+.bar img{height:64px;width:auto;display:block;margin:-10px 0}
+.mini{white-space:nowrap;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line);text-decoration:none;font-weight:700;font-size:14px}
+.mini:hover{background:#fff;color:#000}
+.wrap{max-width:760px;margin:0 auto;padding:40px 20px 80px}
+.eyebrow{font-family:var(--head);text-transform:uppercase;font-size:clamp(52px,15vw,96px);line-height:1;margin:0 0 10px}
+h1{font-size:clamp(18px,4.6vw,22px);padding-left:12px;border-left:4px solid var(--point);margin:0 0 18px}
+h2{font-size:19px;padding-left:12px;border-left:4px solid var(--point);margin:34px 0 12px}
+.lead{color:#e6e6e6;margin:0 0 16px}
+.perk{border:1px solid #fff;border-left:6px solid var(--point);background:var(--bg3);padding:12px 16px;margin:0 0 22px;font-weight:700}
+.perk p{margin:2px 0}
+form,.done{border:1px solid var(--line);padding:22px;background:var(--bg2)}
+.field{margin:0 0 18px}
+.field label,.field legend{display:block;font-weight:800;margin-bottom:6px;padding:0}
+fieldset.field{border:0;padding:0;margin:0 0 18px;min-width:0}
+.req{display:inline-block;font-size:12px;background:var(--point);color:#fff;padding:0 8px;margin-left:6px;line-height:1.6}
+.opt{display:inline-block;font-size:12px;border:1px solid var(--line);padding:0 8px;margin-left:6px;line-height:1.6;color:var(--muted)}
+input[type=text],input[type=tel],select,textarea{width:100%;font:inherit;padding:12px 14px;background:#000;color:#fff;border:1px solid var(--line);border-radius:0;min-height:48px}
+textarea{min-height:90px;resize:vertical}
+.two{display:grid;gap:10px;grid-template-columns:1fr}
+@media(min-width:560px){.two{grid-template-columns:1fr 1fr}}
+.radios{display:flex;gap:10px;flex-wrap:wrap}
+.radios label{display:inline-flex;align-items:center;gap:6px;font-weight:700;margin:0;border:1px solid var(--line);padding:8px 16px;cursor:pointer;background:#000;min-height:44px}
+.radios input{accent-color:#fff;width:18px;height:18px;margin:0}
+.radios label:has(input:checked){background:var(--point);border-color:#fff}
+.hint{font-size:14px;color:var(--muted);margin:4px 0 0}
+.err{color:var(--point-text);font-weight:700;font-size:14px;margin:6px 0 0}
+.err:empty{display:none}
+.box{border:1px dashed var(--line);padding:14px 16px;margin:6px 0 12px;font-size:15px;background:#000}
+.box dl{display:grid;grid-template-columns:7em 1fr;gap:6px 10px;margin:0}
+.box dt{font-weight:800;color:var(--muted)}
+.box dd{margin:0}
+.consent{display:flex;gap:10px;align-items:flex-start;font-weight:800;margin:10px 0}
+.consent input{width:22px;height:22px;margin-top:4px;accent-color:#fff;flex:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.btn{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:800;font-size:17px;min-height:52px;padding:0 26px;border:1px solid var(--point);background:var(--point);color:#fff;cursor:pointer;text-decoration:none}
+.btn:hover{background:#fff;color:#000;border-color:#fff}
+.btn.ghost{background:transparent;border-color:var(--line)}
+.btn[disabled]{cursor:not-allowed;background:#2a2a2a;color:#d0d0d0;border-color:#555}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.notice{border:1px solid var(--line);padding:12px 14px;margin:14px 0 0;font-weight:700}
+.notice.error{border-color:var(--point-text);color:var(--point-text)}
+.notice.ok{border-color:#7fd38a;color:#a9f0b2}
+.memberline{border:1px solid var(--line);padding:10px 14px;background:#000;font-weight:700}
+/* 현황판 */
+.period{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.period span{border:1px solid var(--line);padding:2px 12px;font-weight:800;font-size:14px}
+.period .live{background:var(--point);border-color:#fff}
+.board{display:grid;gap:10px}
+.combo{border:1px solid var(--line);background:var(--bg2);padding:14px 16px}
+.combo.ready{border-color:#fff;border-left:6px solid var(--point)}
+.combo .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.combo .song{font-weight:900;font-size:17px}
+.combo .meta{color:var(--muted);font-size:14px;font-weight:700}
+.meter{height:12px;background:#222;border:1px solid var(--line-soft);margin:10px 0 6px}
+.meter i{display:block;height:100%;background:var(--point)}
+.combo.ready .meter i{background:#fff}
+.combo .say{font-weight:800;margin:0}
+.combo .say b{color:var(--point-text)}
+.tag{display:inline-block;font-size:12px;font-weight:800;border:1px solid #fff;padding:0 8px;margin-left:6px;vertical-align:middle}
+.empty{border:1px dashed var(--line);padding:20px;text-align:center;color:var(--muted)}
+.more{margin-top:10px}
+footer{border-top:1px solid var(--line-soft);padding:24px 20px;text-align:center;color:var(--muted);font-size:14px}
+img[src*="logo-redcrew-red"]{filter:brightness(1.7)}
+</style>
+</head>
+<body>
+<header class="bar"><div class="in">
+  <a href="index.html" aria-label="첫 화면으로"><img src="logo-redcrew-red.webp" alt="REDCREW 로고"></a>
+  <a class="mini" href="index.html#contact">← 문의로</a>
+</div></header>
+
+<main class="wrap">
+  <p class="eyebrow">POP-UP</p>
+  <h1>팝업클래스 수요조사</h1>
+  <p class="lead">추던 곡, 추고 싶은 곡이 있나요? 원하는 <b>곡·지역·요일</b>을 남겨 주세요. 같은 곡·지역·요일을 원하는 분이 <b id="minText">10</b>명 모이면 그 동네에서 팝업클래스를 열어요.</p>
+  <div class="perk">
+    <p>신청자 혜택: 우선 예약권</p>
+    <p style="font-weight:500">팝업클래스가 열리면 신청한 분께 <b>먼저 알려 드리고</b>, 공개 예약보다 <b>24시간 먼저 예약</b>할 수 있어요. (예약은 회원 로그인 후, 수요조사에 적은 연락처와 같은 번호의 회원만 할 수 있어요)</p>
+  </div>
+
+  <!-- 공개 현황판 -->
+  <h2>지금 모이고 있는 팝업</h2>
+  <div class="period" id="period"><span>불러오는 중...</span></div>
+  <div class="board" id="board"><div class="empty">현황을 불러오는 중이에요...</div></div>
+  <div class="more"><button type="button" class="btn ghost" id="moreBtn" hidden>더 보기</button></div>
+  <p class="hint">함께 올 인원까지 합친 숫자예요. 이름·연락처는 공개되지 않아요. 현황은 2분마다 새로 반영돼요.</p>
+
+  <!-- 신청 양식 -->
+  <h2 id="formTitle">수요조사 참여하기</h2>
+  <form id="popForm" novalidate>
+    <div class="field">
+      <label for="p_song">원하는 곡<span class="req">필수</span></label>
+      <select id="p_song"><option value="">곡을 골라 주세요</option></select>
+      <input type="text" id="p_songText" maxlength="40" placeholder="가수 - 곡 이름 (예: 쿨 - 해변의 여인)" style="margin-top:8px" hidden>
+      <p class="hint">목록 맨 위는 지금 많이 고른 곡이에요. 목록에 없으면 '직접 입력'을 골라 주세요.</p>
+      <p class="err" id="e_song"></p>
+    </div>
+    <div class="field two">
+      <div><label for="p_area">지역(시·구)<span class="req">필수</span></label><select id="p_area"><option value="">지역을 골라 주세요</option></select></div>
+      <div><label for="p_spot">동네·역<span class="opt">선택</span></label><input type="text" id="p_spot" maxlength="30" placeholder="예) 상봉역, 망우동"></div>
+    </div>
+    <p class="err" id="e_area" style="margin-top:-12px;margin-bottom:18px"></p>
+    <fieldset class="field"><legend>가능한 요일<span class="req">필수</span><span class="opt">여러 개</span></legend><div class="radios" id="p_days"></div><p class="err" id="e_days"></p></fieldset>
+    <fieldset class="field"><legend>가능한 시간대<span class="req">필수</span><span class="opt">여러 개</span></legend><div class="radios" id="p_times"></div><p class="hint">오전 9~12시 · 오후 12~18시 · 저녁 18시 이후</p><p class="err" id="e_times"></p></fieldset>
+    <fieldset class="field"><legend>함께 올 인원<span class="req">필수</span></legend><div class="radios" id="p_party"></div><p class="err" id="e_party"></p></fieldset>
+
+    <div class="field" id="memberBox" hidden>
+      <label>연락처</label>
+      <p class="memberline" id="memberLine"></p>
+      <p class="hint">로그인한 회원 정보의 이름·연락처로 접수돼요.</p>
+    </div>
+    <div id="guestBox">
+      <div class="field two">
+        <div><label for="p_name">이름(별칭)<span class="req">필수</span></label><input type="text" id="p_name" maxlength="20" autocomplete="nickname"></div>
+        <div><label for="p_phone">연락처(휴대폰)<span class="req">필수</span></label><input type="tel" id="p_phone" maxlength="20" placeholder="010-1234-5678" autocomplete="tel"></div>
+      </div>
+      <p class="hint" style="margin:-12px 0 18px">개설 소식을 이 번호로 알려 드려요. 우선 예약은 이 번호로 가입한 회원만 할 수 있어요. 이미 회원이면 <a href="login.html" id="loginLink">로그인</a>하고 쓰면 편해요.</p>
+      <p class="err" id="e_guest" style="margin:-12px 0 18px"></p>
+    </div>
+    <div class="field">
+      <label for="p_note">한마디<span class="opt">선택</span></label>
+      <textarea id="p_note" maxlength="200" placeholder="예) 퇴근하고 갈 수 있게 저녁 8시 이후면 좋겠어요"></textarea>
+    </div>
+
+    <div class="box">
+      <p style="margin:0 0 6px;font-weight:800">개인정보 수집·이용 안내</p>
+      <dl>
+        <dt>수집 항목</dt><dd>이름(별칭), 연락처, 원하는 곡·지역·요일·시간대·인원, 한마디(선택)</dd>
+        <dt>이용 목적</dt><dd>팝업클래스 개설 판단, 개설 소식 안내와 우선 예약 확인</dd>
+        <dt>보관 기간</dt><dd id="retention"></dd>
+      </dl>
+      <p class="hint" style="margin-top:8px">동의하지 않을 수 있지만, 동의하지 않으면 수요조사에 참여할 수 없어요.</p>
+    </div>
+    <label class="consent"><input type="checkbox" id="p_consent">개인정보 수집·이용에 동의해요 (필수)</label><p class="err" id="e_consent"></p>
+    <div class="hp" aria-hidden="true"><label for="p_web">홈페이지 (비워 두세요)</label><input type="text" id="p_web" tabindex="-1" autocomplete="off"></div>
+
+    <button type="submit" class="btn" id="p_btn">수요조사 보내기</button>
+    <p class="notice" id="p_msg" role="status" hidden></p>
+  </form>
+
+  <div class="done" id="doneBox" hidden tabindex="-1">
+    <p class="eyebrow" style="font-size:clamp(40px,11vw,64px)">THANK YOU</p>
+    <h1>수요조사가 접수됐어요</h1>
+    <p id="doneText"></p>
+    <p>팝업클래스가 열리면 남긴 연락처로 먼저 알려 드리고, 24시간 먼저 예약할 수 있어요.</p>
+    <div class="btns"><button type="button" class="btn" id="againBtn">다른 곡도 신청하기</button><a class="btn ghost" href="index.html#recruit">모집 중인 클래스 보기</a></div>
+  </div>
+</main>
+<footer>© REDCREW · REtro Dance CREW · 상호: 루시드드림 Entertainment</footer>
+
+<script>
+(function(){
+  var $=function(id){ return document.getElementById(id); };
+  function el(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x!==undefined&&x!==null) e.textContent=x; return e; }
+  var AUTH_KEY='redcrew_auth', DIRECT='__direct__', SHOW=8;
+  var DAYS=['월','화','수','목','금','토','일'], TIMES=['오전','오후','저녁'], PARTY=['혼자','+1','+2이상'];
+  var board=null, showAll=false;
+  $('retention').textContent=POPUP.RETENTION;
+
+  function getAuth(){ try{ var a=JSON.parse(localStorage.getItem(AUTH_KEY)||'null'); return (a && /^[0-9a-f]{64}$/.test(a.token||'')) ? a : null; }catch(e){ return null; } }
+  function post(body){ return fetch(POPUP.APPS_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(function(r){ return r.json(); }); }
+  function setErr(id,t){ $('e_'+id).textContent=t||''; }
+  function say(t,kind){ var n=$('p_msg'); n.textContent=t; n.className='notice'+(kind?' '+kind:''); n.hidden=!t; }
+
+  // 요일·시간대·인원 버튼
+  function chips(box,name,list,type){ list.forEach(function(v){ var l=el('label'), i=el('input'); i.type=type; i.name=name; i.value=v; l.appendChild(i); l.appendChild(document.createTextNode(v==='+1'?'+1명':v==='+2이상'?'+2명 이상':v)); box.appendChild(l); }); }
+  chips($('p_days'),'days',DAYS,'checkbox'); chips($('p_times'),'times',TIMES,'checkbox'); chips($('p_party'),'party',PARTY,'radio');
+  function picked(name){ return Array.prototype.map.call(document.querySelectorAll('input[name='+name+']:checked'),function(i){ return i.value; }); }
+
+  // 로그인 회원이면 이름·연락처 칸 대신 회원 정보 사용
+  var auth=getAuth();
+  if(auth){ $('memberBox').hidden=false; $('guestBox').hidden=true; $('memberLine').textContent=(auth.name||'회원')+'님 (회원 정보의 연락처로 접수)'; }
+  $('loginLink').href='login.html';
+
+  // 곡 선택
+  function fillSongs(songs, hot){
+    var s=$('p_song'), cur=s.value; while(s.options.length>1) s.remove(1);
+    (songs||[]).forEach(function(x){ var o=el('option',null,(hot&&hot.indexOf(x)>=0?'🔥 ':'')+x); o.value=x; s.appendChild(o); });
+    var d=el('option',null,'직접 입력'); d.value=DIRECT; s.appendChild(d);
+    if(cur) s.value=cur;
+  }
+  $('p_song').addEventListener('change',function(){ var on=this.value===DIRECT; $('p_songText').hidden=!on; if(on) $('p_songText').focus(); });
+  function fillAreas(areas){ var s=$('p_area'); while(s.options.length>1) s.remove(1); (areas||[]).forEach(function(a){ var o=el('option',null,a); o.value=a; s.appendChild(o); }); }
+
+  // 현황판
+  function renderBoard(){
+    var b=$('board'); b.textContent='';
+    var list=(board&&board.combos)||[];
+    if(!list.length){ b.appendChild(el('div','empty','아직 신청이 없어요. 첫 번째로 원하는 곡을 남겨 주세요!')); $('moreBtn').hidden=true; return; }
+    (showAll?list:list.slice(0,SHOW)).forEach(function(c){
+      var ready=c.need<=0, card=el('div','combo'+(ready?' ready':''));
+      var top=el('div','top'), s=el('span','song',c.song);
+      if(c.opened) s.appendChild(el('span','tag','개설 확정'));
+      top.appendChild(s); top.appendChild(el('span','meta',c.area+' · '+c.day+'요일'+(c.time?' · '+c.time+' 선호':'')));
+      card.appendChild(top);
+      var m=el('div','meter'), i=el('i'); i.style.width=Math.min(100,Math.round(c.people/board.min*100))+'%'; m.appendChild(i); card.appendChild(m);
+      m.setAttribute('role','img'); m.setAttribute('aria-label',board.min+'명 중 '+c.people+'명');
+      var p=el('p','say');
+      if(c.opened){ p.appendChild(document.createTextNode(c.people+'명 · 팝업클래스가 열렸어요! 신청자 우선 예약 후 공개 예약이 열려요.')); }
+      else if(ready){ p.appendChild(document.createTextNode(c.people+'명 모였어요 · 개설을 준비하고 있어요')); }
+      else { p.appendChild(document.createTextNode(c.people+'/'+board.min+'명 · ')); p.appendChild(el('b',null,c.need+'명')); p.appendChild(document.createTextNode(' 더 모이면 열려요')); }
+      card.appendChild(p); b.appendChild(card);
+    });
+    $('moreBtn').hidden=showAll||list.length<=SHOW;
+  }
+  $('moreBtn').addEventListener('click',function(){ showAll=true; renderBoard(); });
+  function renderPeriod(){
+    var p=$('period'); p.textContent='';
+    if(!board) return;
+    p.appendChild(el('span',board.open?'live':'',board.open?'모집 중 · '+board.daysLeft+'일 남음':'모집 기간이 아니에요'));
+    p.appendChild(el('span',null,board.start.slice(5).replace('-','/')+' ~ '+board.end.slice(5).replace('-','/')));
+    p.appendChild(el('span',null,'최소 '+board.min+'명이면 개설'));
+    $('minText').textContent=board.min;
+    if(!board.open){ $('p_btn').disabled=true; say('지금은 수요조사 모집 기간이 아니에요. 다음 모집 때 다시 찾아 주세요.',''); }
+  }
+  function loadBoard(){
+    if(!POPUP.APPS_SCRIPT_URL){ $('board').textContent=''; $('board').appendChild(el('div','empty','아직 연결 전이에요.')); return; }
+    post({action:'popup_board'}).then(function(j){
+      if(!(j&&j.ok)) throw new Error('bad');
+      board=j; fillSongs(j.songs,j.hot); fillAreas(j.areas); renderPeriod(); renderBoard();
+    }).catch(function(){ $('board').textContent=''; $('board').appendChild(el('div','empty','현황을 불러오지 못했어요. 잠시 후 새로 고쳐 주세요.')); });
+  }
+  loadBoard();
+
+  // 보내기
+  var sending=false;
+  $('popForm').addEventListener('submit',function(ev){
+    ev.preventDefault(); if(sending) return;
+    ['song','area','days','times','party','guest','consent'].forEach(function(k){ setErr(k,''); }); say('');
+    var song=$('p_song').value===DIRECT ? $('p_songText').value.trim() : $('p_song').value, bad=false;
+    if(!song){ setErr('song','원하는 곡을 골라 주세요.'); bad=true; }
+    if(!$('p_area').value){ setErr('area','지역(시·구)을 골라 주세요.'); bad=true; }
+    var days=picked('days'), times=picked('times'), party=picked('party')[0]||'';
+    if(!days.length){ setErr('days','가능한 요일을 하나 이상 골라 주세요.'); bad=true; }
+    if(!times.length){ setErr('times','가능한 시간대를 하나 이상 골라 주세요.'); bad=true; }
+    if(!party){ setErr('party','함께 올 인원을 골라 주세요.'); bad=true; }
+    var a=getAuth(), name='', phone='';
+    if(!a){
+      name=$('p_name').value.trim(); phone=$('p_phone').value.trim();
+      var d=phone.replace(/[\s-]/g,'');
+      if(!name){ setErr('guest','이름(별칭)을 적어 주세요.'); bad=true; }
+      else if(!/^01[016789]\d{7,8}$/.test(d)){ setErr('guest','휴대폰 번호 형식으로 적어 주세요. 예) 010-1234-5678'); bad=true; }
+    }
+    if(!$('p_consent').checked){ setErr('consent','개인정보 수집·이용에 동의해 주세요.'); bad=true; }
+    if(bad){ say('빠진 칸을 확인해 주세요.','error'); return; }
+    if(!POPUP.APPS_SCRIPT_URL){ say('아직 연결 전이에요. (시험용 화면) 입력 검사까지만 됐어요.',''); return; }
+    sending=true; $('p_btn').disabled=true; say('보내는 중...','');
+    post({action:'popup_submit',token:a?a.token:undefined,name:name,phone:phone,song:song,area:$('p_area').value,spot:$('p_spot').value.trim(),
+          days:days,times:times,party:party,note:$('p_note').value.trim(),consent:true,website:$('p_web').value})
+      .then(function(j){
+        if(j && j.ok){
+          $('doneText').textContent='"'+song+'" · '+$('p_area').value+' · '+days.join('·')+'요일 · '+times.join('·')+(j.replaced?' (같은 곡·지역으로 보냈던 신청은 이번 내용으로 바꿨어요)':'');
+          $('popForm').hidden=true; $('formTitle').hidden=true; $('doneBox').hidden=false; $('doneBox').focus();
+          setTimeout(loadBoard,500);
+        } else {
+          if(j && j.error==='login_required'){ try{ localStorage.removeItem(AUTH_KEY); }catch(e){} $('memberBox').hidden=true; $('guestBox').hidden=false; }
+          say((j&&j.message)||'보내지 못했어요. 잠시 후 다시 시도해 주세요.','error');
+        }
+      }).catch(function(){ say('연결에 문제가 있어요. 잠시 후 다시 시도해 주세요.','error'); })
+      .then(function(){ sending=false; $('p_btn').disabled=!!(board&&!board.open); });
+  });
+  $('againBtn').addEventListener('click',function(){
+    $('p_song').value=''; $('p_songText').value=''; $('p_songText').hidden=true; $('p_note').value='';
+    $('doneBox').hidden=true; $('popForm').hidden=false; $('formTitle').hidden=false; say(''); $('p_song').focus();
+  });
+})();
+</script>
+</body>
+</html>
