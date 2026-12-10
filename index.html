@@ -560,7 +560,7 @@ img[src*="logo-redcrew-red"]{filter:brightness(1.7)}   /* 검은 바탕에서 �
     <p class="note">아래 시간표는 2026년 9~11월 정규 수업 기록 기준이에요. 12월 이후 변동이 있을 수 있으니 신청 전에 꼭 문의로 확인해 주세요. 수업 장소는 지역 오픈채팅방으로 안내해요.</p>
 
     <div class="branch">
-      <h3>상봉 <span class="rchip" data-regof="상봉"></span></h3>
+      <h3>서울동부 <span class="rchip" data-regof="상봉"></span></h3>
       <table>
         <thead><tr><th>요일</th><th>시간</th></tr></thead>
         <tbody>
@@ -706,7 +706,7 @@ img[src*="logo-redcrew-red"]{filter:brightness(1.7)}   /* 검은 바탕에서 �
         <label for="r_branch">참여한 지점 <span class="req">필수</span></label>
         <select id="r_branch" aria-describedby="er_branch">
           <option value="">지점을 골라 주세요</option>
-          <option value="상봉">상봉</option>
+          <option value="상봉">서울동부</option>
           <option value="다산">다산</option>
           <option value="의정부">의정부</option>
           <option value="일산백석">일산백석</option>
@@ -772,7 +772,7 @@ img[src*="logo-redcrew-red"]{filter:brightness(1.7)}   /* 검은 바탕에서 �
     <details><summary>하루만 신청해도 되나요?</summary><p>원데이 클래스라 하루만 와도 돼요. 정규 수업 시간은 <a href="#classes">정규 시간표</a>를 확인해 주세요.</p></details>
     <details><summary>어떤 음악으로 춤추나요?</summary><p>90년대부터 2000년대까지의 가요·댄스곡이에요. 일산백석은 00~10년대 뉴트로 곡 위주로 진행해요.</p></details>
     <details><summary>회원님들 나이대는 어떻게 되나요?</summary><p>30~50대 회원님들이 주로 함께하세요. 일산백석은 30~40대가 많아요. 처음 오셔도, 혼자 오셔도 괜찮아요.</p></details>
-    <details><summary>오픈채팅방은 어디에 들어가면 되나요?</summary><p>신청한 지역의 방에 들어와 주세요. 상봉은 서울동부, 다산은 다산, 의정부는 의정부, 일산백석은 일산백석 방이에요. 커뮤니티 메뉴의 <a href="#chat">지역별 오픈채팅방</a>에서 입장할 수 있어요.</p></details>
+    <details><summary>오픈채팅방은 어디에 들어가면 되나요?</summary><p>신청한 지역의 방에 들어와 주세요. 서울동부·다산·의정부·일산백석 지역마다 같은 이름의 방이 있어요. 커뮤니티 메뉴의 <a href="#chat">지역별 오픈채팅방</a>에서 입장할 수 있어요.</p></details>
     <details><summary>수업료는 얼마인가요?</summary><p><span id="faqPrice"></span>자세한 내용은 <a href="#pass">수강권 안내</a>에서 볼 수 있어요.</p></details>
     <details><summary>어떻게 신청하나요?</summary><p>회원가입 후 수강권을 입금하면 운영자가 확인하고 횟수를 넣어 드려요. 그다음 로그인해서 '모집 중인 클래스'에서 원하는 수업의 '신청'을 누르면 바로 확정돼요.</p></details>
     <details><summary>무엇을 준비해 가야 하나요?</summary><p>실내용 운동화만 챙겨 오세요. 옷은 춤추기 편한 복장도 좋고, 음악에 맞춰 멋있게 입고 오셔도 좋아요.</p></details>
@@ -999,7 +999,7 @@ img[src*="logo-redcrew-red"]{filter:brightness(1.7)}   /* 검은 바탕에서 �
       var im=el('img','rvphoto'); im.alt=''; im.loading='lazy'; im.referrerPolicy='no-referrer'; im.src=r.photo;
       im.onerror=function(){ im.style.display='none'; }; c.appendChild(im);
     }
-    var meta=[]; if(r.branch) meta.push(r.branch); if(r.className) meta.push(r.className); if(r.date) meta.push(r.date);
+    var meta=[]; if(r.branch) meta.push(r.branch==='상봉'?'서울동부':r.branch); /* (2026-12-11) 화면에는 상봉 대신 서울동부 */ if(r.className) meta.push(r.className); if(r.date) meta.push(r.date);
     if(meta.length) c.appendChild(el('p','meta',meta.join(' · ')));
     var t=r.text||'';
     if(short && t.length>60) t=t.slice(0,60)+'…';
@@ -1167,6 +1167,8 @@ img[src*="logo-redcrew-red"]{filter:brightness(1.7)}   /* 검은 바탕에서 �
 (function(){
   var REGIONS = ['서울동부','다산','의정부','일산백석'];
   var BRANCHES = ['상봉','다산','의정부','일산백석'];
+  // (2026-12-11) 화면에 보이는 지점 이름. 시트·서버 값은 그대로 '상봉'
+  function brLabel(b){ return b==='상봉' ? '서울동부' : b; }
   function $(id){ return document.getElementById(id); }
   var openClasses={};   // 지금 신청할 수 있는 모집글(id -> 모집글)
   var lastList=[];
@@ -1388,7 +1390,7 @@ img[src*="logo-redcrew-red"]{filter:brightness(1.7)}   /* 검은 바탕에서 �
     if(!a){ ask(loginAsk()); return; }
     var late = c.startDate < addDays(seoulToday(),3);
     ask({title:c.name+' 신청할까요?',
-      text:c.branch+' · '+c.startDate+' '+c.schedule+'\n장소: '+(c.place||'오픈채팅방으로 안내')+'\n\n'
+      text:brLabel(c.branch)+' · '+c.startDate+' '+c.schedule+'\n장소: '+(c.place||'오픈채팅방으로 안내')+'\n\n'
         +(!c.deduct ? '수강권이 없어도 참여할 수 있고, 횟수가 차감되지 않아요.' : late ? '수업이 2일 안으로 남아서, 신청하면 바로 '+c.deduct+'회가 차감되고 취소해도 돌려받을 수 없어요.' : '수업 3일 전까지는 차감 없이 취소할 수 있어요. 2일 전이 되면 '+c.deduct+'회가 자동으로 차감되고 돌려받을 수 없어요.')
         +'\n신청을 누르면 이 환불 규정에 동의하는 것으로 처리돼요.',
       yes:'신청', no:'돌아가기',
@@ -1404,7 +1406,7 @@ img[src*="logo-redcrew-red"]{filter:brightness(1.7)}   /* 검은 바탕에서 �
   function waitClass(c){
     var a=getAuth(); if(!a){ ask(loginAsk()); return; }
     ask({title:c.name+' 대기 신청할까요?',
-      text:c.branch+' · '+c.startDate+' '+c.schedule+'\n\n'
+      text:brLabel(c.branch)+' · '+c.startDate+' '+c.schedule+'\n\n'
         +(c.startDate < addDays(seoulToday(),3) ? "자리가 나면 이 화면에 '신청' 버튼이 다시 보여요. 먼저 누른 분이 신청돼요."
           : "수업 3일 전까지 자리가 나면 대기 순서대로 자동으로 신청돼요. 2일 전부터는 자동으로 신청되지 않고, 자리가 나면 '신청' 버튼이 다시 보여요.")
         +'\n대기 중에는 횟수가 차감되지 않아요. 신청됐는지는 마이페이지에서 확인해 주세요.'
@@ -1459,7 +1461,7 @@ img[src*="logo-redcrew-red"]{filter:brightness(1.7)}   /* 검은 바탕에서 �
     }
     var b=el('div','rbody');
     var tags=el('div','rtags');
-    tags.appendChild(el('span','rchip',c.branch));
+    tags.appendChild(el('span','rchip',brLabel(c.branch)));
     var rg=regionOf(c.branch); if(rg) tags.appendChild(el('span','rchip',rg+' 방'));
     var mine=myApp(c.id), full=c.closed && c.reason==='full';
     tags.appendChild(c.closed ? el('span','badge closed',full?'정원 마감':'마감') : el('span','badge','모집 중'));

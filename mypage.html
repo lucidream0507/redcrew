@@ -155,6 +155,7 @@ img[src*="logo-redcrew-red"]{filter:brightness(1.7)}   /* 검은 바탕에서 �
   var AUTH_KEY='redcrew_auth';
   function el(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x!==undefined&&x!==null) e.textContent=x; return e; }
   function clear(n){ while(n.firstChild) n.removeChild(n.firstChild); }
+  function brLabel(b){ return b==='상봉' ? '서울동부' : b; }   // (2026-12-11) 화면에는 상봉 대신 서울동부(시트 값은 그대로)
   function getAuth(){ try{ var a=JSON.parse(localStorage.getItem(AUTH_KEY)||'null'); return (a && /^[0-9a-f]{64}$/.test(a.token)) ? a : null; }catch(e){ return null; } }
   function say(t,err){ var m=$('msg'); m.textContent=t; m.className='notice'+(err?' error':''); m.hidden=!t; }
   function row(tb, cells){ var tr=el('tr'); cells.forEach(function(c){ var td=el('td'); if(c && c.nodeType) td.appendChild(c); else td.textContent=(c==null?'':String(c)); tr.appendChild(td); }); tb.appendChild(tr); }
@@ -256,17 +257,17 @@ img[src*="logo-redcrew-red"]{filter:brightness(1.7)}   /* 검은 바탕에서 �
     if(d.me.status==='가입신청'){ $('cUntil').textContent=''; $('cDetail').textContent='가입 승인(입금 확인) 전이에요. 입금하시면 운영자가 확인 후 횟수를 넣어 드려요.'; }
     // 내 정보
     var mb=$('meBody'); clear(mb);
-    [['이름(별칭)',d.me.name],['회원번호',d.me.id],['연락처',d.me.phone],['주 지점',d.me.branch||'-'],['회원 상태',d.me.status],['가입일',d.me.joinDate||'-']]
+    [['이름(별칭)',d.me.name],['회원번호',d.me.id],['연락처',d.me.phone],['주 지점',brLabel(d.me.branch)||'-'],['회원 상태',d.me.status],['가입일',d.me.joinDate||'-']]
       .forEach(function(r){ var tr=el('tr'); tr.appendChild(el('th',null,r[0])); tr.appendChild(el('td',null,r[1])); mb.appendChild(tr); });
     var cb=$('chatBtns'); clear(cb);
     if(d.chat && d.chat.url && /^https:\/\/open\.kakao\.com\//i.test(d.chat.url)){ var a=el('a','btn ghost',d.chat.region+' 오픈채팅방'); a.href=d.chat.url; a.target='_blank'; a.rel='noopener noreferrer'; cb.appendChild(a); }
     $('payInfo').textContent=d.payInfo||'';
     // 표
     fill('passBody','passEmpty',d.passes,function(p){ return [p.product,p.payDate,p.firstUse||'첫 수업 전',p.expiry||('첫 수업일부터 '+(p.months||'?')+'개월'),p.remaining+' / '+p.total+'회',chip(p.state,p.state.indexOf('사용 가능')===0?'ok':(p.state==='기간 지남'?'warn':''))]; });
-    fill('appBody','appEmpty',d.applications,function(a){ return [a.ts.slice(0,10),a.className,[a.branch,a.schedule,a.place?('장소 '+a.place):'장소 오픈채팅방 안내'].filter(Boolean).join(' · '),a.startDate||'-',chip(a.status,a.status==='확정'?'ok':(a.status==='취소'?'warn':'')),cancelBtn(a)]; });
+    fill('appBody','appEmpty',d.applications,function(a){ return [a.ts.slice(0,10),a.className,[brLabel(a.branch),a.schedule,a.place?('장소 '+a.place):'장소 오픈채팅방 안내'].filter(Boolean).join(' · '),a.startDate||'-',chip(a.status,a.status==='확정'?'ok':(a.status==='취소'?'warn':'')),cancelBtn(a)]; });
     var nAtt=d.attendance.filter(function(x){ return x.type==='출석'; });
     $('attSum').textContent = nAtt.length ? ('지금까지 '+nAtt.length+'번 참석했어요. 최근 참석 '+nAtt[0].date+(nAtt[0].className?' · '+nAtt[0].className:'')) : '';
-    fill('attBody','attEmpty',d.attendance,function(x){ return [x.date,x.className||'-',x.branch||'-',x.type,x.delta?x.delta+'회':'0']; });
+    fill('attBody','attEmpty',d.attendance,function(x){ return [x.date,x.className||'-',brLabel(x.branch)||'-',x.type,x.delta?x.delta+'회':'0']; });
     fill('rvBody','rvEmpty',d.reviews,function(r){ return [r.date,(r.text.length>40?r.text.slice(0,40)+'…':r.text),r.state,chip(r.recog,r.recog==='인정'?'ok':'')]; });
     var ev=[]; d.events.forEach(function(e){ ev.push({date:e.date,t:'🎉 행사 참여: '+e.name}); }); g.history.forEach(function(h){ ev.push({date:h.date,t:'등급 '+h.from+' → '+h.to}); });
     ev.sort(function(a,b){ return a.date<b.date?1:-1; });
