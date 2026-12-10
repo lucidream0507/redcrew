@@ -13,7 +13,8 @@
    APPS_SCRIPT_URL 은 index.html 맨 위 SITE.APPS_SCRIPT_URL 과 같은 주소를 넣어요.
    (2026-12-03 F) 가입할 때 비밀번호를 만들고, 가입하면 바로 로그인돼요.
    비밀번호는 시트에 원래 글자로 남지 않고 '소금$해시'로만 저장돼요.
-   가입하면 시트 '회원' 탭에 '가입신청'으로 들어가고, 대표가 입금 확인 후 '입금 확인·횟수 넣기'를 하면 승인돼요.
+   (2026-12-11) 가입 승인 절차 없앰: 가입하면 시트 '회원' 탭에 바로 '이용중'으로 들어가요.
+   수강권 수업은 대표가 입금 확인 후 '입금 확인·횟수 넣기'를 해야 신청할 수 있어요.
    ===================================================================== */
 var JOIN = {
   NAME_EN: "REDCREW",
@@ -137,14 +138,14 @@ img[src*="logo-redcrew-red"]{filter:brightness(1.7)}   /* 검은 바탕에서 �
     <!-- (2026-12-10) 소식 문자 수신 동의는 뺐어요. 새 클래스·파티 소식은 오픈채팅방으로만 알려요 -->
 
     <div class="hp" aria-hidden="true"><label for="j_web">홈페이지 (비워 두세요)</label><input type="text" id="j_web" tabindex="-1" autocomplete="off"></div>
-    <div class="btns"><button type="submit" class="btn" id="j_submit">가입 신청 보내기</button><a class="btn ghost" href="login.html">이미 회원이에요(로그인)</a></div>
+    <div class="btns"><button type="submit" class="btn" id="j_submit">회원가입 하기</button><a class="btn ghost" href="login.html">이미 회원이에요(로그인)</a></div>
     <p class="notice" id="j_notice" hidden role="status"></p>
   </form>
 
   <div class="done" id="joinDone" hidden tabindex="-1">
     <p class="eyebrow" style="font-size:clamp(40px,11vw,64px)">WELCOME</p>
-    <h1>가입 신청이 접수됐어요</h1>
-    <p>가입과 함께 로그인됐어요. <b>다음 단계: 수강권 금액을 입금해 주세요.</b> 운영자가 입금을 확인하고 횟수를 넣어 드리면 바로 수업 신청을 할 수 있어요. 모든 수업 안내는 가입하신 연락처로 <b>카카오톡과 문자</b>로 드려요.</p>
+    <h1>회원가입이 끝났어요</h1>
+    <p>이제 REDCREW 회원이에요. 가입과 함께 로그인됐어요. 수강권이 필요 없는 수업은 지금 바로 신청할 수 있어요. <b>수강권 수업은 수강권 금액을 입금해 주세요.</b> 운영자가 입금을 확인하고 횟수를 넣어 드리면 신청할 수 있어요. 모든 수업 안내는 가입하신 연락처로 <b>카카오톡과 문자</b>로 드려요.</p>
     <p id="payWrap" class="box" style="margin:10px 0">입금 안내: <b id="payInfo">카카오뱅크 7942-37-80852 (예금주 김상훈)</b><br><span style="font-size:14px">수강권: 1회권·4회권(첫 수업일부터 2개월), 10회권(3개월). 입금자명은 <b id="doneName"></b> (가입한 이름) 그대로 해 주세요.</span></p>
     <p id="doneChatWrap">주로 다닐 지역의 오픈채팅방에 들어와 주세요. 공지·취소 자리·새 클래스 소식을 알려 드려요. <b>오픈채팅방 닉네임도 가입한 이름으로 맞춰 주세요.</b></p>
     <div class="btns"><a class="btn" id="doneChat" href="#" target="_blank" rel="noopener">오픈채팅방 들어가기</a><a class="btn ghost" href="index.html#pass">수강권 안내 보기</a><a class="btn ghost" href="index.html#recruit">모집 중인 클래스</a></div>
@@ -221,7 +222,7 @@ img[src*="logo-redcrew-red"]{filter:brightness(1.7)}   /* 검은 바탕에서 �
     fetch(JOIN.APPS_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)})
       .then(function(r){ return r.json(); })
       .then(function(j){
-        sending=false; b.disabled=false; b.textContent='가입 신청 보내기';
+        sending=false; b.disabled=false; b.textContent='회원가입 하기';
         if(!j||!j.ok){ notice((j&&j.message)||'보내지 못했어요. 잠시 후 다시 시도해 주세요.',true); if(j&&j.error==='exists') $('j_phone').focus(); if(j&&j.error==='name_taken'){ checkedName=''; nameMsg(j.message,'err'); $('j_name').focus(); } return; }
         $('doneName').textContent=j.name||name;
         $('j_pw').value=''; $('j_pw2').value='';
@@ -231,7 +232,7 @@ img[src*="logo-redcrew-red"]{filter:brightness(1.7)}   /* 검은 바탕에서 �
         if(url && /^https:\/\/open\.kakao\.com\//i.test(url)){ a.href=url; a.removeAttribute('aria-disabled'); } else { a.removeAttribute('href'); a.setAttribute('aria-disabled','true'); a.classList.add('ghost'); }
         $('joinForm').hidden=true; $('joinDone').hidden=false; $('joinDone').focus(); window.scrollTo(0,0);
       })
-      .catch(function(){ sending=false; b.disabled=false; b.textContent='가입 신청 보내기'; notice('연결에 실패했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.',true); });
+      .catch(function(){ sending=false; b.disabled=false; b.textContent='회원가입 하기'; notice('연결에 실패했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.',true); });
   });
 })();
 </script>

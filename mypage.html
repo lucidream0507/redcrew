@@ -254,10 +254,11 @@ img[src*="logo-redcrew-red"]{filter:brightness(1.7)}   /* 검은 바탕에서 �
     $('cUntil').textContent = !live.length ? '사용할 수 있는 수강권이 없어요.' :
       '사용 기한: '+live.map(function(p){ return p.product+' '+p.remaining+'회 → '+(p.expiry?p.expiry+'까지':'첫 수업일부터 '+(p.months||'?')+'개월'); }).join(' / ');
     $('cDetail').textContent='지금 신청할 수 있는 횟수 '+Math.max(0,cr.available)+'회'+(cr.reserved?' (이미 신청해 둔 수업 '+cr.reserved+'회 제외)':'')+(cr.expiredLeft?' · 기한이 지나 못 쓰는 '+cr.expiredLeft+'회':'');
-    if(d.me.status==='가입신청'){ $('cUntil').textContent=''; $('cDetail').textContent='가입 승인(입금 확인) 전이에요. 입금하시면 운영자가 확인 후 횟수를 넣어 드려요.'; }
+    // (2026-12-11) 가입 승인 절차 없앰: 횟수가 없으면 입금 안내만
+    if(cr.remaining===0 && !cr.reserved){ $('cUntil').textContent=''; $('cDetail').textContent='수강권을 입금하시면 운영자가 확인 후 횟수를 넣어 드려요. 수강권이 필요 없는 수업은 지금도 신청할 수 있어요.'; }
     // 내 정보
     var mb=$('meBody'); clear(mb);
-    [['이름(별칭)',d.me.name],['회원번호',d.me.id],['연락처',d.me.phone],['주 지점',brLabel(d.me.branch)||'-'],['회원 상태',d.me.status],['가입일',d.me.joinDate||'-']]
+    [['이름(별칭)',d.me.name],['회원번호',d.me.id],['연락처',d.me.phone],['주 지점',brLabel(d.me.branch)||'-'],['회원 상태',d.me.status==='가입신청'?'이용중':d.me.status],['가입일',d.me.joinDate||'-']]
       .forEach(function(r){ var tr=el('tr'); tr.appendChild(el('th',null,r[0])); tr.appendChild(el('td',null,r[1])); mb.appendChild(tr); });
     var cb=$('chatBtns'); clear(cb);
     if(d.chat && d.chat.url && /^https:\/\/open\.kakao\.com\//i.test(d.chat.url)){ var a=el('a','btn ghost',d.chat.region+' 오픈채팅방'); a.href=d.chat.url; a.target='_blank'; a.rel='noopener noreferrer'; cb.appendChild(a); }

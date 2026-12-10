@@ -29,7 +29,7 @@ var SITE = {
   /* 지역별 카카오 오픈채팅방 주소 (아직 없음 -> 비워 둠. 비면 버튼에 '준비 중' 표시)
      주소는 https://open.kakao.com/ 으로 시작해야 해요.
      시트 '설정' 탭에 값이 있으면(관리자페이지 > 설정) 그 값이 우선이에요. */
-  STAFF_CHAT: "",    // 문의용 운영진 오픈채팅방 주소 (2026-12-04 대표). 비면 '준비 중'
+  STAFF_CHAT: "https://open.kakao.com/o/sKB8fU0i",    // (2026-12-11 대표) 문의용 운영진 오픈채팅방 주소 (2026-12-04 대표). 비면 '준비 중'
   OPENCHAT: {
     "서울동부": "https://open.kakao.com/o/g6uImT0i",    // 상봉 포함 (가정: 대표 확인 필요). 2026-12-10 주소 반영
     "다산":     "",
@@ -1329,7 +1329,7 @@ img[src*="logo-redcrew-red"]{filter:brightness(1.7)}   /* 검은 바탕에서 �
     if(loaded) renderList();   // 신청/신청취소 버튼을 로그인 상태에 맞춰요
     if(on){
       $('meName').textContent=a.name||'회원';
-      if(me) $('meCredit').textContent = me.status==='가입신청' ? '아직 가입 승인(입금 확인) 전이에요. 입금이 확인되면 횟수가 들어가고 신청할 수 있어요.'
+      if(me) $('meCredit').textContent = (me.remaining===0 && !me.reserved) ? '아직 수강권 횟수가 없어요. 수강권이 필요 없는 수업은 바로 신청할 수 있고, 수강권 수업은 입금이 확인되면 횟수가 들어가요.'   // (2026-12-11) 가입 승인 절차 없앰
         : ('유효한 남은 횟수 '+me.remaining+'회'+(me.reserved?', 이미 신청해 둔 수업 '+me.reserved+'회':'')+' → 지금 신청할 수 있는 횟수 '+Math.max(0,me.available)+'회'+(me.soonestExpiry?' (가장 빠른 만료 '+me.soonestExpiry+')':''));
       // (K) 내 등급과 다음 등급까지 남은 조건(등급용 카운트 기준)
       var gb=$('meGrade'); clearNode(gb); gb.hidden=!(me && me.grade);
