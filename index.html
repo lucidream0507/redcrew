@@ -255,6 +255,8 @@ button.btn{width:100%}
 .calhead b{font-family:var(--head);font-weight:400;font-size:24px;letter-spacing:.04em}
 .calhead button{font:inherit;font-weight:800;border:1px solid var(--line);background:#000;color:#fff;padding:4px 14px;cursor:pointer;min-height:40px}
 .calhead button:hover{background:#fff;color:#000}
+.calhead b,.calhead button{white-space:nowrap}
+@media(max-width:380px){.calhead{gap:4px}.calhead b{font-size:19px;letter-spacing:0}.calhead button{padding:4px 8px;font-size:14px}}
 .calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
 .calgrid .dow{font-size:13px;font-weight:800;color:var(--muted)}
 .calgrid .dow:first-child{color:var(--point-text)}
@@ -1488,7 +1490,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
     ask({title:c.name+' 신청할까요?',
       text:brLabel(c.branch)+' · '+c.startDate+' '+c.schedule+'\n장소: '+(c.place||'오픈채팅방으로 안내')+'\n\n'
         +(!c.deduct ? '수강권이 없어도 참여할 수 있고, 횟수가 차감되지 않아요.' : late ? '수업이 2일 안으로 남아서, 신청하면 바로 '+c.deduct+'회가 차감되고 취소해도 돌려받을 수 없어요.' : '수업 3일 전까지는 차감 없이 취소할 수 있어요. 2일 전이 되면 '+c.deduct+'회가 자동으로 차감되고 돌려받을 수 없어요.')
-        +'\n신청을 누르면 이 환불 규정에 동의하는 것으로 처리돼요.',
+        +(c.deduct?'\n신청을 누르면 이 환불 규정에 동의하는 것으로 처리돼요.':''),
       yes:'신청', no:'돌아가기',
       onYes:function(){
         return post({action:'apply',token:a.token,classIds:[c.id],consent:true,refundAgree:true}).then(function(j){
@@ -1506,7 +1508,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
         +(c.startDate < addDays(seoulToday(),3) ? "자리가 나면 이 화면에 '신청' 버튼이 다시 보여요. 먼저 누른 분이 신청돼요."
           : "수업 3일 전까지 자리가 나면 대기 순서대로 자동으로 신청돼요. 2일 전부터는 자동으로 신청되지 않고, 자리가 나면 '신청' 버튼이 다시 보여요.")
         +'\n대기 중에는 횟수가 차감되지 않아요. 신청됐는지는 마이페이지에서 확인해 주세요.'
-        +'\n대기 신청을 누르면 환불 규정(수업 2일 전부터 차감)에 동의하는 것으로 처리돼요.',
+        +(c.deduct?'\n대기 신청을 누르면 환불 규정(수업 2일 전부터 차감)에 동의하는 것으로 처리돼요.':''),
       yes:'대기 신청', no:'돌아가기',
       onYes:function(){
         return post({action:'apply',wait:true,token:a.token,classIds:[c.id],consent:true,refundAgree:true}).then(function(j){
