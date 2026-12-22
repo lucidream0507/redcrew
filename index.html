@@ -419,7 +419,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
 .list.firstlist li,.list.firstlist li:last-child{position:relative;border:1px solid var(--line-soft);background:var(--bg2);padding:16px 16px 16px 62px;font-size:16px;line-height:1.7;color:#d6d6d6}
 .list.firstlist .ic{position:absolute;left:18px;top:14px;font-size:26px;line-height:1.3}
 .list.firstlist b{display:block;font-size:20px;font-weight:700;line-height:1.45;margin:0 0 4px;color:#fff}
-@media(min-width:760px){.list.firstlist{grid-template-columns:1fr 1fr}.list.firstlist li:last-child{grid-column:1/-1}}
+@media(min-width:760px){.list.firstlist{grid-template-columns:1fr 1fr}}
 /* (2026-12-22) 자주 묻는 질문: 지역별 클래스 장소 */
 .places{list-style:none;margin:0 18px 14px;padding:0;border-top:1px solid var(--line-soft)}
 .places li{display:grid;grid-template-columns:5.2em 1fr;gap:2px 12px;padding:12px 0;border-bottom:1px solid var(--line-soft);line-height:1.6}
@@ -442,7 +442,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
 #about .lead b,#about .leadsub b{color:var(--point-text)}
 #about .leadsub{font-size:17px;line-height:1.8;color:#e6e6e6;margin:0 0 12px;max-width:46em}
 #about .aboutlist{margin-top:24px}
-#about .aboutlist a{color:#fff}
+.list.firstlist a{color:#fff}
 @media(min-width:760px){.list.aboutlist li:last-child{grid-column:auto}}
 </style>
 </head>
@@ -734,9 +734,10 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
     <ul class="list firstlist">
       <li><span class="ic" aria-hidden="true">🌱</span><b>춤이 처음이어도 괜찮아요</b> 그날 배우고, 같이 놀면 돼요.</li>
       <li><span class="ic" aria-hidden="true">🙋</span><b>혼자 와도 괜찮아요</b> 혼자 오시는 분이 대부분이에요.</li>
-      <li><span class="ic" aria-hidden="true">👟</span><b>준비물</b> 실내용 운동화만 챙겨 오세요.</li>
-      <li><span class="ic" aria-hidden="true">👕</span><b>복장</b> 춤추기 편한 옷이면 돼요.<br>음악에 맞춰 멋있게 차려입고 오셔도 좋아요.</li>
+      <li><span class="ic" aria-hidden="true">👟</span><b>준비물</b> 실내용 운동화와 마실 물을 챙겨 오세요.</li>
       <li><span class="ic" aria-hidden="true">⏰</span><b>수업 시간</b> 55분 동안 한 곡의 1절을 배워요.</li>
+      <li><span class="ic" aria-hidden="true">👕</span><b>복장</b> 춤추기 편한 옷이면 돼요.<br>음악에 맞춰 멋있게 차려입고 오셔도 좋아요.</li>
+      <li><span class="ic" aria-hidden="true">📍</span><b>장소</b> 지하철역 가까운 연습실이에요.<br>정확한 장소는 <a href="#chat">지역별 오픈채팅방</a>에서 알려 드려요.</li>
     </ul>
     <div class="photos" id="firstPhoto" style="grid-template-columns:1fr">
       <div class="photo">사진: 처음 온 분이 거울 앞에서 따라 하는 장면</div>
@@ -863,7 +864,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
     <details><summary>오픈채팅방은 어디에 들어가면 되나요?</summary><p>신청한 지역의 방에 들어와 주세요. 서울동부·다산·의정부·일산백석 지역마다 같은 이름의 방이 있어요. '커뮤니티' 메뉴의 <a href="#chat">지역별 오픈채팅방</a>에서 입장할 수 있어요.</p></details>
     <details><summary>수업료는 얼마인가요?</summary><p><span id="faqPrice"></span>자세한 내용은 <a href="#pass">수강권 안내</a>에서 볼 수 있어요.</p></details>
     <details><summary>어떻게 신청하나요?</summary><p>회원가입 후 수강권을 입금하면 운영자가 확인하고 횟수를 넣어 드려요. 그다음 로그인해서 '모집 중인 클래스'에서 원하는 수업의 '신청'을 누르면 바로 확정돼요.</p></details>
-    <details><summary>무엇을 준비해 가야 하나요?</summary><p>실내용 운동화만 챙겨 오세요. 옷은 춤추기 편한 복장도 좋고, 음악에 맞춰 멋있게 입고 오셔도 좋아요.</p></details>
+    <details><summary>무엇을 준비해 가야 하나요?</summary><p>실내용 운동화와 마실 물을 챙겨 오세요. 옷은 춤추기 편한 복장도 좋고, 음악에 맞춰 멋있게 입고 오셔도 좋아요.</p></details>
     <details><summary>수업은 얼마나 하나요?</summary><p>한 타임 55분이고, 한 곡의 1절을 배워요.</p></details>
     <details><summary>혼자 가도 어색하지 않을까요?</summary><p>혼자 오시는 분이 대부분이에요. 편하게 오세요.</p></details>
     <details><summary>취소나 환불이 되나요?</summary><p>수업일 기준 3일 전까지 취소하면 100% 환불(횟수 차감 없음)이에요. 수업 2일 전부터는 환불이 안 되고 횟수가 차감돼요. 예를 들어 수업이 12/12이면 12/9까지는 환불, 12/10부터는 환불 불가·차감이에요. 4회권과 10회권은 중간 환불이 어렵습니다.</p></details>
