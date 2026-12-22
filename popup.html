@@ -306,7 +306,14 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
       else if(!/^01[016789]\d{7,8}$/.test(d)){ setErr('guest','휴대폰 번호 형식으로 적어 주세요. 예) 010-1234-5678'); bad=true; }
     }
     if(!$('p_consent').checked){ setErr('consent','개인정보 수집·이용에 동의해 주세요.'); bad=true; }
-    if(bad){ say('빠진 칸을 확인해 주세요.','error'); return; }
+    if(bad){
+      say('거의 다 됐어요! 빨간 글씨로 표시된 칸만 채워 주세요.','error');
+      // (2026-12-22) 첫 번째 빠진 칸으로 데려가요
+      var miss={song:$('p_song').value===DIRECT?$('p_songText'):$('p_song'),area:$('p_area'),days:document.querySelector('input[name=days]'),times:document.querySelector('input[name=times]'),party:document.querySelector('input[name=party]'),guest:$('p_name').value.trim()?$('p_phone'):$('p_name'),consent:$('p_consent')};
+      var k=Object.keys(miss).filter(function(x){ return $('e_'+x).textContent; })[0];
+      if(k){ miss[k].focus({preventScroll:true}); miss[k].scrollIntoView({block:'center',behavior:'smooth'}); }
+      return;
+    }
     if(!POPUP.APPS_SCRIPT_URL){ say('아직 연결 전이에요. (시험용 화면) 입력 검사까지만 됐어요.',''); return; }
     sending=true; $('p_btn').disabled=true; say('보내는 중...','');
     post({action:'popup_submit',token:a?a.token:undefined,name:name,phone:phone,song:song,area:$('p_area').value,spot:$('p_spot').value.trim(),
@@ -322,6 +329,11 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
         }
       }).catch(function(){ say('연결에 문제가 있어요. 잠시 후 다시 시도해 주세요.','error'); })
       .then(function(){ sending=false; $('p_btn').disabled=!!(board&&!board.open); });
+  });
+  // 칸을 채우면 그 칸의 빨간 안내를 바로 지워요
+  $('popForm').addEventListener('input',function(e){
+    var t=e.target, k={p_song:'song',p_songText:'song',p_area:'area',p_name:'guest',p_phone:'guest',p_consent:'consent'}[t.id]||{days:'days',times:'times',party:'party'}[t.name];
+    if(k) setErr(k,'');
   });
   $('againBtn').addEventListener('click',function(){
     $('p_song').value=''; $('p_songText').value=''; $('p_songText').hidden=true; $('p_note').value='';

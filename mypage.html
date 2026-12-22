@@ -72,11 +72,24 @@ dialog.ask .askbtns .btn{margin:0}
 dialog.ask{max-height:calc(100dvh - 32px);overflow:auto}
 .leave{width:100%;display:grid;gap:6px}
 .leave label{font-weight:800;margin-top:6px}
-.leave select,.leave textarea,.leave input[type=password]{width:100%;padding:10px;font:inherit;font-size:16px;background:#000;color:#fff;border:1px solid var(--line)}
+.leave select,.leave textarea,.leave .pwrow input{width:100%;padding:10px;font:inherit;font-size:16px;background:#000;color:#fff;border:1px solid var(--line)}
 .leave .lchk{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--point-text);padding:10px 12px}
 .leave .lchk input{width:20px;height:20px;flex:none;margin:3px 0 0}
 dialog.ask .leave .lerr{margin:4px 0;color:var(--point-text);font-weight:800}
 img[src*="logo-redcrew-red"]{filter:brightness(1.7)}   /* 검은 바탕에서 어두운 빨강이 묻히지 않게 조금 밝게 */
+/* (2026-12-22) 비밀번호 보기 버튼 */
+.pwrow{display:flex;gap:8px}
+.pwrow input{flex:1;min-width:0}
+.pwbtn{flex:none;min-width:64px;min-height:48px;padding:0 12px;border:1px solid var(--line);background:transparent;color:#fff;cursor:pointer;font-family:var(--title);font-weight:700;font-size:15px}
+/* (2026-12-22) 신청한 수업 카드 */
+.apps{display:grid;gap:10px;margin:0}
+.appc{border:1px solid var(--line-soft);background:#000;padding:14px}
+.appc .t{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:0;font-family:var(--title);font-weight:700}
+.appc p{margin:4px 0 0;font-size:15px}
+.appc .btn{margin-top:10px}
+.oldapps{margin-top:12px}
+.oldapps summary{cursor:pointer;padding:8px 0;font-size:15px}
+@media(max-width:480px){.bar .in{padding:8px 12px;gap:6px}.bar img{height:52px;margin:-6px 0}.mini{padding:0 10px}}
 /* ===== 글꼴 (2026-12-22): 제목·버튼 = 굵은 고딕(Noto Sans KR), 본문 = 돋움(고운돋움) ===== */
 :root{
   --title:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;
@@ -119,6 +132,14 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
   <p class="notice" id="msg" role="status" hidden></p>
 
   <div id="content" hidden>
+    <!-- (2026-12-22) 가장 자주 보는 '신청한 수업'을 맨 위에 카드로 -->
+    <section class="card" aria-labelledby="t_app"><h2 id="t_app">신청한 수업</h2>
+      <div class="apps" id="appList"></div>
+      <div id="appEmpty" hidden><p class="empty">아직 신청한 수업이 없어요. 마음에 드는 한 곡, 같이 춰 볼까요?</p><div class="btns"><a class="btn" href="index.html#recruit">수업 고르러 가기</a></div></div>
+      <details class="oldapps" id="appOld" hidden><summary id="appOldT"></summary><div class="apps" id="appOldList"></div></details>
+      <p class="muted" style="margin:12px 0 0">수업일 기준 3일 전까지는 차감 없이 취소돼요. 2일 전이 되면 횟수가 자동으로 차감되고, 취소해도 돌려받을 수 없어요. 정원이 찬 수업은 '대기'로 보이고, 자리가 나면 순서대로 '확정'으로 바뀌어요.</p>
+    </section>
+
     <div class="grid">
       <section class="card" aria-labelledby="t_grade">
         <h2 id="t_grade">내 등급</h2>
@@ -152,15 +173,10 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
 
     <section class="card" aria-labelledby="t_pass"><h2 id="t_pass">내 수강권 내역</h2>
       <div class="tw"><table><thead><tr><th>수강권</th><th>입금일</th><th>첫 수업일</th><th>사용 기한</th><th>남은/총</th><th>상태</th></tr></thead><tbody id="passBody"></tbody></table></div>
-      <p class="empty" id="passEmpty" hidden>아직 수강권이 없어요. 입금하시면 운영자가 확인 후 넣어 드려요. 입금 계좌: <b id="payInfo"></b></p>
+      <p class="empty" id="passEmpty" hidden>아직 수강권이 없어요. 입금하시면 운영자가 확인 후 넣어 드려요. 입금 계좌: <b id="payInfo"></b><br><button type="button" class="btn ghost" id="copyBtn" style="margin-top:8px">계좌번호 복사</button></p>
       <p class="muted" style="margin:6px 0 0">1회권·4회권은 첫 수업에 참여한 날부터 2개월, 10회권은 3개월 안에 사용해요. 4회·10회는 이용 횟수이며 신청 인원이 아닙니다. 4회권과 10회권은 중간 환불이 어렵습니다.</p>
     </section>
 
-    <section class="card" aria-labelledby="t_app"><h2 id="t_app">신청한 수업</h2>
-      <div class="tw"><table><thead><tr><th>신청일</th><th>클래스</th><th>일정·장소</th><th>시작</th><th>상태</th><th>취소</th></tr></thead><tbody id="appBody"></tbody></table></div>
-      <p class="empty" id="appEmpty" hidden>아직 신청한 수업이 없어요.</p>
-      <p class="muted" style="margin:6px 0 0">'신청취소'를 누르면 취소돼요. 수업일 기준 3일 전까지는 차감 없이 취소돼요. 2일 전이 되면 횟수가 자동으로 차감되고, 취소해도 돌려받을 수 없어요. 정원이 찬 수업은 '대기'로 보이고, 자리가 나면 순서대로 '확정'으로 바뀌어요.</p>
-    </section>
 
 
     <div class="grid">
@@ -194,6 +210,15 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
   function getAuth(){ try{ var a=JSON.parse(localStorage.getItem(AUTH_KEY)||'null'); return (a && /^[0-9a-f]{64}$/.test(a.token)) ? a : null; }catch(e){ return null; } }
   function say(t,err){ var m=$('msg'); m.textContent=t; m.className='notice'+(err?' error':''); m.hidden=!t; }
   function row(tb, cells){ var tr=el('tr'); cells.forEach(function(c){ var td=el('td'); if(c && c.nodeType) td.appendChild(c); else td.textContent=(c==null?'':String(c)); tr.appendChild(td); }); tb.appendChild(tr); }
+  /* (2026-12-22) 계좌번호 복사. 막혀 있는 브라우저면 직접 적도록 알려 줘요 */
+  function copyAcct(btn, text){
+    var m=/\d[\d-]{7,}\d/.exec(text||''), no=m?m[0]:'';
+    function done(ok){ btn.textContent=ok?'복사했어요 ✓':'복사가 안 돼요. 길게 눌러 복사해 주세요'; setTimeout(function(){ btn.textContent='계좌번호 복사'; },2500); }
+    function old(){ var t=document.createElement('textarea'), ok=false; t.value=no; t.style.cssText='position:fixed;opacity:0'; document.body.appendChild(t); t.select(); try{ ok=document.execCommand('copy'); }catch(e){} document.body.removeChild(t); done(ok); }
+    if(!no){ done(false); return; }
+    if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(no).then(function(){ done(true); },old); else old();
+  }
+  $('copyBtn').addEventListener('click',function(){ copyAcct(this,$('payInfo').textContent); });
   function chip(t,kind){ return el('span','chip'+(kind?' '+kind:''),t); }
   function fill(tbId, emptyId, list, map){ var tb=$(tbId); clear(tb); $(emptyId).hidden=list.length>0; list.forEach(function(x){ row(tb,map(x)); }); }
 
@@ -210,7 +235,12 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
         if(o.check && !o.check()) return;   // 빠진 칸이 있으면 창을 그대로 두고 알려 줘요
         askBusy=true; Array.prototype.forEach.call(box.querySelectorAll('button,input,select,textarea'),function(b){ b.disabled=true; }); y.textContent='처리 중...';
         o.onYes().catch(function(){ return {title:'연결에 문제가 있어요',text:'처리됐는지 확인하지 못했어요. 새로 고침해서 신청 상태를 먼저 확인해 주세요.'}; })
-          .then(function(r){ askBusy=false; ask(r); });
+          .then(function(r){
+            askBusy=false;
+            // (2026-12-22) 비밀번호가 틀린 때처럼 다시 해 볼 수 있으면, 적은 내용을 그대로 둬요
+            if(r && r.keep){ Array.prototype.forEach.call(box.querySelectorAll('button,input,select,textarea'),function(b){ b.disabled=false; }); y.textContent=o.yes; r.keep(); return; }
+            ask(r);
+          });
       });
     }
     var n=el('button','btn ghost',o.no||'닫기'); n.type='button'; n.addEventListener('click', function(){ d.close(); }); box.appendChild(n);
@@ -251,10 +281,13 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
     var ck=null, er=el('p','lerr'); er.setAttribute('role','alert'); er.hidden=true;
     [rl,rs,dl,dt].forEach(function(n){ f.appendChild(n); });
     if(left>0){ var cl=el('label','lchk'); ck=el('input'); ck.type='checkbox'; cl.appendChild(ck); cl.appendChild(el('span',null,'남은 횟수 '+left+'회를 사용할 수 없게 되는 것을 확인했어요 (필수)')); f.appendChild(cl); }
-    [l,i,er].forEach(function(n){ f.appendChild(n); });
+    var pw=el('div','pwrow'), pb=el('button','pwbtn','보기'); pb.type='button'; pb.setAttribute('aria-label','비밀번호 보기'); pw.appendChild(i); pw.appendChild(pb);
+    pb.addEventListener('click',function(){ var show=i.type==='password'; i.type=show?'text':'password'; pb.textContent=show?'숨기기':'보기'; pb.setAttribute('aria-label',show?'비밀번호 숨기기':'비밀번호 보기'); });
+    [l,pw,er].forEach(function(n){ f.appendChild(n); });
+    var qa=el('a','btn ghost','먼저 문의하기'); qa.href='https://open.kakao.com/o/sKB8fU0i'; qa.target='_blank'; qa.rel='noopener noreferrer'; f.insertBefore(qa,f.firstChild);
     function miss(t,n){ er.textContent=t; er.hidden=false; n.focus(); return false; }
-    ask({title:'정말 탈퇴할까요?',
-      text:(left>0?'⚠ 수강권이 '+left+'회 남아 있어요. 탈퇴하면 남은 횟수를 사용할 수 없고, 다시 가입해도 돌아오지 않아요. 환불이 필요하면 탈퇴하기 전에 먼저 문의해 주세요.\n\n':'')+'신청한 수업이 모두 취소되고 되돌릴 수 없어요.\n\n이름·연락처·후기는 바로 지워요. 단, 입금한 기록이 있으면 이름과 연락처를 관련 법에 따라 5년 동안 따로 보관해요.',
+    ask({title:'떠나신다니 아쉬워요',
+      text:(left>0?'⚠ 수강권이 '+left+'회 남아 있어요. 탈퇴하면 남은 횟수를 사용할 수 없고, 다시 가입해도 돌아오지 않아요. 환불이 필요하면 탈퇴하기 전에 먼저 문의해 주세요.\n\n':'불편한 점이 있었다면 편하게 말씀해 주세요. 탈퇴하기 전에 아래 내용을 꼭 확인해 주세요.\n\n')+'탈퇴하면 신청한 수업이 모두 취소되고 되돌릴 수 없어요.\n\n이름·연락처·후기는 바로 지워요. 단, 입금한 기록이 있으면 이름과 연락처를 관련 법에 따라 5년 동안 따로 보관해요.',
       links:[f], yes:'탈퇴하기', no:'돌아가기',
       check:function(){
         if(!rs.value) return miss('탈퇴하는 이유를 골라 주세요.',rs);
@@ -266,17 +299,35 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
         return fetch(MY.APPS_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'withdraw',token:au.token,password:i.value,agree:true,forfeit:!!(ck&&ck.checked),reason:rs.value,detail:dt.value.trim()})})
           .then(function(r){ return r.json(); })
           .then(function(j){
+            if(j && j.error==='auth') return {keep:function(){ i.value=''; miss('비밀번호가 맞지 않아요. 다시 한 번 적어 주세요. (아직 탈퇴되지 않았어요)',i); }};
             if(!j||!j.ok) return {title:'탈퇴하지 못했어요', text:(j&&j.message)||'잠시 후 다시 시도해 주세요.'};
             try{ localStorage.removeItem(AUTH_KEY); }catch(e){}
             $('content').hidden=true; $('needLogin').hidden=false; $('hello').textContent='마이페이지';
-            var home=el('a','btn','홈페이지로'); home.href='index.html'; return {title:'탈퇴했어요', text:j.message, links:[home]};
+            var home=el('a','btn','홈페이지로'); home.href='index.html'; return {title:'그동안 함께해 주셔서 고마워요', text:'탈퇴가 끝났어요. 언제든 다시 놀러 오세요.', links:[home]};
           });
       }});
   });
 
+  /* 신청한 수업: 앞으로 있을 수업은 카드로, 시작일이 지났거나 취소한 것은 접어서 */
+  function appCard(a){
+    var c=el('div','appc'), t=el('p','t'); t.appendChild(el('span',null,a.className)); t.appendChild(chip(a.status,a.status==='확정'?'ok':(a.status==='취소'?'warn':''))); c.appendChild(t);
+    c.appendChild(el('p',null,[a.startDate,a.schedule].filter(Boolean).join(' · ')||'일정은 문의해 주세요'));
+    c.appendChild(el('p','muted',[brLabel(a.branch),'장소 '+(a.place||'오픈채팅방 안내'),'신청일 '+a.ts.slice(0,10)].filter(Boolean).join(' · ')));
+    if(a.cancel) c.appendChild(cancelBtn(a));
+    return c;
+  }
+  function renderApps(d){
+    var now=[], old=[];
+    d.applications.forEach(function(a){ (a.status!=='취소' && (a.cancel || !a.startDate || !d.today || a.startDate>=d.today) ? now : old).push(a); });
+    now.sort(function(x,y){ return (x.startDate||'9')<(y.startDate||'9')?-1:1; });
+    var b=$('appList'), o=$('appOldList'); clear(b); clear(o);
+    now.forEach(function(a){ b.appendChild(appCard(a)); }); old.forEach(function(a){ o.appendChild(appCard(a)); });
+    $('appEmpty').hidden=now.length>0; $('appOld').hidden=!old.length; $('appOldT').textContent='시작일이 지났거나 취소한 수업 '+old.length+'개 보기';
+  }
+
   function render(d){
     left=d.credit.remaining;
-    $('hello').textContent=d.me.name+' 님의 마이페이지';
+    $('hello').textContent=d.me.name+' 님, 반가워요!';
     // 등급
     var g=d.grade, c=g.cnt||{attend:0,review:0,event:0};
     $('gName').textContent=(g.icon?g.icon+' ':'')+(g.name==='없음'?'첫 출석 전':g.name);
@@ -318,7 +369,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
     $('payInfo').textContent=d.payInfo||'';
     // 표
     fill('passBody','passEmpty',d.passes,function(p){ return [p.product,p.payDate,p.firstUse||'첫 수업 전',p.expiry||('첫 수업일부터 '+(p.months||'?')+'개월'),p.remaining+' / '+p.total+'회',chip(p.state,p.state.indexOf('사용 가능')===0?'ok':(p.state==='기간 지남'?'warn':''))]; });
-    fill('appBody','appEmpty',d.applications,function(a){ return [a.ts.slice(0,10),a.className,[brLabel(a.branch),a.schedule,a.place?('장소 '+a.place):'장소 오픈채팅방 안내'].filter(Boolean).join(' · '),a.startDate||'-',chip(a.status,a.status==='확정'?'ok':(a.status==='취소'?'warn':'')),cancelBtn(a)]; });
+    renderApps(d);
     var nAtt=d.attendance.filter(function(x){ return x.type==='출석'; });
     $('attSum').textContent = nAtt.length ? ('지금까지 '+nAtt.length+'번 참석했어요. 최근 참석 '+nAtt[0].date+(nAtt[0].className?' · '+nAtt[0].className:'')) : '';
     fill('attBody','attEmpty',d.attendance,function(x){ return [x.date,x.className||'-',brLabel(x.branch)||'-',x.type,x.delta?x.delta+'회':'0']; });

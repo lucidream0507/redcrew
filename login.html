@@ -57,6 +57,10 @@ input{width:100%;font:inherit;padding:12px 14px;background:#000;color:#fff;borde
 .below{margin:18px 0 0;text-align:center}
 footer{border-top:1px solid var(--line-soft);padding:24px 20px;text-align:center;color:var(--muted);font-size:14px}
 img[src*="logo-redcrew-red"]{filter:brightness(1.7)}   /* 검은 바탕에서 어두운 빨강이 묻히지 않게 조금 밝게 */
+/* (2026-12-22) 비밀번호 보기 버튼 */
+.pwrow{display:flex;gap:8px}
+.pwrow input{flex:1;min-width:0}
+.pwbtn{flex:none;min-width:64px;min-height:48px;padding:0 12px;border:1px solid var(--line);background:transparent;color:#fff;cursor:pointer;font-family:var(--title);font-weight:700;font-size:15px}
 /* ===== 글꼴 (2026-12-22): 제목·버튼 = 굵은 고딕(Noto Sans KR), 본문 = 돋움(고운돋움) ===== */
 :root{
   --title:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;
@@ -99,7 +103,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
 
   <div class="tabs" role="tablist">
     <button type="button" role="tab" id="tabLogin" aria-selected="true">로그인</button>
-    <button type="button" role="tab" id="tabSet" aria-selected="false">처음 비밀번호 만들기</button>
+    <button type="button" role="tab" id="tabSet" aria-selected="false">비밀번호 새로 만들기</button>
   </div>
 
   <form id="loginForm" novalidate>
@@ -107,7 +111,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
     <div class="field"><label for="l_pw">비밀번호</label><input type="password" id="l_pw" maxlength="64" autocomplete="current-password"></div>
     <button type="submit" class="btn" id="l_btn">로그인</button>
     <p class="notice" id="l_msg" role="status" hidden></p>
-    <p class="hint" style="margin-top:14px">비밀번호를 잊었으면 운영자에게 '비밀번호 설정 코드'를 받아 '처음 비밀번호 만들기'에서 새로 만들어 주세요.</p>
+    <p class="hint" style="margin-top:14px"><b>비밀번호가 기억나지 않으세요?</b> <a href="https://open.kakao.com/o/sKB8fU0i" target="_blank" rel="noopener noreferrer">문의</a> 주시면 도와드릴게요. 운영자에게 받은 설정 코드로 위쪽 '비밀번호 새로 만들기'에서 새로 만들 수 있어요.</p>
   </form>
 
   <form id="setForm" novalidate hidden>
@@ -203,6 +207,16 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
     i.setAttribute('inputmode','numeric'); i.maxLength=13;
     i.addEventListener('input',function(){ var atEnd=i.selectionStart===i.value.length; if(atEnd || !/^[\d-]*$/.test(i.value)) { var f=fmt(i.value); if(f!==i.value) i.value=f; } });
     i.addEventListener('blur',function(){ var f=fmt(i.value); if(f!==i.value) i.value=f; });
+  });
+})();
+</script>
+<script>
+/* (2026-12-22) 비밀번호 '보기' 버튼: 누르면 적은 글자가 보여요 */
+(function(){
+  Array.prototype.forEach.call(document.querySelectorAll('input[type=password]'),function(i){
+    var w=document.createElement('div'), b=document.createElement('button'); w.className='pwrow'; b.className='pwbtn'; b.type='button'; b.textContent='보기'; b.setAttribute('aria-label','비밀번호 보기');
+    i.parentNode.insertBefore(w,i); w.appendChild(i); w.appendChild(b);
+    b.addEventListener('click',function(){ var show=i.type==='password'; i.type=show?'text':'password'; b.textContent=show?'숨기기':'보기'; b.setAttribute('aria-label',show?'비밀번호 숨기기':'비밀번호 보기'); });
   });
 })();
 </script>

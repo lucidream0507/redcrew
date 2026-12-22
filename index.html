@@ -414,6 +414,12 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
 #rules .steps li{counter-increment:rule;position:relative;padding:18px 0 18px 44px;margin:0;border-bottom:1px solid var(--line-soft);font-size:16px;line-height:1.7;color:#d6d6d6}
 #rules .steps li::before{content:counter(rule);position:absolute;left:2px;top:15px;font-family:var(--head);font-size:26px;line-height:1.3;color:var(--point-text)}
 #rules .steps li>b:first-child{display:block;font-size:20px;line-height:1.45;margin:0 0 4px;color:#fff}
+/* (2026-12-22) 처음 오시는 회원님들께: 제목은 윗줄에 크게, 설명은 아랫줄에. 넓은 화면은 두 칸 */
+.list.firstlist{display:grid;gap:12px;margin:0 0 26px}
+.list.firstlist li,.list.firstlist li:last-child{position:relative;border:1px solid var(--line-soft);background:var(--bg2);padding:16px 16px 16px 62px;font-size:16px;line-height:1.7;color:#d6d6d6}
+.list.firstlist .ic{position:absolute;left:18px;top:14px;font-size:26px;line-height:1.3}
+.list.firstlist b{display:block;font-size:20px;font-weight:700;line-height:1.45;margin:0 0 4px;color:#fff}
+@media(min-width:760px){.list.firstlist{grid-template-columns:1fr 1fr}.list.firstlist li:last-child{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -580,11 +586,11 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
     <p class="note" style="margin:0">달력에는 클래스 <b>시작일</b>이 표시돼요. 날짜를 누르면 그날 시작하는 클래스만 보여요.</p>
     <p class="datefilter" id="dateFilter" hidden></p>
     <p class="note" id="recruitMsg" role="status">모집 중인 클래스를 불러오는 중이에요...</p>
-    <div class="rlist" id="recruitList"></div>
     <div class="rule">
-      <p><b>환불 규정</b> 수업일 기준 3일 전까지 취소하면 100% 환불(횟수 차감 없음)이에요. 수업 2일 전부터는 환불이 안 되고 횟수가 차감돼요.</p>
+      <p><b>수강권 수업 환불 규정</b> 수업일 기준 3일 전까지 취소하면 100% 환불(횟수 차감 없음)이에요. 수업 2일 전부터는 환불이 안 되고 횟수가 차감돼요.</p>
       <p><b>4회권과 10회권은 중간 환불이 어렵습니다.</b></p>
     </div>
+    <div class="rlist" id="recruitList"></div>
   </div>
 </section>
 
@@ -694,11 +700,11 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
     <p class="eyebrow">FIRST TIME</p>
     <h2>처음 오시는 회원님들께</h2>
     <ul class="list firstlist">
-      <li><b>초보도 괜찮아요.</b> 춤을 처음 배우는 분도 괜찮아요. 그날 배우고 같이 놀면 돼요.</li>
-      <li><b>준비물</b> 실내용 운동화</li>
-      <li><b>복장</b> 춤추기 편한 복장으로 오셔도 되고, 음악에 맞춰 멋있게 차려입고 오셔도 돼요.</li>
-      <li><b>수업 길이</b> 55분 동안 한 곡의 1절을 배워요.</li>
-      <li><b>혼자 와도 되나요?</b> 네. 혼자 오시는 분이 대부분이에요.</li>
+      <li><span class="ic" aria-hidden="true">🌱</span><b>춤이 처음이어도 괜찮아요</b> 그날 배우고, 같이 놀면 돼요.</li>
+      <li><span class="ic" aria-hidden="true">🙋</span><b>혼자 와도 괜찮아요</b> 혼자 오시는 분이 대부분이에요.</li>
+      <li><span class="ic" aria-hidden="true">👟</span><b>준비물</b> 실내용 운동화만 챙겨 오세요.</li>
+      <li><span class="ic" aria-hidden="true">👕</span><b>복장</b> 춤추기 편한 옷이면 돼요.<br>음악에 맞춰 멋있게 차려입고 오셔도 좋아요.</li>
+      <li><span class="ic" aria-hidden="true">⏰</span><b>수업 시간</b> 55분 동안 한 곡의 1절을 배워요.</li>
     </ul>
     <div class="photos" id="firstPhoto" style="grid-template-columns:1fr">
       <div class="photo">사진: 처음 온 분이 거울 앞에서 따라 하는 장면</div>
@@ -1536,7 +1542,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
     det.appendChild(el('p','pre',parts.join('\n\n')));
     b.appendChild(det);
 
-    if(c.deduct!==0) b.appendChild(el('p','rnote','환불: 수업일 3일 전까지 100% 환불(차감 없음), 2일 전부터는 환불 불가·횟수 차감. 4회권과 10회권은 중간 환불이 어렵습니다.'));
+    // (2026-12-22) 환불 규정은 카드마다 반복하지 않고 목록 위에 한 번만 보여요. 신청 확인 창에서도 다시 알려 줘요
 
     var go=el('button','btn'); go.type='button';
     if(mine && mine.wait){
