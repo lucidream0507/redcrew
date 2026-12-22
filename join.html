@@ -6,7 +6,7 @@
 <title>회원가입 | REDCREW</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <script>
 /* =====================================================================
    회원가입 페이지 설정 (2026-12-02 E 파트).
@@ -82,6 +82,34 @@ input[type=text],input[type=tel],input[type=password],select{width:100%;font:inh
 .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 footer{border-top:1px solid var(--line-soft);padding:24px 20px;text-align:center;color:var(--muted);font-size:14px}
 img[src*="logo-redcrew-red"]{filter:brightness(1.7)}   /* 검은 바탕에서 어두운 빨강이 묻히지 않게 조금 밝게 */
+/* ===== 글꼴 (2026-12-22): 제목·버튼 = 굵은 고딕(Noto Sans KR), 본문 = 돋움(고운돋움) ===== */
+:root{
+  --title:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;
+  --body:"Gowun Dodum","Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;
+}
+body{font-size:17px;line-height:1.8;font-weight:400}
+/* 제목 */
+h1,h2,h3{font-family:var(--title);font-weight:700;letter-spacing:-.01em;line-height:1.45}
+.hero h1{font-family:var(--head);font-weight:400;letter-spacing:.005em;line-height:.98}
+.hero h1 .h1k{font-family:var(--title);font-weight:900}
+h2{font-size:clamp(20px,5vw,25px)}
+/* 버튼·메뉴·소제목 */
+.btn,.mini,.gnb-top,summary,legend,.field label,.field legend,.tabs button,.calhead button,.datefilter button,.regbtn,.reelctl,
+.fact span.lb,.combo .song,.big,.askbtns .btn,[style*="font-weight:800"]{font-family:var(--title);font-weight:700 !important}
+.menu .big .en{font-weight:400}
+.pass b,.fact b,.calhead b{font-family:var(--head)}
+/* 글 속 강조와 작은 표시: 한 단계만 굵게 */
+b,strong{font-family:var(--title);font-weight:500}
+.steps li>b:first-child,.popask p>b:first-child,.big{font-weight:700}
+.badge,.rchip,.chip,.tag,.period span,.calday,.calday.has,.calday .n,.calgrid .dow,.err,.lerr,.rv .who,.rv .sample,.rinfo .low,.combo .say,.ph,
+th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--title);font-weight:500 !important}
+/* 읽는 글: 보통 굵기 */
+.gnb-sub a,.menu .mlist a,.menu .msub a,.menu .big .kr,.hero .sub,.photo,.datefilter,.notice,.perk,.memberline,.combo .meta,
+.radios label,.consent,label.consent,.leave .lchk{font-family:var(--body);font-weight:400 !important}
+.hero .mean{font-family:var(--title);font-weight:700}
+.hero .mean b{font-weight:700;color:var(--point-text)}   /* 사진 위에서도 보이게 밝은 빨강 */
+.hero h1 .h1s b{font-family:inherit}
+/* ===== 글꼴 끝 ===== */
 </style>
 </head>
 <body>
@@ -103,9 +131,10 @@ img[src*="logo-redcrew-red"]{filter:brightness(1.7)}   /* 검은 바탕에서 �
   </div>
 
   <form id="joinForm" novalidate>
-    <div class="field"><label for="j_name">이름(별칭)<span class="req">필수</span></label>
+    <div class="field"><label for="j_real">이름(본명)<span class="req">필수</span></label><input type="text" id="j_real" maxlength="30" autocomplete="name"><p class="hint"><b>입금하실 때 입금자명을 이 이름과 똑같이</b> 써 주세요. 운영자가 입금을 확인할 때만 쓰고 사이트에는 보이지 않아요.</p><p class="err" id="e_real"></p></div>
+    <div class="field"><label for="j_name">별칭<span class="req">필수</span></label>
       <div class="namerow"><input type="text" id="j_name" name="name" maxlength="30" autocomplete="nickname" aria-describedby="h_name"><button type="button" class="btn ghost small" id="j_namechk">중복 확인</button></div>
-      <p class="hint" id="h_name">본명으로 가입해도 되고 별칭으로 가입해도 돼요. 다만 <b>오픈채팅방 닉네임과 입금하실 때 입금자명은 여기 적은 이름과 똑같이</b> 써 주세요. 운영자가 이 이름으로 입금과 출석을 확인해요.</p>
+      <p class="hint" id="h_name">크루에서 부를 이름이에요. 본명과 같아도 돼요. <b>오픈채팅방 닉네임도 이 별칭과 똑같이</b> 맞춰 주세요. 출석과 후기에 이 이름을 써요.</p>
       <p class="notice" id="j_namemsg" role="status" hidden></p>
       <p class="err" id="e_name"></p></div>
     <div class="field"><label for="j_phone">연락처(휴대폰)<span class="req">필수</span></label><input type="tel" id="j_phone" name="phone" maxlength="20" placeholder="010-1234-5678" autocomplete="tel"><p class="hint"><b>모든 수업 안내는 카카오톡과 문자로 드려요.</b> 꼭 연락받을 수 있는 번호를 적어 주세요. 한 번호로 한 번만 가입할 수 있어요.</p><p class="err" id="e_phone"></p></div>
@@ -122,7 +151,7 @@ img[src*="logo-redcrew-red"]{filter:brightness(1.7)}   /* 검은 바탕에서 �
     <div class="box" aria-label="개인정보 수집·이용 안내">
       <p style="margin:0 0 8px;font-weight:800">개인정보 수집·이용 안내</p>
       <dl>
-        <dt>수집 항목</dt><dd>이름, 연락처, 비밀번호(알아볼 수 없게 바꿔 저장), 주 지점, 레트로 댄스 경험, 알게 된 경로(선택)</dd>
+        <dt>수집 항목</dt><dd>이름(본명), 별칭, 연락처, 비밀번호(알아볼 수 없게 바꿔 저장), 주 지점, 레트로 댄스 경험, 알게 된 경로(선택)</dd>
         <dt>이용 목적</dt><dd>회원 확인·로그인, 수강권·출석 관리, 수업 신청, 수업 안내 연락</dd>
         <dt>보관 기간</dt><dd id="retention"><span class="ph">[ ]</span></dd>
         <dt>거부 권리</dt><dd>동의하지 않을 수 있어요. 다만 동의하지 않으면 회원가입과 수업 신청을 할 수 없어요.</dd>
@@ -146,8 +175,8 @@ img[src*="logo-redcrew-red"]{filter:brightness(1.7)}   /* 검은 바탕에서 �
     <p class="eyebrow" style="font-size:clamp(40px,11vw,64px)">WELCOME</p>
     <h1>회원가입이 끝났어요</h1>
     <p>이제 REDCREW 회원이에요. 가입과 함께 로그인됐어요. 수강권이 필요 없는 수업은 지금 바로 신청할 수 있어요. <b>수강권 수업은 수강권 금액을 입금해 주세요.</b> 운영자가 입금을 확인하고 횟수를 넣어 드리면 신청할 수 있어요. 모든 수업 안내는 가입하신 연락처로 <b>카카오톡과 문자</b>로 드려요.</p>
-    <p id="payWrap" class="box" style="margin:10px 0">입금 안내: <b id="payInfo">카카오뱅크 7942-37-80852 (예금주 김상훈)</b><br><span style="font-size:14px">수강권: 1회권·4회권(첫 수업일부터 2개월), 10회권(3개월). 입금자명은 <b id="doneName"></b> (가입한 이름) 그대로 해 주세요.</span></p>
-    <p id="doneChatWrap">주로 다닐 지역의 오픈채팅방에 들어와 주세요. 공지·취소 자리·새 클래스 소식을 알려 드려요. <b>오픈채팅방 닉네임도 가입한 이름으로 맞춰 주세요.</b></p>
+    <p id="payWrap" class="box" style="margin:10px 0">입금 안내: <b id="payInfo">카카오뱅크 7942-37-80852 (예금주 김상훈)</b><br><span style="font-size:14px">수강권: 1회권·4회권(첫 수업일부터 2개월), 10회권(3개월). 입금자명은 <b id="doneName"></b> (본명) 그대로 해 주세요.</span></p>
+    <p id="doneChatWrap">주로 다닐 지역의 오픈채팅방에 들어와 주세요. 공지·취소 자리·새 클래스 소식을 알려 드려요. 오픈채팅방 닉네임은 별칭 <b id="doneNick"></b>(으)로 맞춰 주세요.</p>
     <div class="btns"><a class="btn" id="doneChat" href="#" target="_blank" rel="noopener">오픈채팅방 들어가기</a><a class="btn ghost" href="index.html#pass">수강권 안내 보기</a><a class="btn ghost" href="index.html#recruit">모집 중인 클래스</a></div>
   </div>
 </main>
@@ -174,22 +203,22 @@ img[src*="logo-redcrew-red"]{filter:brightness(1.7)}   /* 검은 바탕에서 �
   function setErr(k,t){ $('e_'+k).textContent=t||''; }
   function notice(t,err){ var n=$('j_notice'); n.textContent=t; n.className='notice'+(err?' error':''); n.hidden=false; }
   var sending=false;
-  /* (J) 이름(별칭) 중복 확인. 확인한 뒤 이름을 바꾸면 다시 확인해야 해요(서버도 가입할 때 한 번 더 막아요) */
+  /* (J) 별칭 중복 확인. 확인한 뒤 별칭을 바꾸면 다시 확인해야 해요(서버도 가입할 때 한 번 더 막아요) */
   var checkedName='';
   function nameKey(s){ return String(s).replace(/\s+/g,'').toLowerCase(); }
   function nameMsg(t,kind){ var n=$('j_namemsg'); n.textContent=t; n.className='notice'+(kind==='ok'?' ok':kind==='err'?' error':''); n.hidden=!t; }
-  $('j_name').addEventListener('input',function(){ if(nameKey($('j_name').value)!==checkedName){ checkedName=''; nameMsg($('j_name').value.trim()?'이름을 바꿨으면 \'중복 확인\'을 눌러 주세요.':'',''); } });
+  $('j_name').addEventListener('input',function(){ if(nameKey($('j_name').value)!==checkedName){ checkedName=''; nameMsg($('j_name').value.trim()?'별칭을 바꿨으면 \'중복 확인\'을 눌러 주세요.':'',''); } });
   $('j_namechk').addEventListener('click',function(){
     var nm=$('j_name').value.trim();
-    if(!nm){ nameMsg('이름(별칭)을 먼저 적어 주세요.','err'); $('j_name').focus(); return; }
-    if(/[<>]/.test(nm)){ nameMsg('이름에 < > 는 쓸 수 없어요.','err'); return; }
+    if(!nm){ nameMsg('별칭을 먼저 적어 주세요.','err'); $('j_name').focus(); return; }
+    if(/[<>]/.test(nm)){ nameMsg('별칭에 < > 는 쓸 수 없어요.','err'); return; }
     if(!JOIN.APPS_SCRIPT_URL){ checkedName=nameKey(nm); nameMsg('시험 화면이에요. 연결하면 실제 회원 이름과 겹치는지 확인해요.',''); return; }
     var b=$('j_namechk'); b.disabled=true; b.textContent='확인 중...';
     fetch(JOIN.APPS_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'check_name',name:nm})})
       .then(function(r){ return r.json(); })
       .then(function(j){
-        if(j && j.ok && j.available){ checkedName=nameKey(nm); nameMsg("'"+nm+"'은(는) 쓸 수 있는 이름이에요.",'ok'); setErr('name'); }
-        else if(j && j.ok){ checkedName=''; nameMsg("'"+nm+"'은(는) 이미 쓰고 있는 이름이에요. 다른 이름(별칭)으로 정해 주세요. 예) "+nm+"2, "+nm+"_상봉",'err'); }
+        if(j && j.ok && j.available){ checkedName=nameKey(nm); nameMsg("'"+nm+"'은(는) 쓸 수 있는 별칭이에요.",'ok'); setErr('name'); }
+        else if(j && j.ok){ checkedName=''; nameMsg("'"+nm+"'은(는) 이미 쓰고 있는 별칭이에요. 다른 별칭으로 정해 주세요. 예) "+nm+"2, "+nm+"_상봉",'err'); }
         else nameMsg((j&&j.message)||'확인하지 못했어요. 잠시 후 다시 해 주세요.','err');
       })
       .catch(function(){ nameMsg('연결에 실패했어요. 잠시 후 다시 해 주세요.','err'); })
@@ -198,8 +227,9 @@ img[src*="logo-redcrew-red"]{filter:brightness(1.7)}   /* 검은 바탕에서 �
   $('joinForm').addEventListener('submit',function(ev){
     ev.preventDefault(); if(sending) return;
     var first=null; function bad(k,t,elm){ setErr(k,t); if(!first) first=elm; }
-    var name=$('j_name').value.trim(); if(!name) bad('name','이름(별칭)을 적어 주세요.',$('j_name')); else if(/[<>]/.test(name)) bad('name','이름에 쓸 수 없는 글자가 있어요.',$('j_name'));
-    else if(checkedName!==nameKey(name)) bad('name','이름 옆의 \'중복 확인\'을 먼저 눌러 주세요.',$('j_namechk')); else setErr('name');
+    var real=$('j_real').value.trim(); if(!real) bad('real','이름(본명)을 적어 주세요.',$('j_real')); else if(/[<>]/.test(real)) bad('real','이름에 쓸 수 없는 글자가 있어요.',$('j_real')); else setErr('real');
+    var name=$('j_name').value.trim(); if(!name) bad('name','별칭을 적어 주세요.',$('j_name')); else if(/[<>]/.test(name)) bad('name','별칭에 쓸 수 없는 글자가 있어요.',$('j_name'));
+    else if(checkedName!==nameKey(name)) bad('name','별칭 옆의 \'중복 확인\'을 먼저 눌러 주세요.',$('j_namechk')); else setErr('name');
     var raw=$('j_phone').value.trim(), dg=raw.replace(/\D/g,''), phone='';
     if(!raw) bad('phone','연락처를 적어 주세요.',$('j_phone'));
     else if(!/^[0-9\s-]+$/.test(raw) || !/^01[016789]\d{7,8}$/.test(dg)) bad('phone','휴대폰 번호 형식으로 적어 주세요. 예) 010-1234-5678',$('j_phone'));
@@ -218,13 +248,13 @@ img[src*="logo-redcrew-red"]{filter:brightness(1.7)}   /* 검은 바탕에서 �
     if(first){ first.focus(); return; }
     if(!JOIN.APPS_SCRIPT_URL){ notice('아직 가입 접수 연결 전이에요. (시험용 화면) 입력 검사까지만 됐고, 내용은 어디로도 전송되지 않았어요.',false); return; }
     sending=true; var b=$('j_submit'); b.disabled=true; b.textContent='보내는 중...';
-    var payload={action:'join',name:name,phone:phone,branch:branch,exp:expEl.value,source:$('j_source').value,consent:true,refundAgree:true,marketing:false,website:$('j_web').value,password:pw};
+    var payload={action:'join',name:name,realName:real,phone:phone,branch:branch,exp:expEl.value,source:$('j_source').value,consent:true,refundAgree:true,marketing:false,website:$('j_web').value,password:pw};
     fetch(JOIN.APPS_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)})
       .then(function(r){ return r.json(); })
       .then(function(j){
         sending=false; b.disabled=false; b.textContent='회원가입 하기';
         if(!j||!j.ok){ notice((j&&j.message)||'보내지 못했어요. 잠시 후 다시 시도해 주세요.',true); if(j&&j.error==='exists') $('j_phone').focus(); if(j&&j.error==='name_taken'){ checkedName=''; nameMsg(j.message,'err'); $('j_name').focus(); } return; }
-        $('doneName').textContent=j.name||name;
+        $('doneName').textContent=real; $('doneNick').textContent=j.name||name;
         $('j_pw').value=''; $('j_pw2').value='';
         if(j.token && /^[0-9a-f]{64}$/.test(j.token)){ try{ localStorage.setItem('redcrew_auth',JSON.stringify({token:j.token,name:j.name||name})); }catch(e){} }
         var rg=region[branch]||'', url=chat[rg]||'';

@@ -8,7 +8,7 @@
      영문 제목 Anton(SIL Open Font License 1.1), 한글 Noto Sans KR(SIL Open Font License 1.1). Pretendard가 설치된 기기에서는 Pretendard(OFL)를 먼저 씁니다. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 
 <script>
 /* =====================================================================
@@ -381,6 +381,39 @@ dialog.ask .askbtns .btn{margin:0}
   .burger span{transition:none}
 }
 img[src*="logo-redcrew-red"]{filter:brightness(1.7)}   /* 검은 바탕에서 어두운 빨강이 묻히지 않게 조금 밝게 */
+/* ===== 글꼴 (2026-12-22): 제목·버튼 = 굵은 고딕(Noto Sans KR), 본문 = 돋움(고운돋움) ===== */
+:root{
+  --title:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;
+  --body:"Gowun Dodum","Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;
+}
+body{font-size:17px;line-height:1.8;font-weight:400}
+/* 제목 */
+h1,h2,h3{font-family:var(--title);font-weight:700;letter-spacing:-.01em;line-height:1.45}
+.hero h1{font-family:var(--head);font-weight:400;letter-spacing:.005em;line-height:.98}
+.hero h1 .h1k{font-family:var(--title);font-weight:900}
+h2{font-size:clamp(20px,5vw,25px)}
+/* 버튼·메뉴·소제목 */
+.btn,.mini,.gnb-top,summary,legend,.field label,.field legend,.tabs button,.calhead button,.datefilter button,.regbtn,.reelctl,
+.fact span.lb,.combo .song,.big,.askbtns .btn,[style*="font-weight:800"]{font-family:var(--title);font-weight:700 !important}
+.menu .big .en{font-weight:400}
+.pass b,.fact b,.calhead b{font-family:var(--head)}
+/* 글 속 강조와 작은 표시: 한 단계만 굵게 */
+b,strong{font-family:var(--title);font-weight:500}
+.steps li>b:first-child,.popask p>b:first-child,.big{font-weight:700}
+.badge,.rchip,.chip,.tag,.period span,.calday,.calday.has,.calday .n,.calgrid .dow,.err,.lerr,.rv .who,.rv .sample,.rinfo .low,.combo .say,.ph,
+th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--title);font-weight:500 !important}
+/* 읽는 글: 보통 굵기 */
+.gnb-sub a,.menu .mlist a,.menu .msub a,.menu .big .kr,.hero .sub,.photo,.datefilter,.notice,.perk,.memberline,.combo .meta,
+.radios label,.consent,label.consent,.leave .lchk{font-family:var(--body);font-weight:400 !important}
+.hero .mean{font-family:var(--title);font-weight:700}
+.hero .mean b{font-weight:700;color:var(--point-text)}   /* 사진 위에서도 보이게 밝은 빨강 */
+.hero h1 .h1s b{font-family:inherit}
+/* ===== 글꼴 끝 ===== */
+/* (2026-12-22) 커뮤니티 규칙: 제목은 윗줄에 크게, 설명은 아랫줄에 */
+#rules .steps{list-style:none;padding:0;margin:0 0 26px;counter-reset:rule}
+#rules .steps li{counter-increment:rule;position:relative;padding:18px 0 18px 44px;margin:0;border-bottom:1px solid var(--line-soft);font-size:16px;line-height:1.7;color:#d6d6d6}
+#rules .steps li::before{content:counter(rule);position:absolute;left:2px;top:15px;font-family:var(--head);font-size:26px;line-height:1.3;color:var(--point-text)}
+#rules .steps li>b:first-child{display:block;font-size:20px;line-height:1.45;margin:0 0 4px;color:#fff}
 </style>
 </head>
 <body>
@@ -504,6 +537,7 @@ img[src*="logo-redcrew-red"]{filter:brightness(1.7)}   /* 검은 바탕에서 �
     <p class="eyebrow">Rules</p>
     <h2>커뮤니티 규칙</h2>
     <ol class="steps">
+      <li><b>서로 존칭을 사용해요.</b> 채팅방에서도, 만나서 대화할 때도 나이와 관계없이 존댓말을 써 주세요.</li>
       <li><b>비교하지 않아요.</b> 실력, 나이, 외모를 평가하지 않아요.</li>
       <li><b>서로 응원해요.</b> 부탁받지 않은 지적 대신 박수를 보내 주세요.</li>
       <li><b>처음 온 분에게 먼저 인사해요.</b> 혼자 오신 분도 편하게 어울릴 수 있게 도와주세요.</li>
@@ -611,7 +645,7 @@ img[src*="logo-redcrew-red"]{filter:brightness(1.7)}   /* 검은 바탕에서 �
     <p class="eyebrow sm" id="pass">Pass</p>
     <h3>수강권</h3>
     <p class="notice" style="margin:8px 0"><b>4회·10회는 이용 횟수이며 신청 인원이 아닙니다.</b> (예: 4회권 = 한 사람이 수업에 4번 참여)</p>
-    <p class="note">1회권·4회권은 첫 수업에 참여한 날부터 2개월 안에, 10회권은 3개월 안에 사용해요. 입금만 하고 아직 수업 전이면 기간이 시작되지 않아요.<br><b>입금 계좌: 카카오뱅크 7942-37-80852 (예금주 김상훈)</b> · 입금자명은 가입한 이름(별칭)으로 해 주세요.</p>
+    <p class="note">1회권·4회권은 첫 수업에 참여한 날부터 2개월 안에, 10회권은 3개월 안에 사용해요. 입금만 하고 아직 수업 전이면 기간이 시작되지 않아요.<br><b>입금 계좌: 카카오뱅크 7942-37-80852 (예금주 김상훈)</b> · 입금자명은 가입할 때 적은 본명으로 해 주세요.</p>
     <div class="passes" id="passInfo"></div>
     <div class="rule">
       <p><b>환불 규정</b> 수업일 기준 3일 전까지 취소하면 100% 환불(횟수 차감 없음)이에요. 수업 2일 전부터는 환불이 안 되고 횟수가 차감돼요.</p>
@@ -632,7 +666,7 @@ img[src*="logo-redcrew-red"]{filter:brightness(1.7)}   /* 검은 바탕에서 �
           <a class="btn" href="login.html?next=apply">로그인</a> <a class="btn alt" href="join.html">회원가입</a>
         </div>
       </li>
-      <li>수강권(1회권·4회권·10회권) 금액을 입금해요. <span id="payInfoText">입금 계좌: <b>카카오뱅크 7942-37-80852 (예금주 김상훈)</b> · 입금자명은 가입한 이름(별칭)으로 해 주세요.</span>
+      <li>수강권(1회권·4회권·10회권) 금액을 입금해요. <span id="payInfoText">입금 계좌: <b>카카오뱅크 7942-37-80852 (예금주 김상훈)</b> · 입금자명은 가입할 때 적은 본명으로 해 주세요.</span>
         <div class="passes" id="applyPasses"></div></li>
       <li>운영자가 입금을 확인하고 횟수를 넣어 드려요.</li>
       <li><a href="login.html">로그인</a>하고 <a href="#recruit">모집 중인 클래스</a>에서 신청을 누르면 <b>바로 확정</b>돼요. 횟수는 <b>수업 2일 전</b>에 자동으로 차감돼요. 정원이 찬 수업은 대기 신청을 할 수 있어요.</li>
@@ -1205,7 +1239,7 @@ img[src*="logo-redcrew-red"]{filter:brightness(1.7)}   /* 검은 바탕에서 �
       });
     }
     if (j && j.karrot) BRANCHES.forEach(function(b){ if (okKarrot(j.karrot[b])) karrot[b]=j.karrot[b]; });
-    if (j && typeof j.payInfo==='string' && j.payInfo) $('payInfoText').textContent='입금 계좌: '+j.payInfo+' · 입금자명은 가입한 이름(별칭)으로 해 주세요.';
+    if (j && typeof j.payInfo==='string' && j.payInfo) $('payInfoText').textContent='입금 계좌: '+j.payInfo+' · 입금자명은 가입할 때 적은 본명으로 해 주세요.';
     if (j && j.gradeConfig && j.gradeConfig.levels instanceof Array) renderGrades(j.gradeConfig);
     // (2026-12-03) ABOUT 사진: 관리자 설정의 3자리. 빈 자리는 회색 안내 그대로
     if (j && j.aboutPhotos instanceof Array){

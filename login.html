@@ -6,7 +6,7 @@
 <title>로그인 | REDCREW</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <script>
 /* =====================================================================
    로그인 페이지 (2026-12-03 F).
@@ -57,6 +57,34 @@ input{width:100%;font:inherit;padding:12px 14px;background:#000;color:#fff;borde
 .below{margin:18px 0 0;text-align:center}
 footer{border-top:1px solid var(--line-soft);padding:24px 20px;text-align:center;color:var(--muted);font-size:14px}
 img[src*="logo-redcrew-red"]{filter:brightness(1.7)}   /* 검은 바탕에서 어두운 빨강이 묻히지 않게 조금 밝게 */
+/* ===== 글꼴 (2026-12-22): 제목·버튼 = 굵은 고딕(Noto Sans KR), 본문 = 돋움(고운돋움) ===== */
+:root{
+  --title:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;
+  --body:"Gowun Dodum","Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;
+}
+body{font-size:17px;line-height:1.8;font-weight:400}
+/* 제목 */
+h1,h2,h3{font-family:var(--title);font-weight:700;letter-spacing:-.01em;line-height:1.45}
+.hero h1{font-family:var(--head);font-weight:400;letter-spacing:.005em;line-height:.98}
+.hero h1 .h1k{font-family:var(--title);font-weight:900}
+h2{font-size:clamp(20px,5vw,25px)}
+/* 버튼·메뉴·소제목 */
+.btn,.mini,.gnb-top,summary,legend,.field label,.field legend,.tabs button,.calhead button,.datefilter button,.regbtn,.reelctl,
+.fact span.lb,.combo .song,.big,.askbtns .btn,[style*="font-weight:800"]{font-family:var(--title);font-weight:700 !important}
+.menu .big .en{font-weight:400}
+.pass b,.fact b,.calhead b{font-family:var(--head)}
+/* 글 속 강조와 작은 표시: 한 단계만 굵게 */
+b,strong{font-family:var(--title);font-weight:500}
+.steps li>b:first-child,.popask p>b:first-child,.big{font-weight:700}
+.badge,.rchip,.chip,.tag,.period span,.calday,.calday.has,.calday .n,.calgrid .dow,.err,.lerr,.rv .who,.rv .sample,.rinfo .low,.combo .say,.ph,
+th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--title);font-weight:500 !important}
+/* 읽는 글: 보통 굵기 */
+.gnb-sub a,.menu .mlist a,.menu .msub a,.menu .big .kr,.hero .sub,.photo,.datefilter,.notice,.perk,.memberline,.combo .meta,
+.radios label,.consent,label.consent,.leave .lchk{font-family:var(--body);font-weight:400 !important}
+.hero .mean{font-family:var(--title);font-weight:700}
+.hero .mean b{font-weight:700;color:var(--point-text)}   /* 사진 위에서도 보이게 밝은 빨강 */
+.hero h1 .h1s b{font-family:inherit}
+/* ===== 글꼴 끝 ===== */
 </style>
 </head>
 <body>
