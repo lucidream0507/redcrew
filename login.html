@@ -12,8 +12,8 @@
    로그인 페이지 (2026-12-03 F).
    APPS_SCRIPT_URL 은 index.html 맨 위 SITE.APPS_SCRIPT_URL 과 같은 주소를 넣어요.
    - 로그인: 연락처 + 비밀번호. 로그인은 이 브라우저에 6시간 유지돼요.
-   - 처음 비밀번호 만들기: 운영자가 관리자페이지에서 발급한 '비밀번호 설정 코드'(6자리, 48시간) + 연락처로 새 비밀번호를 만들어요.
-     (예전에 운영자가 등록해 둔 회원, 비밀번호를 잊은 회원)
+   - (2026-12-22) 비밀번호를 잊은 회원: 운영자가 관리자페이지에서 '비밀번호 초기화' → 임시 비밀번호 6자리(48시간)를 알려 줘요.
+     회원이 연락처 + 임시 비밀번호로 로그인하면 새 비밀번호를 정하는 화면이 나와요.
    ===================================================================== */
 var LOGIN = {
   APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbxQCpxHjKZMVh1lruMSeIwJUnsup-GS-bRCit7-ZmxwAlST2ZDQjvVGxI-Kd8xAHqPC/exec"           // 예: https://script.google.com/macros/s/AKfy.../exec  (비우면 '연결 전' 안내만 나와요)
@@ -89,6 +89,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
 .hero .mean b{font-weight:700;color:var(--point-text)}   /* 사진 위에서도 보이게 밝은 빨강 */
 .hero h1 .h1s b{font-family:inherit}
 /* ===== 글꼴 끝 ===== */
+.setting .below{display:none}   /* 새 비밀번호를 정할 때는 회원가입 안내를 숨겨요 */
 </style>
 </head>
 <body>
@@ -99,28 +100,22 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
 
 <main class="wrap">
   <p class="eyebrow">LOGIN</p>
-  <h1>로그인</h1>
-
-  <div class="tabs" role="tablist">
-    <button type="button" role="tab" id="tabLogin" aria-selected="true">로그인</button>
-    <button type="button" role="tab" id="tabSet" aria-selected="false">비밀번호 새로 만들기</button>
-  </div>
+  <h1 id="pageTitle">로그인</h1>
 
   <form id="loginForm" novalidate>
     <div class="field"><label for="l_phone">연락처(휴대폰)</label><input type="tel" id="l_phone" maxlength="20" placeholder="010-1234-5678" autocomplete="tel"></div>
     <div class="field"><label for="l_pw">비밀번호</label><input type="password" id="l_pw" maxlength="64" autocomplete="current-password"></div>
     <button type="submit" class="btn" id="l_btn">로그인</button>
     <p class="notice" id="l_msg" role="status" hidden></p>
-    <p class="hint" style="margin-top:14px"><b>비밀번호가 기억나지 않으세요?</b> <a href="https://open.kakao.com/o/sKB8fU0i" target="_blank" rel="noopener noreferrer">문의</a> 주시면 도와드릴게요. 운영자에게 받은 설정 코드로 위쪽 '비밀번호 새로 만들기'에서 새로 만들 수 있어요.</p>
+    <p class="hint" style="margin-top:14px"><b>비밀번호가 기억나지 않으세요?</b> <a href="https://open.kakao.com/o/sKB8fU0i" target="_blank" rel="noopener noreferrer">문의</a> 주시면 초기화하고 <b>임시 비밀번호 6자리</b>를 알려 드려요. 위 비밀번호 칸에 임시 비밀번호를 넣고 로그인하면 새 비밀번호를 정할 수 있어요.</p>
   </form>
 
   <form id="setForm" novalidate hidden>
-    <p style="margin:0 0 14px">운영자가 등록해 둔 기존 회원이거나 비밀번호를 잊었을 때 써요. 운영자에게 받은 <b>설정 코드 6자리</b>(48시간 동안, 한 번만 사용)를 넣어 주세요.</p>
-    <div class="field"><label for="s_phone">연락처(휴대폰)</label><input type="tel" id="s_phone" maxlength="20" placeholder="010-1234-5678" autocomplete="tel"></div>
-    <div class="field"><label for="s_code">설정 코드 6자리</label><input type="text" id="s_code" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></div>
+    <p style="margin:0 0 14px"><b>임시 비밀번호가 확인됐어요.</b> 앞으로 쓸 새 비밀번호를 정해 주세요. 정하고 나면 바로 로그인돼요.</p>
+    <div class="field"><label for="s_phone">연락처(휴대폰)</label><input type="tel" id="s_phone" maxlength="20" autocomplete="username" readonly style="opacity:.7"></div>
     <div class="field"><label for="s_pw">새 비밀번호</label><input type="password" id="s_pw" maxlength="64" autocomplete="new-password"><p class="hint">8자 이상, 영문과 숫자를 함께 넣어 주세요.</p></div>
     <div class="field"><label for="s_pw2">새 비밀번호 확인</label><input type="password" id="s_pw2" maxlength="64" autocomplete="new-password"></div>
-    <button type="submit" class="btn" id="s_btn">비밀번호 만들고 로그인</button>
+    <button type="submit" class="btn" id="s_btn">새 비밀번호로 로그인</button>
     <p class="notice" id="s_msg" role="status" hidden></p>
   </form>
 
@@ -136,14 +131,13 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
   var next=(location.search.indexOf('next=apply')>=0) ? 'index.html#recruit' : (location.search.indexOf('next=review')>=0 ? 'index.html#review' : (location.search.indexOf('next=my')>=0 ? 'mypage.html' : 'index.html'));
   function say(id,t,err){ var n=$(id); n.textContent=t; n.className='notice'+(err?' error':''); n.hidden=false; }
   function phoneOk(v){ var d=String(v).replace(/[\s-]/g,''); return /^01[016789]\d{7,8}$/.test(d) ? d : ''; }
-  function tab(which){
-    var login=which==='login';
-    $('tabLogin').setAttribute('aria-selected',login?'true':'false'); $('tabSet').setAttribute('aria-selected',login?'false':'true');
-    $('loginForm').hidden=!login; $('setForm').hidden=login;
+  // (2026-12-22) 임시 비밀번호로 로그인하면 새 비밀번호를 정하는 화면으로 바꿔요. tempPw 는 이 화면에서만 잠깐 기억해요
+  var tempPw='';
+  function showSet(on){
+    $('loginForm').hidden=on; $('setForm').hidden=!on; $('pageTitle').textContent=on?'새 비밀번호 정하기':'로그인';
+    $('belowJoin').parentNode.classList.toggle('setting',on);
+    if(on){ $('s_phone').value=$('l_phone').value; $('l_pw').value=''; $('l_msg').hidden=true; $('s_msg').hidden=true; $('s_pw').focus(); } else tempPw='';
   }
-  $('tabLogin').addEventListener('click',function(){ tab('login'); });
-  $('tabSet').addEventListener('click',function(){ tab('set'); });
-  if(location.hash==='#set') tab('set');
   // (2026-12-10) 이미 로그인했으면 '회원가입' 대신 '마이페이지'를 보여요
   (function(){
     var a=null; try{ a=JSON.parse(localStorage.getItem(AUTH_KEY)||'null'); }catch(e){}
@@ -170,26 +164,26 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
     var b=$('l_btn'); b.disabled=true; b.textContent='확인 중...';
     post({action:'login',phone:d,password:pw}).then(function(j){
       if(j && j.ok){ $('l_pw').value=''; if(done(j)) return; }
+      if(j && j.error==='need_new_password'){ tempPw=pw.trim(); showSet(true); return; }
       say('l_msg',(j&&j.message)||'로그인하지 못했어요.',true);
-      if(j && j.error==='no_password') tab('set');
     }).catch(function(){ say('l_msg','연결에 실패했어요. 잠시 후 다시 시도해 주세요.',true); })
       .then(function(){ b.disabled=false; b.textContent='로그인'; });
   });
 
   $('setForm').addEventListener('submit',function(ev){
     ev.preventDefault();
-    var d=phoneOk($('s_phone').value), code=$('s_code').value.replace(/\D/g,''), pw=$('s_pw').value, pw2=$('s_pw2').value;
+    var d=phoneOk($('s_phone').value), code=tempPw, pw=$('s_pw').value, pw2=$('s_pw2').value;
     if(!d){ say('s_msg','휴대폰 번호 형식으로 적어 주세요.',true); return; }
-    if(code.length!==6){ say('s_msg','설정 코드 6자리를 넣어 주세요.',true); return; }
     if(pw.length<8||pw.length>64||!/[A-Za-z]/.test(pw)||!/\d/.test(pw)){ say('s_msg','비밀번호는 8자 이상, 영문과 숫자를 함께 넣어 주세요.',true); return; }
     if(pw!==pw2){ say('s_msg','비밀번호가 서로 달라요.',true); return; }
     if(!LOGIN.APPS_SCRIPT_URL){ say('s_msg','아직 연결 전이에요. (시험용 화면) 입력 검사까지만 됐어요.',false); return; }
     var b=$('s_btn'); b.disabled=true; b.textContent='확인 중...';
     post({action:'set_password',phone:d,code:code,password:pw}).then(function(j){
       if(j && j.ok){ $('s_pw').value=''; $('s_pw2').value=''; if(done(j)) return; }
+      if(j && j.error==='auth'){ showSet(false); say('l_msg',j.message,true); return; }   // 임시 비밀번호가 그사이 만료됨
       say('s_msg',(j&&j.message)||'비밀번호를 만들지 못했어요.',true);
     }).catch(function(){ say('s_msg','연결에 실패했어요. 잠시 후 다시 시도해 주세요.',true); })
-      .then(function(){ b.disabled=false; b.textContent='비밀번호 만들고 로그인'; });
+      .then(function(){ b.disabled=false; b.textContent='새 비밀번호로 로그인'; });
   });
 })();
 </script>
