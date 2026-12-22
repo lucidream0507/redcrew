@@ -444,6 +444,8 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
 #about .aboutlist{margin-top:24px}
 .list.firstlist a{color:#fff}
 @media(min-width:760px){.list.aboutlist li:last-child{grid-column:auto}}
+/* (2026-12-22) 4번째 사진이 없으면 '처음 오시는 회원님들께' 아래 사진 자리와 설명을 숨겨요. 관리자페이지에서 사진을 넣으면 다시 보여요 */
+#firstPhoto:not(:has(.hasimg)),#firstPhoto:not(:has(.hasimg))+.aicredit{display:none !important}
 </style>
 </head>
 <body>
@@ -768,6 +770,11 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
     <p class="eyebrow">REVIEW</p>
     <h2>수강 후기</h2>
     <p>수업에 다녀온 분들이 남긴 후기예요. 후기는 운영자가 확인한 뒤에 이 자리에 올라와요.</p>
+    <!-- (2026-12-22) 이 사이트 후기가 많이 모이면 이 안내는 빼도 돼요 -->
+    <div class="popask" style="margin:14px 0 18px">
+      <p><b>지금은 당근 커뮤니티에 후기가 더 많이 올라와 있어요.</b><br>먼저 다녀온 회원님들의 생생한 이야기가 궁금하다면 들러 보세요.</p>
+      <a class="btn" href="#karrot">당근 커뮤니티에서 후기 보기</a>
+    </div>
     <div class="notice" id="reviewDemo" hidden>시험 화면이에요. 아래 3개는 예시 후기이고, 신청 접수 주소가 연결되면 실제로 승인된 후기만 보여요.</div>
     <p class="note" id="reviewMsg" role="status"></p>
     <div class="rvlist" id="reviewList"></div>
