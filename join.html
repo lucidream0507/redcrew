@@ -59,6 +59,7 @@ input[type=text],input[type=tel],input[type=password],select{width:100%;font:inh
 .radios label{display:inline-flex;align-items:center;gap:6px;font-weight:700;margin:0;border:1px solid var(--line);padding:8px 16px;cursor:pointer;background:#000;min-height:44px}
 .radios input{accent-color:#fff;width:18px;height:18px;margin:0}
 .radios label:has(input:checked){background:var(--point);border-color:#fff}
+.other{margin-top:10px}
 .hint{font-size:14px;color:var(--muted);margin:4px 0 0}
 .err{color:var(--point-text);font-weight:700;font-size:14px;margin:6px 0 0}
 .err:empty{display:none}
@@ -150,14 +151,20 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
       <select id="j_branch" name="branch"><option value="">지점을 골라 주세요</option><option value="상봉">서울동부</option><option>다산</option><option>의정부</option><option>일산백석</option></select><p class="err" id="e_branch"></p></div>
    <fieldset class="field"><legend>레트로 댄스 경험<span class="req">필수</span></legend>
       <div class="radios"><label><input type="radio" name="exp" value="처음">처음이에요</label><label><input type="radio" name="exp" value="조금">조금 해 봤어요</label><label><input type="radio" name="exp" value="많이">많이 해 봤어요</label></div><p class="err" id="e_exp"></p></fieldset>
-    <div class="field"><label for="j_source">알게 된 경로<span class="opt">선택</span></label>
-      <select id="j_source" name="source"><option value="">선택 안 함</option><option>인스타그램</option><option>네이버 검색</option><option>지인 소개</option><option>오픈채팅</option><option>간판·전단지</option><option>기타</option></select></div>
+    <!-- (2026-12-23) 알게 된 경로 + 가입 목적. 둘 다 선택. 문구를 바꾸면 서버 JOIN_REASONS 도 같이 바꿔요 -->
+    <div class="field"><label for="j_source">REDCREW를 어떻게 알게 되셨어요?<span class="opt">선택</span></label>
+      <select id="j_source" name="source"><option value="">선택 안 함</option><option>당근</option><option>인스타그램</option><option>네이버 검색</option><option>지인 소개</option><option>오픈채팅</option><option>간판·전단지</option><option>기타</option></select>
+      <input type="text" class="other" id="j_source_other" maxlength="40" placeholder="어디에서 보셨는지 적어 주세요" aria-label="알게 된 경로 직접 적기" hidden></div>
+    <fieldset class="field" id="j_reasons"><legend>가입 목적이 무엇인가요?<span class="opt">선택</span></legend>
+      <p class="hint" style="margin:0 0 8px">여러 개 골라도 괜찮아요.</p>
+      <div class="radios"><label><input type="checkbox" name="reason" value="춤 처음 배우기">춤 처음 배우기</label><label><input type="checkbox" name="reason" value="실력 향상">실력 향상</label><label><input type="checkbox" name="reason" value="추억의 음악·춤 즐기기">추억의 음악·춤 즐기기</label><label><input type="checkbox" name="reason" value="운동·체력 관리">운동·체력 관리</label><label><input type="checkbox" name="reason" value="새로운 사람들과 어울리기">새로운 사람들과 어울리기</label><label><input type="checkbox" name="reason" value="스트레스 해소">스트레스 해소</label><label><input type="checkbox" name="reason" value="공연·행사 참여">공연·행사 참여</label><label><input type="checkbox" name="reason" value="릴스 촬영">릴스 촬영</label><label><input type="checkbox" name="reason" id="j_reason_etc" value="기타">기타</label></div>
+      <input type="text" class="other" id="j_reason_other" maxlength="50" placeholder="가입 목적을 편하게 적어 주세요" aria-label="가입 목적 직접 적기" hidden></fieldset>
 
     <div class="box" aria-label="개인정보 수집·이용 안내">
       <p style="margin:0 0 8px;font-weight:800">개인정보 수집·이용 안내</p>
       <dl>
-        <dt>수집 항목</dt><dd>이름(본명), 별칭, 연락처, 비밀번호(알아볼 수 없게 바꿔 저장), 주 지점, 레트로 댄스 경험, 알게 된 경로(선택)</dd>
-        <dt>이용 목적</dt><dd>회원 확인·로그인, 수강권·출석 관리, 수업 신청, 수업 안내 연락</dd>
+        <dt>수집 항목</dt><dd>이름(본명), 별칭, 연락처, 비밀번호(알아볼 수 없게 바꿔 저장), 주 지점, 레트로 댄스 경험<br>선택 항목: 알게 된 경로, 가입 목적 (비워 두어도 가입할 수 있어요)</dd>
+        <dt>이용 목적</dt><dd>회원 확인·로그인, 수강권·출석 관리, 수업 신청, 수업 안내 연락, 수업·홍보 개선(선택 항목)</dd>
         <dt>보관 기간</dt><dd id="retention"><span class="ph">[ ]</span></dd>
         <dt>거부 권리</dt><dd>동의하지 않을 수 있어요. 다만 동의하지 않으면 회원가입과 수업 신청을 할 수 없어요.</dd>
       </dl>
@@ -268,6 +275,9 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
   }
   // 칸을 채우면 그 칸의 빨간 안내를 바로 지워요
   ['input','change'].forEach(function(ev){ $('joinForm').addEventListener(ev,function(e){ var f=e.target.closest('.field'), c=e.target.closest('.consent'), p=f?f.querySelector('.err'):(c?c.nextElementSibling:null); if(p && p.classList.contains('err')) p.textContent=''; }); });
+  // (2026-12-23) '기타'를 고르면 직접 적는 칸이 나와요
+  $('j_source').addEventListener('change',function(){ $('j_source_other').hidden=this.value!=='기타'; });
+  $('j_reason_etc').addEventListener('change',function(){ $('j_reason_other').hidden=!this.checked; });
   $('joinForm').addEventListener('submit',function(ev){
     ev.preventDefault(); if(sending) return;
     var first=null; function bad(k,t,elm){ setErr(k,t); if(!first) first=elm; }
@@ -295,7 +305,9 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
     $('j_notice').hidden=true;
     if(!JOIN.APPS_SCRIPT_URL){ notice('아직 가입 접수 연결 전이에요. (시험용 화면) 입력 검사까지만 됐고, 내용은 어디로도 전송되지 않았어요.',false); return; }
     sending=true; var b=$('j_submit'); b.disabled=true; b.textContent='보내는 중...';
-    var payload={action:'join',name:name,realName:real,phone:phone,branch:branch,exp:expEl.value,source:$('j_source').value,consent:true,portrait:true,refundAgree:true,marketing:false,website:$('j_web').value,password:pw};
+    var src=$('j_source').value, srcO=$('j_source_other').value.trim(); if(src==='기타' && srcO) src='기타: '+srcO;
+    var reasons=[].map.call(document.querySelectorAll('input[name=reason]:checked'),function(x){ return x.value; });
+    var payload={action:'join',name:name,realName:real,phone:phone,branch:branch,exp:expEl.value,source:src,reasons:reasons,reasonOther:$('j_reason_etc').checked?$('j_reason_other').value.trim():'',consent:true,portrait:true,refundAgree:true,marketing:false,website:$('j_web').value,password:pw};
     fetch(JOIN.APPS_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)})
       .then(function(r){ return r.json(); })
       .then(function(j){
