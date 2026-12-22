@@ -436,7 +436,9 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
 .menu .big .en{font-size:15px;color:var(--muted);line-height:1.4;letter-spacing:.04em}
 .menu .big:hover .en,.menu .big:focus-visible .en,.menu .big[aria-expanded=true] .en{background:none;padding:0}
 .menu .big[aria-expanded=true] .kr{color:var(--point-text)}
-#where .places{margin:0 0 16px}
+.branch .bplace{margin:0 0 10px}
+.branch .bplace strong{display:block;font-weight:700}
+.branch .bplace span{display:block;font-size:14px;color:var(--muted)}
 .gnb-top{white-space:nowrap}
 @media(min-width:1000px) and (max-width:1199px){.gnb-top{padding:0 9px}}
 /* (2026-12-22) 휴대폰: 로그인하면 '로그아웃' 대신 '마이페이지' 버튼(로그아웃은 마이페이지 안에 있어요) */
@@ -462,9 +464,9 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
     <nav class="gnb" id="gnb" aria-label="주 메뉴">
       <ul>
         <li><a class="gnb-top" href="#about" aria-haspopup="true">소개</a>
-          <ul class="gnb-sub" id="gnb1"><li><a href="#about">소개</a></li><li><a href="#rules">규칙</a></li><li><a href="#first">처음 오시는 회원님들께</a></li><li><a href="#where">지역별 클래스 장소</a></li><li><a href="#review">수강 후기</a></li></ul></li>
+          <ul class="gnb-sub" id="gnb1"><li><a href="#about">소개</a></li><li><a href="#rules">규칙</a></li><li><a href="#first">처음 오시는 회원님들께</a></li><li><a href="#review">수강 후기</a></li></ul></li>
         <li><a class="gnb-top" href="#recruit" aria-haspopup="true">수업 신청</a>
-          <ul class="gnb-sub" id="gnb2"><li><a href="#recruit">모집 중인 클래스</a></li><li><a href="#apply">신청 방법</a></li><li><a href="#classes">정규 시간표</a></li><li><a href="#pass">수강권 가격</a></li><li><a href="popup.html">팝업클래스 수요조사</a></li></ul></li>
+          <ul class="gnb-sub" id="gnb2"><li><a href="#recruit">모집 중인 클래스</a></li><li><a href="#apply">신청 방법</a></li><li><a href="#classes">지역별 시간표·장소</a></li><li><a href="#pass">수강권 가격</a></li><li><a href="popup.html">팝업클래스 수요조사</a></li></ul></li>
         <li><a class="gnb-top" href="#notice" aria-haspopup="true">커뮤니티</a>
           <ul class="gnb-sub" id="gnb3"><li><a href="#notice">공지사항</a></li><li><a href="#chat">지역별 오픈채팅방</a></li><li><a href="#karrot">당근 커뮤니티</a></li><li><a href="#grade">회원 등급</a></li></ul></li>
         <li><a class="gnb-top" href="#faq" aria-haspopup="true">문의</a>
@@ -485,9 +487,9 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
   <!-- 휴대폰: 대메뉴를 누르면 중메뉴가 펼쳐져요 -->
   <nav class="mwrap" aria-label="바로가기">
     <div class="mgroup"><button type="button" class="big" aria-expanded="false" aria-controls="m1"><span class="kr">소개</span><span class="en" aria-hidden="true">About</span></button>
-      <div class="mlist" id="m1" hidden><a href="#about">소개</a><a href="#rules">규칙</a><a href="#first">처음 오시는 회원님들께</a><a href="#where">지역별 클래스 장소</a><a href="#review">수강 후기</a></div></div>
+      <div class="mlist" id="m1" hidden><a href="#about">소개</a><a href="#rules">규칙</a><a href="#first">처음 오시는 회원님들께</a><a href="#review">수강 후기</a></div></div>
     <div class="mgroup"><button type="button" class="big" aria-expanded="false" aria-controls="m2"><span class="kr">수업 신청</span><span class="en" aria-hidden="true">Class</span></button>
-      <div class="mlist" id="m2" hidden><a href="#recruit">모집 중인 클래스</a><a href="#apply">신청 방법</a><a href="#classes">정규 시간표</a><a href="#pass">수강권 가격</a><a href="popup.html">팝업클래스 수요조사</a></div></div>
+      <div class="mlist" id="m2" hidden><a href="#recruit">모집 중인 클래스</a><a href="#apply">신청 방법</a><a href="#classes">지역별 시간표·장소</a><a href="#pass">수강권 가격</a><a href="popup.html">팝업클래스 수요조사</a></div></div>
     <div class="mgroup"><button type="button" class="big" aria-expanded="false" aria-controls="m3"><span class="kr">커뮤니티</span><span class="en" aria-hidden="true">Community</span></button>
       <div class="mlist" id="m3" hidden><a href="#notice">공지사항</a><a href="#chat">지역별 오픈채팅방</a><a href="#karrot">당근 커뮤니티</a><a href="#grade">회원 등급</a></div></div>
     <div class="mgroup"><button type="button" class="big" aria-expanded="false" aria-controls="m4"><span class="kr">문의</span><span class="en" aria-hidden="true">Contact</span></button>
@@ -666,15 +668,17 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
   </div>
 </section>
 
+<!-- (2026-12-23) 정규 시간표 + 지역별 클래스 장소를 합쳤어요. 장소를 바꿀 때는 자주 묻는 질문의 '지역별로 어디서 연습하나요?'도 같이 바꿔 주세요 -->
 <section id="classes">
-  <div class="wrap">
+  <div class="wrap" id="where">
     <p class="eyebrow">Schedule</p>
-    <h2>정규 시간표</h2>
-    <p class="note">평소 운영하는 정규 수업 시간표예요. 날짜별 곡과 신청은 위 '모집 중인 클래스'에서 볼 수 있어요.</p>
-    <p class="note">휴일이나 연습실 사정으로 달라지는 날이 있어요. 실제 수업 날짜는 '모집 중인 클래스'를 기준으로 봐 주세요. 수업 장소는 지역 오픈채팅방으로 안내해요.</p>
+    <h2>지역별 시간표·장소</h2>
+    <p>지하철역 가까운 연습실을 빌려서 진행해요. 정확한 장소는 연습실을 대관한 뒤 <a href="#chat">지역별 오픈채팅방</a>에서 알려 드려요.</p>
+    <p class="note">평소 운영하는 정규 시간이에요. 휴일이나 연습실 사정으로 달라지는 날이 있으니, 실제 수업 날짜와 곡은 <a href="#recruit">모집 중인 클래스</a>에서 확인해 주세요.</p>
 
     <div class="branch">
       <h3>서울동부 <span class="rchip" data-regof="상봉"></span></h3>
+      <p class="bplace"><strong>7호선 사가정역~태릉입구역 인근 연습실</strong><span>참여 인원에 맞춰 빌리기 때문에 수업마다 장소가 달라질 수 있어요.</span></p>
       <table>
         <thead><tr><th>요일</th><th>시간</th></tr></thead>
         <tbody>
@@ -685,29 +689,29 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
           <tr><td>일요일</td><td>14:00~15:00, 15:00~16:00</td></tr>
         </tbody>
       </table>
-      <p class="note">장소: 오픈채팅방으로 안내해요</p>
     </div>
 
     <div class="branch">
-      <h3>다산 <span class="rchip" data-regof="다산"></span></h3>
+      <h3>구리다산 <span class="rchip" data-regof="다산"></span></h3>
+      <p class="bplace"><strong>다산역이나 구리역 인근 연습실</strong></p>
       <table>
         <thead><tr><th>요일</th><th>시간</th></tr></thead>
         <tbody><tr><td>토요일</td><td>14:00~15:00, 15:00~16:00</td></tr></tbody>
       </table>
-      <p class="note">장소: 오픈채팅방으로 안내해요</p>
     </div>
 
     <div class="branch">
       <h3>의정부 <span class="rchip" data-regof="의정부"></span></h3>
+      <p class="bplace"><strong>망월사역 인근 연습실</strong></p>
       <table>
         <thead><tr><th>요일</th><th>시간</th></tr></thead>
         <tbody><tr><td>화요일</td><td>19:00~20:00</td></tr><tr><td>수요일</td><td>11:00~12:00</td></tr></tbody>
       </table>
-      <p class="note">장소: 오픈채팅방으로 안내해요</p>
     </div>
 
     <div class="branch">
       <h3>일산백석 <span class="rchip" data-regof="일산백석"></span></h3>
+      <p class="bplace"><strong>백석역 인근 연습실</strong></p>
       <p class="note" style="margin:0 0 8px"><b>3040 회원 중심 · 00~10년대 뉴트로</b> 곡 위주로 진행해요.</p>
       <table>
         <thead><tr><th>요일</th><th>시간</th></tr></thead>
@@ -715,7 +719,6 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
           <tr><td>금요일</td><td>20:00~21:00, 21:00~22:00</td></tr>
         </tbody>
       </table>
-      <p class="note">장소: 오픈채팅방으로 안내해요</p>
     </div>
 
     <p><b>신청 방법:</b> 로그인하고 위 '모집 중인 클래스'에서 신청을 눌러요.</p>
@@ -752,22 +755,6 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
 </section>
 
 <!-- (K) 회원 등급 안내: 등급 이름·아이콘·조건은 apps-script.gs 의 GRADE_CONFIG 에서 받아요(연결 전에는 아래 기본값) -->
-<!-- (2026-12-22) 내용을 바꿀 때는 자주 묻는 질문의 '지역별로 어디서 연습하나요?'도 같이 바꿔 주세요 -->
-<section id="where">
-  <div class="wrap">
-    <p class="eyebrow">WHERE</p>
-    <h2>지역별 클래스 장소</h2>
-    <p>지하철역 가까운 연습실을 빌려서 진행해요.</p>
-    <ul class="places">
-      <li><b>서울동부</b><strong>7호선 사가정역~태릉입구역 인근 연습실</strong><span>참여 인원에 맞춰 빌리기 때문에 수업마다 장소가 달라질 수 있어요.</span></li>
-      <li><b>구리다산</b><strong>다산역이나 구리역 인근 연습실</strong></li>
-      <li><b>의정부</b><strong>망월사역 인근 연습실</strong></li>
-      <li><b>일산백석</b><strong>백석역 인근 연습실</strong></li>
-    </ul>
-    <p>연습실을 대관하면 정확한 장소를 <a href="#chat">지역별 오픈채팅방</a>에서 알려 드려요.</p>
-  </div>
-</section>
-
 <section id="review">
   <div class="wrap">
     <p class="eyebrow">REVIEW</p>
@@ -796,7 +783,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
         <select id="r_branch" aria-describedby="er_branch">
           <option value="">지점을 골라 주세요</option>
           <option value="상봉">서울동부</option>
-          <option value="다산">다산</option>
+          <option value="다산">구리다산</option>
           <option value="의정부">의정부</option>
           <option value="일산백석">일산백석</option>
         </select>
@@ -859,7 +846,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
     <p class="eyebrow">FAQ</p>
     <h2>자주 묻는 질문</h2>
     <details><summary>춤을 한 번도 안 춰 봤는데 가도 되나요?</summary><p>네, 처음 오시는 분도 하루에 배워 가는 수업이에요.</p></details>
-    <details><summary>하루만 신청해도 되나요?</summary><p>원데이 클래스라 하루만 와도 돼요. 정규 수업 시간은 <a href="#classes">정규 시간표</a>를 확인해 주세요.</p></details>
+    <details><summary>하루만 신청해도 되나요?</summary><p>원데이 클래스라 하루만 와도 돼요. 정규 수업 시간은 <a href="#classes">지역별 시간표·장소</a>를 확인해 주세요.</p></details>
     <details><summary>어떤 음악으로 춤추나요?</summary><p>90년대부터 2000년대까지의 가요·댄스곡이에요. 일산백석은 00~10년대 뉴트로 곡 위주로 진행해요.</p></details>
     <details><summary>회원님들 나이대는 어떻게 되나요?</summary><p>30~50대 회원님들이 주로 함께하세요. 일산백석은 30~40대가 많아요. 처음 오셔도, 혼자 오셔도 괜찮아요.</p></details>
     <details><summary>지역별로 어디서 연습하나요?</summary>
@@ -871,7 +858,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
         <li><b>일산백석</b><strong>백석역 인근 연습실</strong></li>
       </ul>
       <p>연습실을 대관하면 정확한 장소를 <a href="#chat">지역별 오픈채팅방</a>에서 알려 드려요.</p></details>
-    <details><summary>오픈채팅방은 어디에 들어가면 되나요?</summary><p>신청한 지역의 방에 들어와 주세요. 서울동부·다산·의정부·일산백석 지역마다 같은 이름의 방이 있어요. '커뮤니티' 메뉴의 <a href="#chat">지역별 오픈채팅방</a>에서 입장할 수 있어요.</p></details>
+    <details><summary>오픈채팅방은 어디에 들어가면 되나요?</summary><p>신청한 지역의 방에 들어와 주세요. 서울동부·구리다산·의정부·일산백석 지역마다 같은 이름의 방이 있어요. '커뮤니티' 메뉴의 <a href="#chat">지역별 오픈채팅방</a>에서 입장할 수 있어요.</p></details>
     <details><summary>수업료는 얼마인가요?</summary><p><span id="faqPrice"></span>자세한 내용은 <a href="#pass">수강권 안내</a>에서 볼 수 있어요.</p></details>
     <details><summary>어떻게 신청하나요?</summary><p>회원가입 후 수강권을 입금하면 운영자가 확인하고 횟수를 넣어 드려요. 그다음 로그인해서 '모집 중인 클래스'에서 원하는 수업의 '신청'을 누르면 바로 확정돼요. 수강권이 필요 없는 수업은 입금 없이 바로 신청할 수 있어요.</p></details>
     <details><summary>무엇을 준비해 가야 하나요?</summary><p>실내용 운동화와 마실 물을 챙겨 오세요. 옷은 춤추기 편한 복장도 좋고, 음악에 맞춰 멋있게 입고 오셔도 좋아요.</p></details>
@@ -1111,7 +1098,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
       var im=el('img','rvphoto'); im.alt=''; im.loading='lazy'; im.referrerPolicy='no-referrer'; im.src=r.photo;
       im.onerror=function(){ im.style.display='none'; }; c.appendChild(im);
     }
-    var meta=[]; if(r.branch) meta.push(r.branch==='상봉'?'서울동부':r.branch); /* (2026-12-11) 화면에는 상봉 대신 서울동부 */ if(r.className) meta.push(r.className); if(r.date) meta.push(r.date);
+    var meta=[]; if(r.branch) meta.push({'상봉':'서울동부','다산':'구리다산'}[r.branch]||r.branch); /* (2026-12-11) 화면에는 상봉 대신 서울동부 */ if(r.className) meta.push(r.className); if(r.date) meta.push(r.date);
     if(meta.length) c.appendChild(el('p','meta',meta.join(' · ')));
     var t=r.text||'';
     if(short && t.length>60) t=t.slice(0,60)+'…';
@@ -1273,7 +1260,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
   var REGIONS = ['서울동부','다산','의정부','일산백석'];
   var BRANCHES = ['상봉','다산','의정부','일산백석'];
   // (2026-12-11) 화면에 보이는 지점 이름. 시트·서버 값은 그대로 '상봉'
-  function brLabel(b){ return b==='상봉' ? '서울동부' : b; }
+  function brLabel(b){ return {'상봉':'서울동부','다산':'구리다산'}[b] || b; }   // (2026-12-23) 화면 이름만 바꿔요. 시트·서버 값은 그대로 '상봉'·'다산'
   function $(id){ return document.getElementById(id); }
   var openClasses={};   // 지금 신청할 수 있는 모집글(id -> 모집글)
   var lastList=[];
@@ -1354,18 +1341,18 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
   function chatButton(region, label){
     var url=okChat(chat[region]) ? chat[region] : '';
     if (url){
-      var a=el('a','btn',label||(region+' 오픈채팅'));
+      var a=el('a','btn',label||(brLabel(region)+' 오픈채팅'));
       a.href=url; a.target='_blank'; a.rel='noopener noreferrer';
       return a;
     }
     var b=el('button','btn off',(label||region)+(loaded?' · 준비 중':' · 불러오는 중')); b.type='button'; b.disabled=true;
-    b.setAttribute('aria-label', region+' 오픈채팅방 '+(loaded?'준비 중':'불러오는 중'));
+    b.setAttribute('aria-label', brLabel(region)+' 오픈채팅방 '+(loaded?'준비 중':'불러오는 중'));
     return b;
   }
   function renderChat(){
     var box=$('regionBtns'), cbox=$('contactChat'), abox=$('applyChat'); clearNode(box); clearNode(cbox); clearNode(abox);   // 문의는 운영진 방 하나로
     var anyReady=false;
-    REGIONS.forEach(function(r){ if (okChat(chat[r])) anyReady=true; box.appendChild(chatButton(r, r)); abox.appendChild(chatButton(r, r)); });
+    REGIONS.forEach(function(r){ if (okChat(chat[r])) anyReady=true; box.appendChild(chatButton(r, brLabel(r))); abox.appendChild(chatButton(r, brLabel(r))); });
     chat['운영진']=SITE.STAFF_CHAT; cbox.appendChild(chatButton('운영진','운영진 오픈채팅방'));
     var kb=$('karrotBtns'); clearNode(kb);
     BRANCHES.forEach(function(b){
@@ -1376,10 +1363,10 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
     $('chatNote').textContent = anyReady || !loaded ? '' : '오픈채팅방 주소를 준비하고 있어요. 열리면 이 버튼으로 바로 들어갈 수 있어요.';
     var ml=$('mapList'); clearNode(ml);
     // (2026-12-22) 지점 이름과 방 이름이 같으면 안내가 필요 없어서, 다를 때만 보여요
-    BRANCHES.forEach(function(b){ var r=regionOf(b), n=brLabel(b); if(r!==n) ml.appendChild(el('li',null,n+' 수업 → '+(r?r+' 방':'지역 미정'))); });
+    BRANCHES.forEach(function(b){ var r=regionOf(b), n=brLabel(b); if(brLabel(r)!==n) ml.appendChild(el('li',null,n+' 수업 → '+(r?brLabel(r)+' 방':'지역 미정'))); });
     ml.hidden=!ml.children.length;
     Array.prototype.forEach.call(document.querySelectorAll('[data-regof]'), function(e){
-      var r=regionOf(e.getAttribute('data-regof')); e.textContent = r ? (r+' 방') : '';
+      var r=regionOf(e.getAttribute('data-regof')); e.textContent = r ? (brLabel(r)+' 방') : '';
       e.hidden = !r;
     });
   }
@@ -1505,7 +1492,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
       onYes:function(){
         return post({action:'apply',token:a.token,classIds:[c.id],consent:true,refundAgree:true}).then(function(j){
           if(!j || !j.ok) return failAsk(j,'신청하지 못했어요');
-          var r=regionOf(c.branch), links=(r && okChat(chat[r])) ? [chatButton(r, r+' 오픈채팅방 들어가기')] : [];
+          var r=regionOf(c.branch), links=(r && okChat(chat[r])) ? [chatButton(r, brLabel(r)+' 오픈채팅방 들어가기')] : [];
           return loadMe().then(function(){ return {title:'신청이 확정됐어요', text:(!c.deduct?'횟수는 차감되지 않아요.':late?c.deduct+'회가 차감됐어요.':'횟수는 수업 2일 전에 자동으로 차감돼요.')+(typeof j.availableAfter==='number'?' 더 신청할 수 있는 횟수: '+Math.max(0,j.availableAfter)+'회':''), links:links}; });
         });
       }});
@@ -1570,7 +1557,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
     var b=el('div','rbody');
     var tags=el('div','rtags');
     tags.appendChild(el('span','rchip',brLabel(c.branch)));
-    var rg=regionOf(c.branch); if(rg) tags.appendChild(el('span','rchip',rg+' 방'));
+    var rg=regionOf(c.branch); if(rg) tags.appendChild(el('span','rchip',brLabel(rg)+' 방'));
     var mine=myApp(c.id), full=c.closed && c.reason==='full';
     tags.appendChild(c.closed ? el('span','badge closed',full?'정원 마감':'마감') : el('span','badge','모집 중'));
     if(c.priorityUntil && !c.closed) tags.appendChild(el('span','badge','팝업 우선 예약 중'));
@@ -1628,7 +1615,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
   function renderTabs(){
     var box=$('regionTabs'); clearNode(box);
     [''].concat(REGIONS).forEach(function(r){
-      var b=el('button',null,r||'전체'); b.type='button'; b.setAttribute('aria-pressed', regionFilter===r?'true':'false');
+      var b=el('button',null,brLabel(r)||'전체'); b.type='button'; b.setAttribute('aria-pressed', regionFilter===r?'true':'false');
       b.addEventListener('click', function(){ regionFilter=r; dateFilter=''; renderTabs(); renderCal(); renderList(); });
       box.appendChild(b);
     });
@@ -1683,8 +1670,8 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
       df.appendChild(all);
     } else df.hidden=true;
     var msg=$('recruitMsg');
-    if(!lastList.length) msg.textContent='지금 모집 중인 클래스가 없어요. 아래 정규 시간표를 확인하거나 오픈채팅·문의로 알려 주세요.';
-    else if(!list.length) msg.textContent=(regionFilter?regionFilter+' 지역에는 ':'')+'보여 드릴 클래스가 아직 없어요. 오픈채팅방에서 새 클래스 소식을 받아 보세요.';
+    if(!lastList.length) msg.textContent='지금 모집 중인 클래스가 없어요. 아래 지역별 시간표·장소를 확인하거나 오픈채팅·문의로 알려 주세요.';
+    else if(!list.length) msg.textContent=(regionFilter?brLabel(regionFilter)+' 지역에는 ':'')+'보여 드릴 클래스가 아직 없어요. 오픈채팅방에서 새 클래스 소식을 받아 보세요.';
     else if(!Object.keys(openClasses).length) msg.textContent='지금은 모두 마감됐어요. 정규 수업은 문의로 확인할 수 있어요.';
     else msg.textContent='';
     list.forEach(function(c){ box.appendChild(buildCard(c)); });
@@ -1777,14 +1764,14 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
 (function(){
   var GROUPS={
     home:['about'],
-    about:['about','rules','first','where','review'],
+    about:['about','rules','first','review'],
     cls:['recruit','apply','classes'],
     community:['notice','chat','karrot','grade'],
     contact:['faq','contact']
   };
-  // 주소 앞 → 묶음 (pass 는 classes 구역 안에 있어요)
-  var OF={top:'home','':'home',about:'about',first:'about',faq:'contact',where:'about',recruit:'cls',classes:'cls',pass:'cls',apply:'cls',grade:'community',notice:'community',rules:'about',review:'about',chat:'community',karrot:'community',contact:'contact'};
-  var ALL=['notice','rules','about','chat','karrot','recruit','classes','first','where','apply','grade','review','faq','contact'];
+  // 주소 앞 → 묶음 (pass 와 where 는 classes 구역 안에 있어요)
+  var OF={top:'home','':'home',about:'about',first:'about',faq:'contact',where:'cls',recruit:'cls',classes:'cls',pass:'cls',apply:'cls',grade:'community',notice:'community',rules:'about',review:'about',chat:'community',karrot:'community',contact:'contact'};
+  var ALL=['notice','rules','about','chat','karrot','recruit','classes','first','apply','grade','review','faq','contact'];
   var hero=document.getElementById('top'), facts=document.querySelector('.firstfacts');
   var firstLoad=true;
   function show(){

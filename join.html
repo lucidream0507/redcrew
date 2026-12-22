@@ -148,7 +148,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
     <div class="field"><label for="j_pw">비밀번호<span class="req">필수</span></label><input type="password" id="j_pw" maxlength="64" autocomplete="new-password"><p class="hint">8자 이상, 영문과 숫자를 함께 넣어 주세요. 로그인할 때 연락처와 함께 써요.</p><p class="err" id="e_pw"></p></div>
     <div class="field"><label for="j_pw2">비밀번호 확인<span class="req">필수</span></label><input type="password" id="j_pw2" maxlength="64" autocomplete="new-password"><p class="err" id="e_pw2"></p></div>
     <div class="field"><label for="j_branch">주로 다닐 지점<span class="req">필수</span></label>
-      <select id="j_branch" name="branch"><option value="">지점을 골라 주세요</option><option value="상봉">서울동부</option><option>다산</option><option>의정부</option><option>일산백석</option></select><p class="err" id="e_branch"></p></div>
+      <select id="j_branch" name="branch"><option value="">지점을 골라 주세요</option><option value="상봉">서울동부</option><option value="다산">구리다산</option><option>의정부</option><option>일산백석</option></select><p class="err" id="e_branch"></p></div>
    <fieldset class="field"><legend>레트로 댄스 경험<span class="req">필수</span></legend>
       <div class="radios"><label><input type="radio" name="exp" value="처음">처음이에요</label><label><input type="radio" name="exp" value="조금">조금 해 봤어요</label><label><input type="radio" name="exp" value="많이">많이 해 봤어요</label></div><p class="err" id="e_exp"></p></fieldset>
     <!-- (2026-12-23) 알게 된 경로 + 가입 목적. 둘 다 선택. 문구를 바꾸면 서버 JOIN_REASONS 도 같이 바꿔요 -->
@@ -317,7 +317,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
         $('j_pw').value=''; $('j_pw2').value='';
         if(j.token && /^[0-9a-f]{64}$/.test(j.token)){ try{ localStorage.setItem('redcrew_auth',JSON.stringify({token:j.token,name:j.name||name})); }catch(e){} }
         var rg=region[branch]||'', url=chat[rg]||'';
-        var a=$('doneChat'); a.textContent=(rg?rg+' ':'')+'오픈채팅방 들어가기'+(url?'':' · 준비 중');
+        var a=$('doneChat'); a.textContent=(rg?(rg==='다산'?'구리다산':rg)+' ':'')+'오픈채팅방 들어가기'+(url?'':' · 준비 중');
         if(url && /^https:\/\/open\.kakao\.com\//i.test(url)){ a.href=url; a.removeAttribute('aria-disabled'); } else { a.removeAttribute('href'); a.setAttribute('aria-disabled','true'); a.classList.add('ghost'); }
         $('joinForm').hidden=true; $('joinDone').hidden=false; $('joinDone').focus(); window.scrollTo(0,0);
       })
