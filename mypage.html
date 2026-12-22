@@ -287,7 +287,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
     var qa=el('a','btn ghost','먼저 문의하기'); qa.href='https://open.kakao.com/o/sKB8fU0i'; qa.target='_blank'; qa.rel='noopener noreferrer'; f.insertBefore(qa,f.firstChild);
     function miss(t,n){ er.textContent=t; er.hidden=false; n.focus(); return false; }
     ask({title:'떠나신다니 아쉬워요',
-      text:(left>0?'⚠ 수강권이 '+left+'회 남아 있어요. 탈퇴하면 남은 횟수를 사용할 수 없고, 다시 가입해도 돌아오지 않아요. 환불이 필요하면 탈퇴하기 전에 먼저 문의해 주세요.\n\n':'불편한 점이 있었다면 편하게 말씀해 주세요. 탈퇴하기 전에 아래 내용을 꼭 확인해 주세요.\n\n')+'탈퇴하면 신청한 수업이 모두 취소되고 되돌릴 수 없어요.\n\n이름·연락처·후기는 바로 지워요. 단, 입금한 기록이 있으면 이름과 연락처를 관련 법에 따라 5년 동안 따로 보관해요.',
+      text:(left>0?'⚠ 수강권이 '+left+'회 남아 있어요. 탈퇴하면 남은 횟수를 사용할 수 없고, 다시 가입해도 돌아오지 않아요. 환불이 필요하면 탈퇴하기 전에 먼저 문의해 주세요.\n\n':'불편한 점이 있었다면 편하게 말씀해 주세요. 탈퇴하기 전에 아래 내용을 꼭 확인해 주세요.\n\n')+'탈퇴하면 신청한 수업이 모두 취소되고 되돌릴 수 없어요.\n\n작성한 후기는 탈퇴해도 별칭, 사진과 함께 남아 있어요.\n\n입금한 기록이 있으면 이름과 연락처를 관련 법에 따라 5년 동안 따로 보관해요.',
       links:[f], yes:'탈퇴하기', no:'돌아가기',
       check:function(){
         if(!rs.value) return miss('탈퇴하는 이유를 골라 주세요.',rs);

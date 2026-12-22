@@ -772,15 +772,14 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
     <div class="rvlist" id="reviewList"></div>
 
     <h3>후기 남기기</h3>
-    <form class="rvform" id="reviewForm" novalidate autocomplete="off">
+    <!-- (2026-12-22) 후기는 로그인한 회원만 쓸 수 있어요 -->
+    <div class="rvform" id="r_login" hidden>
+      <p id="r_loginMsg" role="status" style="margin:0 0 14px"></p>
+      <a class="btn" href="login.html?next=review">로그인하기</a> <a class="btn alt" href="join.html">회원가입</a>
+    </div>
+    <form class="rvform" id="reviewForm" novalidate autocomplete="off" hidden>
       <!-- (K) 회원 등급 후기 안내: 로그인하고 쓴 50자 이상 후기는 등급 후기로 인정돼요 -->
       <div class="notice" id="r_member"></div>
-      <div class="field" id="r_nickWrap">
-        <label for="r_nick">닉네임 <span class="req">필수</span></label>
-        <input type="text" id="r_nick" maxlength="20" aria-describedby="er_nick">
-        <p class="note" style="margin:6px 0 0">본명 대신 닉네임으로 적어 주세요. 20자까지예요.</p>
-        <p class="err" id="er_nick" role="alert"></p>
-      </div>
       <div class="field">
         <label for="r_branch">참여한 지점 <span class="req">필수</span></label>
         <select id="r_branch" aria-describedby="er_branch">
@@ -814,7 +813,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
         <p class="note" id="h_rtext" style="margin:6px 0 0"><b>이름·전화번호·이메일·주소 같은 개인정보는 쓰지 마세요.</b> 욕설·광고성 글은 공개되지 않을 수 있어요.</p>
         <p class="err" id="er_text" role="alert"></p>
       </div>
-      <div class="field" id="r_photoWrap" hidden>
+      <div class="field" id="r_photoWrap">
         <label for="r_photo">사진 <span class="opt">선택</span></label>
         <input type="file" id="r_photo" accept="image/png,image/jpeg,.png,.jpg,.jpeg">
         <p class="note" style="margin:6px 0 0">PNG·JPG 1장. 크기는 자동으로 줄여요. 다른 사람 얼굴이 크게 나온 사진은 그분 동의를 받고 올려 주세요.</p>
@@ -822,8 +821,9 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
         <p class="err" id="er_photo" role="alert"></p>
       </div>
       <div class="field" style="margin-bottom:6px">
-        <label class="consent" for="r_consent"><input type="checkbox" id="r_consent" aria-describedby="er_consent"><span>닉네임·별점·내용이 이 사이트에 공개되는 것에 동의해요 <span class="req">필수</span></span></label>
-        <p class="note" style="margin:6px 0 0">운영자가 확인한 뒤 공개해요. 운영자가 짧게 답글을 달 수 있어요. 공개된 후기를 내리고 싶으면 문의로 알려 주세요.</p>
+        <label class="consent" for="r_consent"><input type="checkbox" id="r_consent" aria-describedby="er_consent"><span>별칭·별점·내용·사진이 이 사이트에 공개되는 것에 동의해요 <span class="req">필수</span></span></label>
+        <p class="note" style="margin:6px 0 0">운영자가 확인한 뒤 공개해요. 운영자가 짧게 답글을 달 수 있어요.</p>
+        <p class="note" style="margin:6px 0 0"><b>한번 보낸 후기는 직접 지울 수 없고, 탈퇴해도 별칭, 사진과 함께 남아 있어요.</b> 개인정보가 들어갔거나 문제가 있는 후기는 문의로 알려 주세요.</p>
         <p class="err" id="er_consent" role="alert"></p>
       </div>
       <!-- 스팸 방지 숨은 칸(honeypot): 비워 두세요 -->
@@ -1117,7 +1117,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
   }
 
   /* ---------------- 후기 쓰기 ---------------- */
-  var fNick=$('r_nick'), fBranch=$('r_branch'), fClass=$('r_class'), fText=$('r_text'), fConsent=$('r_consent'), fHp=$('r_hp'),
+  var fBranch=$('r_branch'), fClass=$('r_class'), fText=$('r_text'), fConsent=$('r_consent'), fHp=$('r_hp'),
       rForm=$('reviewForm'), rBtn=$('reviewBtn'), rNotice=$('reviewNotice'), rDone=$('reviewDone');
   function rErr(key,msg){ $('er_'+key).textContent=msg||''; }
   function fillClassSelect(){
@@ -1136,13 +1136,12 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
   function rAuth(){ try{ var a=JSON.parse(localStorage.getItem('redcrew_auth')||'null'); return (a && /^[0-9a-f]{64}$/.test(a.token)) ? a : null; }catch(e){ return null; } }
   function renderMemberBox(){
     var a=rAuth(), box=$('r_member'); clearNode(box);
-    $('r_nickWrap').hidden=!!a; $('r_photoWrap').hidden=!a;
+    $('r_login').hidden=!!a; rForm.hidden=!a || !rDone.hidden;   // 로그인해야 쓰는 칸이 보여요
     if(a){
       box.appendChild(el('b',null,(a.name||'회원')+' 님 이름으로 올라가요. '));
       box.appendChild(document.createTextNode('띄어쓰기를 빼고 '+GRADE_MIN+'자 이상이면 회원 등급 후기로 인정돼요. 하루에 여러 개를 써도 모두 인정돼요.'));
     } else {
-      box.appendChild(document.createTextNode('로그인하고 쓰면 회원 등급 후기로 인정되고 사진도 1장 올릴 수 있어요. '));
-      var l=el('a',null,'로그인하기'); l.href='login.html'; box.appendChild(l);
+      rDone.hidden=true; $('r_loginMsg').textContent='후기는 로그인한 회원만 쓸 수 있어요. 수업에 다녀온 이야기를 들려주세요.';
     }
     updateCnt();
   }
@@ -1173,7 +1172,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
     rDone.hidden=true; rForm.hidden=false; rNotice.hidden=true; renderMemberBox(); fText.focus();
   });
   renderMemberBox();
-  fNick.addEventListener('input', function(){ rErr('nick',''); });
+  try{ var draft=sessionStorage.getItem('redcrew_rv'); if(draft && rAuth()){ fText.value=draft.slice(0,REVIEW_MAX); sessionStorage.removeItem('redcrew_rv'); updateCnt(); } }catch(e){}   // 로그인이 풀려 못 보낸 글을 되살려요
   fText.addEventListener('input', function(){ rErr('text',''); });
   fConsent.addEventListener('change', function(){ rErr('consent',''); });
   Array.prototype.forEach.call(document.querySelectorAll('input[name=rstars]'), function(r){ r.addEventListener('change', function(){ rErr('stars',''); }); });
@@ -1191,12 +1190,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
     var firstBad=null;
     function bad(key,msg,node){ rErr(key,msg); if(!firstBad) firstBad=node; }
     var au=rAuth();
-    var nick=au ? (au.name||'회원') : fNick.value.replace(/\s+/g,' ').trim();
-    if(au) rErr('nick','');
-    else if(!nick) bad('nick','닉네임을 적어 주세요.',fNick);
-    else if(nick.length>20) bad('nick','닉네임은 20자까지예요.',fNick);
-    else if(/[<>]/.test(nick)) bad('nick','닉네임에 쓸 수 없는 글자가 있어요.',fNick);
-    else rErr('nick','');
+    if(!au){ renderMemberBox(); return; }
     var branch=fBranch.value;
     if(!branch) bad('branch','참여한 지점을 골라 주세요.',fBranch); else rErr('branch','');
     var st=document.querySelector('input[name=rstars]:checked');
@@ -1205,7 +1199,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
     if(text.length<REVIEW_MIN) bad('text','후기는 '+REVIEW_MIN+'자 이상 적어 주세요.',fText);
     else if(text.length>REVIEW_MAX) bad('text','후기는 '+REVIEW_MAX+'자까지예요.',fText);
     else if(/[<>]/.test(text)) bad('text','후기에 쓸 수 없는 글자가 있어요.',fText);
-    else if(hasPersonal((au?'':nick)+' '+text)) bad('text','전화번호·이메일·인터넷 주소는 적을 수 없어요. 지우고 다시 보내 주세요.',fText);
+    else if(hasPersonal(text)) bad('text','전화번호·이메일·인터넷 주소는 적을 수 없어요. 지우고 다시 보내 주세요.',fText);
     else rErr('text','');
     if(!fConsent.checked) bad('consent','공개에 동의해야 후기를 보낼 수 있어요.',fConsent); else rErr('consent','');
     if(firstBad){ firstBad.focus(); return; }
@@ -1214,18 +1208,16 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
     ctx.sending=true; rBtn.disabled=true; rBtn.textContent='보내는 중...';
     var cid = /^[A-Za-z0-9_]+$/.test(fClass.value) ? fClass.value : '';
     fetch(SITE.APPS_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
-      body:JSON.stringify(au ? {action:'review',token:au.token,branch:branch,classId:cid,stars:Number(st.value),text:text,consent:true,website:fHp.value,photo:photoData||undefined}
-                             : {action:'review',nick:nick,branch:branch,classId:cid,stars:Number(st.value),text:text,consent:true,website:fHp.value})})
+      body:JSON.stringify({action:'review',token:au.token,branch:branch,classId:cid,stars:Number(st.value),text:text,consent:true,website:fHp.value,photo:photoData||undefined})})
       .then(function(res){ return res.json(); })
       .then(function(j){
         if(j && j.ok){
           var dg=$('r_doneGrade');
-          if(au){ dg.hidden=false; dg.textContent = j.recognized ? ('회원 등급 후기로 인정됐어요.'+(j.promoted?' 축하해요! '+j.promoted+' 등급이 됐어요.':'')) : ('이 후기는 등급 후기로 인정되지 않았어요. (띄어쓰기 빼고 '+GRADE_MIN+'자 이상이어야 해요)'); }
-          else dg.hidden=true;
+          dg.hidden=false; dg.textContent = j.recognized ? ('회원 등급 후기로 인정됐어요.'+(j.promoted?' 축하해요! '+j.promoted+' 등급이 됐어요.':'')) : ('이 후기는 등급 후기로 인정되지 않았어요. (띄어쓰기 빼고 '+GRADE_MIN+'자 이상이어야 해요)');
           finishReview();
         }
         else {
-          if(j && j.error==='login_required'){ try{ localStorage.removeItem('redcrew_auth'); }catch(e){} renderMemberBox(); }
+          if(j && j.error==='login_required'){ try{ localStorage.removeItem('redcrew_auth'); sessionStorage.setItem('redcrew_rv',text); }catch(e){} renderMemberBox(); $('r_loginMsg').textContent='로그인이 풀렸어요. 다시 로그인하면 쓰던 글이 그대로 남아 있어요.'; $('r_login').scrollIntoView({block:'center'}); return; }
           rNote((j && j.message) ? j.message : '후기를 보내지 못했어요. 잠시 후 다시 시도해 주세요.', true);
         }
       })
@@ -1238,6 +1230,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
 
   /* ---------------- 큰 스크립트가 부르는 입구 ---------------- */
   window.RC_home = {
+    onAuth: renderMemberBox,   // 로그인·로그아웃하면 후기 쓰는 칸을 바꿔요
     // data: 서버 응답({photos,counts,reviews}) · 시험 화면이면 {demo:true} · 불러오기 실패면 null
     onData: function(data, classes){
       ctx.classes = classes || [];
@@ -1405,6 +1398,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
   var meLoading=false;
   function renderAuth(){
     var a=getAuth(), on=!!a;
+    if(window.RC_home) window.RC_home.onAuth();
     document.body.classList.toggle('member',on);   // 로그인하면 회원가입·로그인 메뉴(.guest)를 숨겨요
     $('authOut').hidden=on; $('authIn').hidden=!on;
     $('topLogin').textContent = on ? '로그아웃' : '로그인';

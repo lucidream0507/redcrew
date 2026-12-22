@@ -133,7 +133,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
 (function(){
   var $=function(id){ return document.getElementById(id); };
   var AUTH_KEY='redcrew_auth';
-  var next=(location.search.indexOf('next=apply')>=0) ? 'index.html#recruit' : (location.search.indexOf('next=my')>=0 ? 'mypage.html' : 'index.html');
+  var next=(location.search.indexOf('next=apply')>=0) ? 'index.html#recruit' : (location.search.indexOf('next=review')>=0 ? 'index.html#review' : (location.search.indexOf('next=my')>=0 ? 'mypage.html' : 'index.html'));
   function say(id,t,err){ var n=$(id); n.textContent=t; n.className='notice'+(err?' error':''); n.hidden=false; }
   function phoneOk(v){ var d=String(v).replace(/[\s-]/g,''); return /^01[016789]\d{7,8}$/.test(d) ? d : ''; }
   function tab(which){
