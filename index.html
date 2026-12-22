@@ -420,6 +420,12 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
 .list.firstlist .ic{position:absolute;left:18px;top:14px;font-size:26px;line-height:1.3}
 .list.firstlist b{display:block;font-size:20px;font-weight:700;line-height:1.45;margin:0 0 4px;color:#fff}
 @media(min-width:760px){.list.firstlist{grid-template-columns:1fr 1fr}.list.firstlist li:last-child{grid-column:1/-1}}
+/* (2026-12-22) 자주 묻는 질문: 지역별 연습 장소 */
+.places{list-style:none;margin:0 18px 14px;padding:0;border-top:1px solid var(--line-soft)}
+.places li{display:grid;grid-template-columns:5.2em 1fr;gap:2px 12px;padding:12px 0;border-bottom:1px solid var(--line-soft);line-height:1.6}
+.places b{color:var(--point-text);font-weight:700}
+.places strong{color:#fff;font-weight:700}
+.places span{grid-column:2;font-size:15px;color:#d6d6d6}
 </style>
 </head>
 <body>
@@ -814,6 +820,15 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
     <details><summary>하루만 신청해도 되나요?</summary><p>원데이 클래스라 하루만 와도 돼요. 정규 수업 시간은 <a href="#classes">정규 시간표</a>를 확인해 주세요.</p></details>
     <details><summary>어떤 음악으로 춤추나요?</summary><p>90년대부터 2000년대까지의 가요·댄스곡이에요. 일산백석은 00~10년대 뉴트로 곡 위주로 진행해요.</p></details>
     <details><summary>회원님들 나이대는 어떻게 되나요?</summary><p>30~50대 회원님들이 주로 함께하세요. 일산백석은 30~40대가 많아요. 처음 오셔도, 혼자 오셔도 괜찮아요.</p></details>
+    <details><summary>지역별로 어디서 연습하나요?</summary>
+      <p>지하철역 가까운 연습실을 빌려서 진행해요.</p>
+      <ul class="places">
+        <li><b>서울동부</b><strong>7호선 사가정역~태릉입구역 인근 연습실</strong><span>참여 인원에 맞춰 빌리기 때문에 수업마다 장소가 달라질 수 있어요.</span></li>
+        <li><b>구리다산</b><strong>다산역이나 구리역 인근 연습실</strong></li>
+        <li><b>의정부</b><strong>망월사역 인근 연습실</strong></li>
+        <li><b>일산백석</b><strong>백석역 인근 연습실</strong></li>
+      </ul>
+      <p>연습실을 대관하면 정확한 장소를 <a href="#chat">지역별 오픈채팅방</a>에서 알려 드려요.</p></details>
     <details><summary>오픈채팅방은 어디에 들어가면 되나요?</summary><p>신청한 지역의 방에 들어와 주세요. 서울동부·다산·의정부·일산백석 지역마다 같은 이름의 방이 있어요. 커뮤니티 메뉴의 <a href="#chat">지역별 오픈채팅방</a>에서 입장할 수 있어요.</p></details>
     <details><summary>수업료는 얼마인가요?</summary><p><span id="faqPrice"></span>자세한 내용은 <a href="#pass">수강권 안내</a>에서 볼 수 있어요.</p></details>
     <details><summary>어떻게 신청하나요?</summary><p>회원가입 후 수강권을 입금하면 운영자가 확인하고 횟수를 넣어 드려요. 그다음 로그인해서 '모집 중인 클래스'에서 원하는 수업의 '신청'을 누르면 바로 확정돼요.</p></details>
