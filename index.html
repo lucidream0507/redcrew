@@ -1342,6 +1342,28 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
     if(!noPlace(c) || !(okChat(u)||okKarrot(u))) return placeText(c);
     var s=el('span'), a=outLink(u); a.className='placelink'; a.textContent=brLabel(c.branch)+' '+guideName(c.branch); s.appendChild(a); s.appendChild(document.createTextNode('에서 안내해요')); return s;
   }
+  var memberLinks=null;   // 로그인한 회원만 보는 공지 링크. null = 아직 안 받음
+  function renderMemberLinks(){
+    var boxes=document.querySelectorAll('#noticeList .nmember'); if(!boxes.length) return;
+    var a=getAuth(); if(!a) memberLinks=null;
+    Array.prototype.forEach.call(boxes,function(b){
+      clearNode(b);
+      if(!a){
+        b.appendChild(el('p','note','🔒 '+b.getAttribute('data-labels')+': 로그인한 회원만 볼 수 있어요.'));
+        var g=el('a','btn','로그인하고 보기'); g.href='login.html?next=notice'; b.appendChild(g); return;
+      }
+      if(!memberLinks || memberLinks==='wait'){ b.appendChild(el('p','note','회원 전용 링크를 불러오는 중이에요...')); return; }
+      if(memberLinks==='fail'){ b.appendChild(el('p','note','링크를 불러오지 못했어요. 잠시 후 새로 고침해 주세요.')); return; }
+      (memberLinks[b.getAttribute('data-id')]||[]).filter(function(x){ return okLink(x.url); }).forEach(function(x){ var k=outLink(x.url); k.className='btn'; k.textContent=x.label||'자세히 보기'; b.appendChild(k); });
+    });
+    if(a && !memberLinks){
+      memberLinks='wait';
+      post({action:'notice_links',token:a.token}).then(function(j){
+        if(j && j.error==='login_required'){ memberLinks=null; clearAuth(); me=null; renderAuth(); return; }
+        memberLinks=(j && j.ok && j.links) || 'fail'; renderMemberLinks();
+      }).catch(function(){ memberLinks='fail'; renderMemberLinks(); });
+    }
+  }
   function applyServerSettings(j){
     if (j && j.chat) REGIONS.forEach(function(r){ if (okChat(j.chat[r])) chat[r]=j.chat[r]; });
     if (j && j.branchRegion) BRANCHES.forEach(function(b){ if (REGIONS.indexOf(j.branchRegion[b])>=0) branchRegion[b]=j.branchRegion[b]; });
@@ -1365,8 +1387,12 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
         }
         var lk=(n.links instanceof Array?n.links:[]).filter(function(x){ return x && okLink(x.url); });
         if(lk.length){ var lb=el('div','nlinks'); lk.forEach(function(x){ var a=outLink(x.url); a.className='btn'; a.textContent=x.label||'자세히 보기'; lb.appendChild(a); }); d.appendChild(lb); }
+        // (2026-12-24) 로그인한 회원만 보는 링크. 주소는 로그인한 뒤에 서버에서 따로 받아요
+        var mk=(n.links instanceof Array?n.links:[]).filter(function(x){ return x && x.member && !x.url; });
+        if(mk.length && n.id){ var mb=el('div','nlinks nmember'); mb.setAttribute('data-id',n.id); mb.setAttribute('data-labels',mk.map(function(x){ return x.label; }).join(', ')); d.appendChild(mb); }
         nb.appendChild(d);
       });
+      memberLinks=null; renderMemberLinks();
       noticePage(1,NPAGE);
     }
     if (j && j.karrot) BRANCHES.forEach(function(b){ if (okKarrot(j.karrot[b])) karrot[b]=j.karrot[b]; });
@@ -1495,7 +1521,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
     var a=getAuth(), on=!!a;
     if(window.RC_home) window.RC_home.onAuth();
     document.body.classList.toggle('member',on);   // 로그인하면 회원가입·로그인 메뉴(.guest)를 숨겨요
-    $('authOut').hidden=on; $('authIn').hidden=!on;
+    $('authOut').hidden=on; $('authIn').hidden=!on; renderMemberLinks();
     $('topLogin').textContent = on ? '로그아웃' : '로그인';
     $('topLogin').href = on ? '#apply' : 'login.html';
     // (L) 로그인하면 '회원가입' 자리에 '마이페이지'
