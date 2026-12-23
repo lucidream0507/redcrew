@@ -37,7 +37,7 @@ var SITE = {
     "일산백석": ""
   },
   /* 지점별 당근 커뮤니티 주소. 비면 '준비 중'. 관리자페이지 > 설정 값이 우선이에요. */
-  KARROT: { "상봉": "", "다산": "", "의정부": "", "일산백석": "" },
+  KARROT: { "상봉": "https://daangn.com/kr/share/community/ref/invite-group/7VXDFCNe4z", "다산": "https://daangn.com/kr/share/community/ref/invite-group/bb4lIz8pFpN", "의정부": "https://daangn.com/kr/share/community/ref/invite-group/bc3J1qtCBbY", "일산백석": "https://daangn.com/kr/share/community/ref/invite-group/baHoCAMmWW8" },
   /* 지점(수업 장소) -> 오픈채팅 지역 연결. 기본값. 시트 '설정' 탭 값이 우선이에요.
      상봉 -> 서울동부 연결은 가정(대표 확인 필요) */
   BRANCH_REGION: { "상봉": "서울동부", "다산": "다산", "의정부": "의정부", "일산백석": "일산백석" }
@@ -175,6 +175,7 @@ h3{font-family:var(--body);font-weight:800;font-size:19px}
 .list.firstlist b{color:#E0313F}
 .photos{display:grid;gap:12px;grid-template-columns:1fr;margin-top:20px}
 /* 오픈채팅 섹션 */
+.placelink{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:4px;display:inline-block;padding:4px 0}
 .regionbtns{display:grid;gap:12px;grid-template-columns:1fr 1fr;margin:16px 0}
 .regionbtns .btn{display:block;width:100%;padding:18px 8px;font-size:18px}
 .maplist{list-style:none;margin:8px 0 0;padding:0;font-size:15px;color:var(--muted)}
@@ -608,6 +609,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
     <p class="eyebrow">Chat</p>
     <h2>지역별 오픈채팅방</h2>
     <p><b>클래스 공지를 받는 방이에요.</b> 신청한 지역의 방에 들어오시면 공지, 취소 자리, 새 클래스 소식을 알려 드려요.</p>
+    <p>구리다산·의정부·일산백석은 <b>당근 커뮤니티</b>에서 자세한 장소를 알려 드려요.</p>
     <div class="regionbtns" id="regionBtns"></div>
     <p class="note" id="chatNote"></p>
     <ul class="maplist" id="mapList"></ul>
@@ -618,7 +620,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
   <div class="wrap">
     <p class="eyebrow">Community</p>
     <h2>당근 커뮤니티</h2>
-    <p><b>그 시절 노래 이야기부터 소소한 일상까지 편하게 나누는 커뮤니티예요.</b> 클래스 공지는 오픈채팅방에서 알려 드려요.</p>
+    <p><b>그 시절 노래 이야기부터 소소한 일상까지 편하게 나누는 커뮤니티예요.</b> 구리다산·의정부·일산백석 수업의 자세한 장소도 여기에서 알려 드려요.</p>
     <div class="regionbtns" id="karrotBtns"></div>
   </div>
 </section>
@@ -648,7 +650,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
     <p class="datefilter" id="dateFilter" hidden></p>
     <p class="note" id="recruitMsg" role="status">모집 중인 클래스를 불러오는 중이에요...</p>
     <div class="rule afterpick" hidden>
-      <p><b>수강권 수업 환불 규정</b> 수업일 기준 3일 전까지 취소하면 100% 환불(횟수 차감 없음)이에요. 수업 2일 전부터는 환불이 안 되고 횟수가 차감돼요.</p>
+      <p><b>수강권 수업 환불 규정</b> 수업 3일 전까지 취소하면 횟수가 차감되지 않아요. 1회권은 원하시면 환불해 드리니 문의로 알려 주세요. 수업 2일 전부터는 환불이 안 되고 횟수가 차감돼요.</p>
       <p><b>4회권은 중간 환불이 어렵습니다.</b></p>
     </div>
     <div class="rlist" id="recruitList"></div>
@@ -659,7 +661,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
   <div class="wrap">
     <p class="eyebrow">APPLY</p>
     <h2>클래스 신청 방법</h2>
-    <p><b>수업 신청은 로그인한 회원만 할 수 있어요.</b> 수강권 수업은 남은 횟수가 있어야 하고, 수강권이 필요 없는 수업은 가입하고 바로 신청할 수 있어요.</p>
+    <p><b>수업 신청은 로그인한 회원만 할 수 있어요.</b> 수강권 수업은 남은 횟수가 있어야 하고, 수강권이 필요 없는 이벤트 수업은 가입하고 바로 신청할 수 있어요.</p>
     <ol class="steps">
       <li class="guest"><a href="join.html">회원가입</a>을 해요.
         <div class="authbox" style="margin:10px 0" id="authOut">
@@ -671,7 +673,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
         <div class="passes" id="applyPasses"></div></li>
       <li>운영자가 입금을 확인하고 횟수를 넣어 드려요.</li>
       <li><a href="login.html">로그인</a>하고 <a href="#recruit">모집 중인 클래스</a>에서 신청을 누르면 <b>바로 확정</b>돼요. 횟수는 <b>수업 2일 전</b>에 자동으로 차감돼요. 정원이 찬 수업은 대기 신청을 할 수 있어요.</li>
-      <li>신청한 지역의 오픈채팅방에 입장해서 장소 안내를 받아요.
+      <li>신청한 지역의 버튼을 눌러 들어가서 장소 안내를 받아요. 서울동부는 오픈채팅방, 구리다산·의정부·일산백석은 당근 커뮤니티예요.
         <div class="regionbtns" id="applyChat"></div></li>
     </ol>
 
@@ -683,7 +685,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
     </div>
     <div class="rule">
       <p><b>신청취소</b></p>
-      <p>수업일 기준 3일 전까지 취소하면 100% 환불(횟수 차감 없음)이에요. 수업 2일 전부터는 환불이 안 되고 횟수가 차감돼요.</p>
+      <p>수업 3일 전까지 취소하면 횟수가 차감되지 않아요. 1회권은 원하시면 환불해 드리니 문의로 알려 주세요. 수업 2일 전부터는 환불이 안 되고 횟수가 차감돼요.</p>
       <p>예) 수업이 12/12이면 12/9까지는 차감 없음, 12/10부터는 환불 불가·차감이에요. (한국 날짜 기준)</p>
       <p><b>4회권은 중간 환불이 어렵습니다.</b></p>
     </div>
@@ -695,7 +697,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
   <div class="wrap" id="where">
     <p class="eyebrow">Schedule</p>
     <h2>지역별 시간표·장소</h2>
-    <p>지하철역 가까운 연습실을 빌려서 진행해요. 정확한 장소는 연습실을 대관한 뒤 <a href="#chat">지역별 오픈채팅방</a>에서 알려 드려요.</p>
+    <p>지하철역 가까운 연습실을 빌려서 진행해요. 정확한 장소는 연습실을 대관한 뒤 서울동부는 <a href="#chat">오픈채팅방</a>, 구리다산·의정부·일산백석은 <a href="#karrot">당근 커뮤니티</a>에서 알려 드려요.</p>
     <p class="note">평소 운영하는 정규 시간이에요. 휴일이나 연습실 사정으로 달라지는 날이 있으니, 실제 수업 날짜와 곡은 <a href="#recruit">모집 중인 클래스</a>에서 확인해 주세요.</p>
 
     <div class="branch">
@@ -751,7 +753,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
     <p class="note">1회권·4회권 모두 첫 수업에 참여한 날부터 2개월 안에 사용해요. 입금만 하고 아직 수업 전이면 기간이 시작되지 않아요.<br><b>입금 계좌: 카카오뱅크 7942-37-80852 (예금주 김상훈)</b> · 입금자명은 가입할 때 적은 본명으로 해 주세요.</p>
     <div class="passes" id="passInfo"></div>
     <div class="rule">
-      <p><b>환불 규정</b> 수업일 기준 3일 전까지 취소하면 100% 환불(횟수 차감 없음)이에요. 수업 2일 전부터는 환불이 안 되고 횟수가 차감돼요.</p>
+      <p><b>환불 규정</b> 수업 3일 전까지 취소하면 횟수가 차감되지 않아요. 1회권은 원하시면 환불해 드리니 문의로 알려 주세요. 수업 2일 전부터는 환불이 안 되고 횟수가 차감돼요.</p>
       <p><b>4회권은 중간 환불이 어렵습니다.</b></p>
     </div>
   </div>
@@ -767,7 +769,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
       <li><span class="ic" aria-hidden="true">👟</span><b>준비물</b> 실내용 운동화와 마실 물을 챙겨 오세요.</li>
       <li><span class="ic" aria-hidden="true">⏰</span><b>수업 시간</b> 55분 동안 한 곡의 1절을 배워요.</li>
       <li><span class="ic" aria-hidden="true">👕</span><b>복장</b> 춤추기 편한 옷이면 돼요.<br>음악에 맞춰 멋있게 차려입고 오셔도 좋아요.</li>
-      <li><span class="ic" aria-hidden="true">📍</span><b>장소</b> 지하철역 가까운 연습실이에요.<br>정확한 장소는 <a href="#chat">지역별 오픈채팅방</a>에서 알려 드려요.</li>
+      <li><span class="ic" aria-hidden="true">📍</span><b>장소</b> 지하철역 가까운 연습실이에요.<br>정확한 장소는 서울동부는 <a href="#chat">오픈채팅방</a>, 다른 지역은 <a href="#karrot">당근 커뮤니티</a>에서 알려 드려요.</li>
     </ul>
     <div class="photos" id="firstPhoto" style="grid-template-columns:1fr">
       <div class="photo">사진: 처음 온 분이 거울 앞에서 따라 하는 장면</div>
@@ -879,15 +881,15 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
         <li><b>의정부</b><strong>망월사역 인근 연습실</strong></li>
         <li><b>일산백석</b><strong>백석역 인근 연습실</strong></li>
       </ul>
-      <p>연습실을 대관하면 정확한 장소를 <a href="#chat">지역별 오픈채팅방</a>에서 알려 드려요.</p></details>
-    <details><summary>오픈채팅방은 어디에 들어가면 되나요?</summary><p>신청한 지역의 방에 들어와 주세요. 서울동부·구리다산·의정부·일산백석 지역마다 같은 이름의 방이 있어요. '커뮤니티' 메뉴의 <a href="#chat">지역별 오픈채팅방</a>에서 입장할 수 있어요.</p></details>
+      <p>연습실을 대관하면 정확한 장소를 서울동부는 <a href="#chat">오픈채팅방</a>, 구리다산·의정부·일산백석은 <a href="#karrot">당근 커뮤니티</a>에서 알려 드려요.</p></details>
+    <details><summary>오픈채팅방은 어디에 들어가면 되나요?</summary><p>서울동부 수업은 '커뮤니티' 메뉴의 <a href="#chat">지역별 오픈채팅방</a>에서 들어올 수 있어요. 구리다산·의정부·일산백석 수업은 <a href="#karrot">당근 커뮤니티</a>에서 자세한 장소를 알려 드려요.</p></details>
     <details><summary>수업료는 얼마인가요?</summary><p><span id="faqPrice"></span>자세한 내용은 <a href="#pass">수강권 안내</a>에서 볼 수 있어요.</p></details>
-    <details><summary>어떻게 신청하나요?</summary><p>회원가입 후 수강권을 입금하면 운영자가 확인하고 횟수를 넣어 드려요. 그다음 로그인해서 '모집 중인 클래스'에서 원하는 수업의 '신청'을 누르면 바로 확정돼요. 수강권이 필요 없는 수업은 입금 없이 바로 신청할 수 있어요.</p></details>
+    <details><summary>어떻게 신청하나요?</summary><p>회원가입 후 수강권을 입금하면 운영자가 확인하고 횟수를 넣어 드려요. 그다음 로그인해서 '모집 중인 클래스'에서 원하는 수업의 '신청'을 누르면 바로 확정돼요. 수강권이 필요 없는 이벤트 수업은 입금 없이 바로 신청할 수 있어요.</p></details>
     <details><summary>무엇을 준비해 가야 하나요?</summary><p>실내용 운동화와 마실 물을 챙겨 오세요. 옷은 춤추기 편한 복장도 좋고, 음악에 맞춰 멋있게 입고 오셔도 좋아요.</p></details>
     <details><summary>수업은 얼마나 하나요?</summary><p>한 타임 55분이고, 한 곡의 1절을 배워요.</p></details>
     <details><summary>혼자 가도 어색하지 않을까요?</summary><p>혼자 오시는 분이 대부분이에요. 편하게 오세요.</p></details>
     <details><summary>참관할 수 있나요?</summary><p>관심 가져주셔서 감사합니다! 참여하시는 분들이 편하게 집중하실 수 있도록 참관은 어려운 점 양해 부탁드립니다. 수업 분위기가 궁금하시다면 <a href="#karrot">당근</a>에 올라오는 영상을 참고해 주세요. 😊</p></details>
-    <details><summary>취소나 환불이 되나요?</summary><p>수업일 기준 3일 전까지 취소하면 100% 환불(횟수 차감 없음)이에요. 수업 2일 전부터는 환불이 안 되고 횟수가 차감돼요. 예를 들어 수업이 12/12이면 12/9까지는 환불, 12/10부터는 환불 불가·차감이에요. 4회권은 중간 환불이 어렵습니다.</p></details>
+    <details><summary>취소나 환불이 되나요?</summary><p>수업 3일 전까지 취소하면 횟수가 차감되지 않아요. 1회권은 원하시면 환불해 드리니 문의로 알려 주세요. 수업 2일 전부터는 환불이 안 되고 횟수가 차감돼요. 예를 들어 수업이 12/12이면 12/9까지는 차감 없음, 12/10부터는 환불 불가·차감이에요. 4회권은 중간 환불이 어렵습니다.</p></details>
   </div>
 </section>
 
@@ -1328,6 +1330,18 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
     }
     box.appendChild(document.createTextNode(text.slice(last)));
   }
+  /* 수업 제목 앞의 '1/7(목) ' 은 일시와 겹쳐서 화면에서만 빼요(시작일과 같은 날짜일 때만). 시트는 그대로예요 */
+  function noDate(name,ymd){ var m=/^(\d{1,2})\/(\d{1,2})\s*\([일월화수목금토]\)\s*(.+)$/.exec(name||''), d=String(ymd||'').split('-'); return m && +d[1]===+m[1] && +d[2]===+m[2] ? m[3] : name; }
+  /* 장소 안내를 받는 곳: 오픈채팅방이 있으면 그 방, 없으면 그 지점의 당근 커뮤니티 */
+  function guideName(b){ return !okChat(chat[regionOf(b)]) && okKarrot(karrot[b]) ? '당근 커뮤니티' : '오픈채팅방'; }
+  function noPlace(c){ return !c.place || /^오픈채팅방(으로|에서)? ?안내/.test(c.place); }   // 장소를 아직 안 적은 수업
+  function placeText(c){ return noPlace(c) ? guideName(c.branch)+'에서 안내해요' : c.place; }
+  /* 장소를 적은 수업은 그대로, 안 적은 수업은 눌러서 들어가는 링크로 (2026-12-24) */
+  function placeNode(c){
+    var u=chat[regionOf(c.branch)]; if(!okChat(u)) u=karrot[c.branch];
+    if(!noPlace(c) || !(okChat(u)||okKarrot(u))) return placeText(c);
+    var s=el('span'), a=outLink(u); a.className='placelink'; a.textContent=brLabel(c.branch)+' '+guideName(c.branch); s.appendChild(a); s.appendChild(document.createTextNode('에서 안내해요')); return s;
+  }
   function applyServerSettings(j){
     if (j && j.chat) REGIONS.forEach(function(r){ if (okChat(j.chat[r])) chat[r]=j.chat[r]; });
     if (j && j.branchRegion) BRANCHES.forEach(function(b){ if (REGIONS.indexOf(j.branchRegion[b])>=0) branchRegion[b]=j.branchRegion[b]; });
@@ -1404,6 +1418,12 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
   function ymd(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
 
   /* ---------------- 오픈채팅 버튼 ---------------- */
+  /* 장소 안내 버튼: 오픈채팅방이 없는 지역은 당근 커뮤니티로 */
+  function guideButton(region, enter){
+    var b=BRANCHES.filter(function(x){ return regionOf(x)===region; })[0];
+    if(!b || guideName(b)==='오픈채팅방') return chatButton(region, brLabel(region)+(enter?' 오픈채팅방 들어가기':' 오픈채팅'));
+    var a=outLink(karrot[b]); a.className='btn'; a.textContent=brLabel(b)+' 당근'+(enter?' 커뮤니티 들어가기':''); return a;
+  }
   function chatButton(region, label){
     var url=okChat(chat[region]) ? chat[region] : '';
     if (url){
@@ -1418,7 +1438,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
   function renderChat(){
     var box=$('regionBtns'), cbox=$('contactChat'), abox=$('applyChat'); clearNode(box); clearNode(cbox); clearNode(abox);   // 문의는 운영진 방 하나로
     var anyReady=false;
-    REGIONS.forEach(function(r){ if (okChat(chat[r])) anyReady=true; box.appendChild(chatButton(r, brLabel(r))); abox.appendChild(chatButton(r, brLabel(r))); });
+    REGIONS.forEach(function(r){ if (okChat(chat[r])) anyReady=true; box.appendChild(guideButton(r)); abox.appendChild(guideButton(r)); });
     chat['운영진']=SITE.STAFF_CHAT; cbox.appendChild(chatButton('운영진','운영진 오픈채팅방'));
     var kb=$('karrotBtns'); clearNode(kb);
     BRANCHES.forEach(function(b){
@@ -1483,7 +1503,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
     if(loaded) renderList();   // 신청/신청취소 버튼을 로그인 상태에 맞춰요
     if(on){
       $('meName').textContent=a.name||'회원';
-      if(me) $('meCredit').textContent = (me.remaining===0 && !me.reserved) ? '아직 수강권 횟수가 없어요. 수강권이 필요 없는 수업은 바로 신청할 수 있고, 수강권 수업은 입금이 확인되면 횟수가 들어가요.'   // (2026-12-11) 가입 승인 절차 없앰
+      if(me) $('meCredit').textContent = (me.remaining===0 && !me.reserved) ? '아직 수강권 횟수가 없어요. 수강권이 필요 없는 이벤트 수업은 바로 신청할 수 있고, 수강권 수업은 입금이 확인되면 횟수가 들어가요.'   // (2026-12-11) 가입 승인 절차 없앰
         : ('유효한 남은 횟수 '+me.remaining+'회'+(me.reserved?', 이미 신청해 둔 수업 '+me.reserved+'회':'')+' → 지금 신청할 수 있는 횟수 '+Math.max(0,me.available)+'회'+(me.soonestExpiry?' (가장 빠른 만료 '+me.soonestExpiry+')':''));
       // (K) 내 등급과 다음 등급까지 남은 조건(등급용 카운트 기준)
       var gb=$('meGrade'); clearNode(gb); gb.hidden=!(me && me.grade);
@@ -1551,15 +1571,15 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
     if(!a){ ask(loginAsk()); return; }
     var late = c.startDate < addDays(seoulToday(),3);
     ask({title:c.name+' 신청할까요?',
-      text:brLabel(c.branch)+' · '+c.startDate+' '+c.schedule+'\n장소: '+(c.place||'오픈채팅방으로 안내')+'\n\n'
+      text:brLabel(c.branch)+' · '+c.startDate+' '+c.schedule+'\n장소: '+placeText(c)+'\n\n'
         +(!c.deduct ? '수강권이 없어도 참여할 수 있고, 횟수가 차감되지 않아요.' : late ? '수업이 2일 안으로 남아서, 신청하면 바로 '+c.deduct+'회가 차감되고 취소해도 돌려받을 수 없어요.' : '수업 3일 전까지는 차감 없이 취소할 수 있어요. 2일 전이 되면 '+c.deduct+'회가 자동으로 차감되고 돌려받을 수 없어요.')
         +(c.deduct?'\n신청을 누르면 이 환불 규정에 동의하는 것으로 처리돼요.':''),
       yes:'신청', no:'돌아가기',
       onYes:function(){
         return post({action:'apply',token:a.token,classIds:[c.id],consent:true,refundAgree:true}).then(function(j){
           if(!j || !j.ok) return failAsk(j,'신청하지 못했어요');
-          var r=regionOf(c.branch), links=(r && okChat(chat[r])) ? [chatButton(r, brLabel(r)+' 오픈채팅방 들어가기')] : [];
-          return loadMe().then(function(){ return {title:'신청이 확정됐어요', text:(!c.deduct?'횟수는 차감되지 않아요.':late?c.deduct+'회가 차감됐어요.':'횟수는 수업 2일 전에 자동으로 차감돼요.')+(typeof j.availableAfter==='number'?' 더 신청할 수 있는 횟수: '+Math.max(0,j.availableAfter)+'회':''), links:links}; });
+          var r=regionOf(c.branch), links=(r && (okChat(chat[r]) || okKarrot(karrot[c.branch]))) ? [guideButton(r,true)] : [];
+          return loadMe().then(function(){ return {title:'신청이 확정됐어요', text:(!c.deduct?'횟수는 차감되지 않아요.':late?c.deduct+'회가 차감됐어요.':'횟수는 수업 2일 전에 자동으로 차감돼요.')+(typeof j.availableAfter==='number'?' 더 신청할 수 있는 횟수: '+Math.max(0,j.availableAfter)+'회':'')+(!noPlace(c)?'\n장소: '+c.place:links.length?'\n자세한 장소는 '+guideName(c.branch)+'에서 알려 드려요.':''), links:links}; });
         });
       }});
   }
@@ -1623,7 +1643,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
     var b=el('div','rbody');
     var tags=el('div','rtags');
     tags.appendChild(el('span','rchip',brLabel(c.branch)));
-    var rg=regionOf(c.branch); if(rg) tags.appendChild(el('span','rchip',brLabel(rg)+' 방'));
+    var rg=regionOf(c.branch); if(rg && brLabel(rg)!==brLabel(c.branch)) tags.appendChild(el('span','rchip',brLabel(rg)+' 방'));
     var mine=myApp(c.id), full=c.closed && c.reason==='full';
     tags.appendChild(c.closed ? el('span','badge closed',full?'정원 마감':'마감') : el('span','badge','모집 중'));
     if(c.priorityUntil && !c.closed) tags.appendChild(el('span','badge','팝업 우선 예약 중'));
@@ -1641,9 +1661,9 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
     // (2026-12-23) 일시 = 날짜 + 요일·시간. '시작' 줄은 없앴어요. 여러 번 하는 수업은 '1월 2일부터 토요일 19:00~20:00 · 총 4회'처럼 나와요
     var dm=/^\d{4}-(\d\d)-(\d\d)$/.exec(c.startDate||''), many=Number(c.total)>1;
     row('일시',(dm ? Number(dm[1])+'월 '+Number(dm[2])+(many ? '일부터 ' : '일 ') : '')+c.schedule+(many ? ' · 총 '+c.total+'회' : ''));
-    row('장소', c.place ? c.place : '오픈채팅방으로 안내해요');
+    row('장소', placeNode(c));
     if(gradeText(c)) row('참여 대상',gradeText(c)+' 회원');
-    if(c.deduct===0) row('수강권','없어도 참여할 수 있어요');
+    if(c.deduct===0) row('수강권','이벤트 수업이라 없어도 참여할 수 있어요');
     if(c.closed) row('모집', '마감 · '+(REASON[c.reason]||'모집이 마감됐어요'));   // (F) 남은 자리·정원은 보여 주지 않아요
     else row('모집', '모집 중');
     // (2026-12-11) 팝업클래스: 수요조사 신청자 24시간 우선 예약 중
@@ -1652,7 +1672,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
 
     var det=el('details','rmore'); det.appendChild(el('summary',null,'자세히 보기'));
     var parts=[];
-    if(c.intro) parts.push(c.intro);
+    if(c.intro) parts.push(guideName(c.branch)==='오픈채팅방' ? c.intro : c.intro.replace(/오픈채팅방에서/g,'당근 커뮤니티에서'));
     if(c.gear) parts.push('준비물·복장: '+c.gear);
     if(c.deduct!==0) parts.push('수강권으로 다니는 경우, 이 클래스는 신청 1번에 '+c.deduct+'회가 차감돼요.');
     det.appendChild(el('p','pre',parts.join('\n\n')));
@@ -1750,7 +1770,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
   function loadedList(list, passes, home){
     lastList=list;
     openClasses={};
-    list.forEach(function(c){ if(!c.branch) return; c.branch=normBranch(c.branch); if(!c.closed) openClasses[c.id]=c; });
+    list.forEach(function(c){ if(!c.branch) return; c.branch=normBranch(c.branch); c.name=noDate(c.name,c.startDate); if(!c.closed) openClasses[c.id]=c; });
     loaded=true;
     if(!calInit){
       calInit=true;

@@ -21,6 +21,7 @@ var JOIN = {
   LOGO_FILE: "logo-redcrew-red.webp",
   APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbxQCpxHjKZMVh1lruMSeIwJUnsup-GS-bRCit7-ZmxwAlST2ZDQjvVGxI-Kd8xAHqPC/exec",          // 예: https://script.google.com/macros/s/AKfy.../exec  (비우면 '연결 전' 안내만 나와요)
   RETENTION: "회원 탈퇴할 때까지 보관해요. 단, 계약·결제 기록은 5년, 불만·분쟁 처리 기록은 3년 동안 관련 법에 따라 보관해요.",   // 개인정보 보관 기간 (2026-12-04 대표)
+  KARROT: { "상봉": "https://daangn.com/kr/share/community/ref/invite-group/7VXDFCNe4z", "다산": "https://daangn.com/kr/share/community/ref/invite-group/bb4lIz8pFpN", "의정부": "https://daangn.com/kr/share/community/ref/invite-group/bc3J1qtCBbY", "일산백석": "https://daangn.com/kr/share/community/ref/invite-group/baHoCAMmWW8" },   // 오픈채팅방이 없는 지역은 당근 커뮤니티로 안내해요
   OPENCHAT: { "서울동부": "https://open.kakao.com/o/g6uImT0i","다산": "", "의정부": "", "일산백석": "" },
   BRANCH_REGION: { "상봉": "서울동부", "다산": "다산", "의정부": "의정부", "일산백석": "일산백석" }
 };
@@ -127,7 +128,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
 <main class="wrap">
   <p class="eyebrow">JOIN</p>
   <h1>회원가입</h1>
-  <p class="lead">수업 신청은 로그인한 회원만 할 수 있어요. 가입 → 수강권 입금 → 운영자가 입금 확인 후 횟수 넣기 → 로그인해서 수업 신청 순서예요. 수강권이 필요 없는 수업은 가입하고 바로 신청할 수 있어요. 이미 가입했다면 <a href="login.html" style="color:#fff">로그인</a>해 주세요.</p>
+  <p class="lead">수업 신청은 로그인한 회원만 할 수 있어요. 가입 → 수강권 입금 → 운영자가 입금 확인 후 횟수 넣기 → 로그인해서 수업 신청 순서예요. 수강권이 필요 없는 이벤트 수업은 가입하고 바로 신청할 수 있어요. 이미 가입했다면 <a href="login.html" style="color:#fff">로그인</a>해 주세요.</p>
 
   <!-- (2026-12-10) 이미 로그인한 상태로 들어오면 가입 양식 대신 이 안내를 보여요 -->
   <div class="done" id="already" hidden>
@@ -143,7 +144,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
       <p class="hint" id="h_name">크루 활동을 하면서 불릴 이름이에요. 홈페이지에도 이 별칭으로 보여요.<br><b>오픈채팅방 별칭도 똑같이</b> 맞춰 주세요. 본명을 그대로 써도 괜찮아요.</p>
       <p class="notice" id="j_namemsg" role="status" hidden></p>
       <p class="err" id="e_name"></p></div>
-    <div class="field"><label for="j_phone">연락처(휴대폰)<span class="req">필수</span></label><input type="tel" id="j_phone" name="phone" maxlength="20" placeholder="010-1234-5678" autocomplete="tel"><p class="hint"><b>모든 수업 안내는 카카오톡과 문자로 드려요.</b> 꼭 연락받을 수 있는 번호를 적어 주세요. 한 번호로 한 번만 가입할 수 있어요.</p><p class="err" id="e_phone"></p></div>
+    <div class="field"><label for="j_phone">연락처(휴대폰)<span class="req">필수</span></label><input type="tel" id="j_phone" name="phone" maxlength="20" placeholder="010-1234-5678" autocomplete="tel"><p class="hint">꼭 연락받을 수 있는 번호를 적어 주세요. 한 번호로 한 번만 가입할 수 있어요.</p><p class="err" id="e_phone"></p></div>
     <div class="field"><label for="j_phone2">연락처 확인<span class="req">필수</span></label><input type="tel" id="j_phone2" maxlength="20" placeholder="위와 같은 번호를 한 번 더" autocomplete="off"><p class="err" id="e_phone2"></p></div>
     <div class="field"><label for="j_pw">비밀번호<span class="req">필수</span></label><input type="password" id="j_pw" maxlength="64" autocomplete="new-password"><p class="hint">8자 이상, 영문과 숫자를 함께 넣어 주세요. 로그인할 때 연락처와 함께 써요.</p><p class="err" id="e_pw"></p></div>
     <div class="field"><label for="j_pw2">비밀번호 확인<span class="req">필수</span></label><input type="password" id="j_pw2" maxlength="64" autocomplete="new-password"><p class="err" id="e_pw2"></p></div>
@@ -186,7 +187,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
 
     <div class="box" aria-label="수강권·환불 규정">
       <p style="margin:0 0 6px;font-weight:800">수강권·환불 규정</p>
-      <p style="margin:0">1회권·4회권 모두 첫 수업에 참여한 날부터 2개월 안에 사용해요. <b>4회는 이용 횟수이며 신청 인원이 아닙니다.</b> 수업일 기준 3일 전까지 취소하면 100% 환불(횟수 차감 없음), 수업 2일 전부터는 환불 불가·횟수 차감이에요. <b>4회권은 중간 환불이 어렵습니다.</b></p>
+      <p style="margin:0">1회권·4회권 모두 첫 수업에 참여한 날부터 2개월 안에 사용해요. <b>4회는 이용 횟수이며 신청 인원이 아닙니다.</b> 수업 3일 전까지 취소하면 횟수가 차감되지 않아요. 1회권은 원하시면 환불해 드리니 문의로 알려 주세요. 수업 2일 전부터는 환불이 안 되고 횟수가 차감돼요. <b>4회권은 중간 환불이 어렵습니다.</b></p>
     </div>
     <label class="consent"><input type="checkbox" id="j_refund">수강권·환불 규정을 확인했어요 (필수)</label><p class="err" id="e_refund"></p>
     <!-- (2026-12-10) 소식 문자 수신 동의는 뺐어요. 새 클래스·파티 소식은 오픈채팅방으로만 알려요 -->
@@ -199,9 +200,9 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
   <div class="done" id="joinDone" hidden tabindex="-1">
     <p class="eyebrow" style="font-size:clamp(40px,11vw,64px)">WELCOME</p>
     <h1><span id="doneHi"></span>님, 반가워요! 이제 REDCREW 크루예요</h1>
-    <p>회원가입이 끝났고, 바로 로그인됐어요. 수강권이 필요 없는 수업은 지금 바로 신청할 수 있어요. <b>수강권 수업은 수강권 금액을 입금해 주세요.</b> 운영자가 입금을 확인하고 횟수를 넣어 드리면 신청할 수 있어요. 모든 수업 안내는 가입하신 연락처로 <b>카카오톡과 문자</b>로 드려요.</p>
+    <p>회원가입이 끝났고, 바로 로그인됐어요. 수강권이 필요 없는 이벤트 수업은 지금 바로 신청할 수 있어요. <b>수강권 수업은 수강권 금액을 입금해 주세요.</b> 운영자가 입금을 확인하고 횟수를 넣어 드리면 신청할 수 있어요.</p>
     <p id="payWrap" class="box" style="margin:10px 0">입금 안내: <b id="payInfo">카카오뱅크 7942-37-80852 (예금주 김상훈)</b><br><button type="button" class="btn ghost small" id="copyBtn" style="margin:8px 0">계좌번호 복사</button><span class="prices" id="donePrices" role="list" style="display:block"></span><span style="font-size:14px;display:block;margin-top:10px">수강권은 첫 수업일부터 2개월 안에 사용해요. 입금자명은 <b id="doneName"></b> (본명) 그대로 해 주세요.</span></p>
-    <p id="doneChatWrap">주로 다닐 지역의 오픈채팅방에 들어와 주세요. 공지·취소 자리·새 클래스 소식을 알려 드려요. 오픈채팅방 닉네임은 별칭 <b id="doneNick"></b>(으)로 맞춰 주세요.</p>
+    <p id="doneChatWrap"><span id="doneGuide">주로 다닐 지역의 오픈채팅방에 들어와 주세요. 공지·취소 자리·새 클래스 소식을 알려 드려요.</span> 닉네임은 별칭 <b id="doneNick"></b>(으)로 맞춰 주세요.</p>
     <div class="btns"><a class="btn" id="doneChat" href="#" target="_blank" rel="noopener">오픈채팅방 들어가기</a><a class="btn ghost" href="index.html#pass">수강권 안내 보기</a><a class="btn ghost" href="index.html#recruit">모집 중인 클래스</a></div>
   </div>
 </main>
@@ -218,12 +219,12 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
     var lead=document.querySelector('.lead'); if(lead) lead.hidden=true;
     $('alreadyOut').addEventListener('click',function(ev){ ev.preventDefault(); try{ localStorage.removeItem('redcrew_auth'); }catch(e){} $('already').hidden=true; $('joinForm').hidden=false; if(lead) lead.hidden=false; });
   })();
-  var chat=JSON.parse(JSON.stringify(JOIN.OPENCHAT)), region=JSON.parse(JSON.stringify(JOIN.BRANCH_REGION));
+  var chat=JSON.parse(JSON.stringify(JOIN.OPENCHAT)), region=JSON.parse(JSON.stringify(JOIN.BRANCH_REGION)), karrot=JSON.parse(JSON.stringify(JOIN.KARROT));
   if(JOIN.RETENTION) $('retention').textContent=JOIN.RETENTION;
   // 시트 '설정' 탭의 오픈채팅 주소가 있으면 그걸 써요
   if(JOIN.APPS_SCRIPT_URL){
     fetch(JOIN.APPS_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'public_classes'})})
-      .then(function(r){ return r.json(); }).then(function(j){ if(j&&j.ok){ showPrices(j.passes); if(typeof j.payInfo==='string'&&j.payInfo) $('payInfo').textContent=j.payInfo; if(j.chat) Object.keys(j.chat).forEach(function(k){ if(j.chat[k]) chat[k]=j.chat[k]; }); if(j.branchRegion) Object.keys(j.branchRegion).forEach(function(k){ if(j.branchRegion[k]) region[k]=j.branchRegion[k]; }); } }).catch(function(){});
+      .then(function(r){ return r.json(); }).then(function(j){ if(j&&j.ok){ showPrices(j.passes); if(typeof j.payInfo==='string'&&j.payInfo) $('payInfo').textContent=j.payInfo; if(j.chat) Object.keys(j.chat).forEach(function(k){ if(j.chat[k]) chat[k]=j.chat[k]; }); if(j.karrot) Object.keys(j.karrot).forEach(function(k){ if(j.karrot[k]) karrot[k]=j.karrot[k]; }); if(j.branchRegion) Object.keys(j.branchRegion).forEach(function(k){ if(j.branchRegion[k]) region[k]=j.branchRegion[k]; }); } }).catch(function(){});
   }
   /* (2026-12-22) 계좌번호 복사. 막혀 있는 브라우저면 직접 적도록 알려 줘요 */
   function copyAcct(btn, text){
@@ -318,7 +319,13 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
         if(j.token && /^[0-9a-f]{64}$/.test(j.token)){ try{ localStorage.setItem('redcrew_auth',JSON.stringify({token:j.token,name:j.name||name})); }catch(e){} }
         var rg=region[branch]||'', url=chat[rg]||'';
         var a=$('doneChat'); a.textContent=(rg?(rg==='다산'?'구리다산':rg)+' ':'')+'오픈채팅방 들어가기'+(url?'':' · 준비 중');
-        if(url && /^https:\/\/open\.kakao\.com\//i.test(url)){ a.href=url; a.removeAttribute('aria-disabled'); } else { a.removeAttribute('href'); a.setAttribute('aria-disabled','true'); a.classList.add('ghost'); }
+        // (2026-12-24) 오픈채팅방이 없는 지역은 당근 커뮤니티로
+        if(!url && /^https:\/\/([a-z0-9-]+\.)*(daangn|karrotmarket)\.com\//i.test(karrot[branch]||'')){
+          var nm={'상봉':'서울동부','다산':'구리다산'}[branch]||branch;
+          a.textContent=nm+' 당근 커뮤니티 들어가기'; a.href=karrot[branch]; a.removeAttribute('aria-disabled');
+          $('doneGuide').textContent=nm+' 수업은 당근 커뮤니티에서 자세한 장소를 알려 드려요. 아래 버튼으로 들어와 주세요.';
+        }
+        else if(url && /^https:\/\/open\.kakao\.com\//i.test(url)){ a.href=url; a.removeAttribute('aria-disabled'); } else { a.removeAttribute('href'); a.setAttribute('aria-disabled','true'); a.classList.add('ghost'); }
         $('joinForm').hidden=true; $('joinDone').hidden=false; $('joinDone').focus(); window.scrollTo(0,0);
       })
       .catch(function(){ sending=false; b.disabled=false; b.textContent='회원가입 하기'; notice('연결에 실패했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.',true); });
