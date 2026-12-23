@@ -186,7 +186,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
 
     <div class="box" aria-label="수강권·환불 규정">
       <p style="margin:0 0 6px;font-weight:800">수강권·환불 규정</p>
-      <p style="margin:0">1회권·4회권은 첫 수업에 참여한 날부터 2개월, 10회권은 3개월 안에 사용해요. <b>4회·10회는 이용 횟수이며 신청 인원이 아닙니다.</b> 수업일 기준 3일 전까지 취소하면 100% 환불(횟수 차감 없음), 수업 2일 전부터는 환불 불가·횟수 차감이에요. <b>4회권과 10회권은 중간 환불이 어렵습니다.</b></p>
+      <p style="margin:0">1회권·4회권 모두 첫 수업에 참여한 날부터 2개월 안에 사용해요. <b>4회는 이용 횟수이며 신청 인원이 아닙니다.</b> 수업일 기준 3일 전까지 취소하면 100% 환불(횟수 차감 없음), 수업 2일 전부터는 환불 불가·횟수 차감이에요. <b>4회권은 중간 환불이 어렵습니다.</b></p>
     </div>
     <label class="consent"><input type="checkbox" id="j_refund">수강권·환불 규정을 확인했어요 (필수)</label><p class="err" id="e_refund"></p>
     <!-- (2026-12-10) 소식 문자 수신 동의는 뺐어요. 새 클래스·파티 소식은 오픈채팅방으로만 알려요 -->
@@ -200,7 +200,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
     <p class="eyebrow" style="font-size:clamp(40px,11vw,64px)">WELCOME</p>
     <h1><span id="doneHi"></span>님, 반가워요! 이제 REDCREW 크루예요</h1>
     <p>회원가입이 끝났고, 바로 로그인됐어요. 수강권이 필요 없는 수업은 지금 바로 신청할 수 있어요. <b>수강권 수업은 수강권 금액을 입금해 주세요.</b> 운영자가 입금을 확인하고 횟수를 넣어 드리면 신청할 수 있어요. 모든 수업 안내는 가입하신 연락처로 <b>카카오톡과 문자</b>로 드려요.</p>
-    <p id="payWrap" class="box" style="margin:10px 0">입금 안내: <b id="payInfo">카카오뱅크 7942-37-80852 (예금주 김상훈)</b><br><button type="button" class="btn ghost small" id="copyBtn" style="margin:8px 0">계좌번호 복사</button><span class="prices" id="donePrices" role="list" style="display:block"></span><span style="font-size:14px;display:block;margin-top:10px">수강권: 1회권·4회권(첫 수업일부터 2개월), 10회권(3개월). 입금자명은 <b id="doneName"></b> (본명) 그대로 해 주세요.</span></p>
+    <p id="payWrap" class="box" style="margin:10px 0">입금 안내: <b id="payInfo">카카오뱅크 7942-37-80852 (예금주 김상훈)</b><br><button type="button" class="btn ghost small" id="copyBtn" style="margin:8px 0">계좌번호 복사</button><span class="prices" id="donePrices" role="list" style="display:block"></span><span style="font-size:14px;display:block;margin-top:10px">수강권은 첫 수업일부터 2개월 안에 사용해요. 입금자명은 <b id="doneName"></b> (본명) 그대로 해 주세요.</span></p>
     <p id="doneChatWrap">주로 다닐 지역의 오픈채팅방에 들어와 주세요. 공지·취소 자리·새 클래스 소식을 알려 드려요. 오픈채팅방 닉네임은 별칭 <b id="doneNick"></b>(으)로 맞춰 주세요.</p>
     <div class="btns"><a class="btn" id="doneChat" href="#" target="_blank" rel="noopener">오픈채팅방 들어가기</a><a class="btn ghost" href="index.html#pass">수강권 안내 보기</a><a class="btn ghost" href="index.html#recruit">모집 중인 클래스</a></div>
   </div>
@@ -235,7 +235,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
   }
   $('copyBtn').addEventListener('click',function(){ copyAcct(this,$('payInfo').textContent); });
   /* 수강권 가격: 관리자 설정값이 있으면 그 값, 없으면 대표 확정 가격 */
-  var PRICES=[['1회권',22000],['4회권',75000],['10회권',150000]];
+  var PRICES=[['1회권',20000],['4회권',65000]];
   function showPrices(list){
     var box=$('donePrices'); box.textContent='';
     PRICES.forEach(function(p){
