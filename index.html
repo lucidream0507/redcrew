@@ -200,6 +200,9 @@ details p{margin:0;padding:0 18px 16px;color:#e6e6e6}
 .notice-item summary:before{content:none}
 .notice-item .ndate{float:right;margin-left:12px;color:var(--muted);font-weight:400;font-size:14px}
 .notice-item p{white-space:pre-wrap;overflow-wrap:anywhere}
+.notice-item .nphotos,.notice-item .nlinks{padding:0 18px 16px;display:grid;gap:10px}
+.notice-item .nphotos img{display:block;width:100%;max-width:640px;height:auto}
+.notice-item .nlinks .btn{max-width:640px}
 .steps li::marker{color:var(--point);font-weight:900}
 .askbtns a.btn{display:block;width:100%;margin:0}
 body.member .guest{display:none!important}
@@ -1282,6 +1285,18 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
   function okChat(u){ return typeof u==='string' && /^https:\/\/open\.kakao\.com\/[^\s<>"'\\]+$/i.test(u); }
   function regionOf(branch){ var r=branchRegion[branch]; return REGIONS.indexOf(r)>=0 ? r : ''; }
   function normBranch(b){ return b==='일산' ? '일산백석' : b; }
+  function okLink(u){ return typeof u==='string' && /^https?:\/\/[^\s<>"'\\]+$/i.test(u); }
+  function outLink(u){ var a=el('a'); a.href=u; a.target='_blank'; a.rel='noopener noreferrer'; return a; }
+  /* 글 속의 https:// 주소를 링크로 바꿔요. 주소 뒤에 붙은 한글·마침표는 링크에 넣지 않아요 */
+  function linkify(box,text){
+    var re=/https?:\/\/[A-Za-z0-9\-._~:\/?#\[\]@!$&()*+,;=%]+/gi, last=0, m; text=String(text||'');
+    while((m=re.exec(text))){
+      var u=m[0].replace(/[.,!?:;)\]]+$/,''); if(!/^https?:\/\/[^\/]/i.test(u)) continue;
+      box.appendChild(document.createTextNode(text.slice(last,m.index)));
+      var a=outLink(u); a.textContent=u; box.appendChild(a); last=m.index+u.length;
+    }
+    box.appendChild(document.createTextNode(text.slice(last)));
+  }
   function applyServerSettings(j){
     if (j && j.chat) REGIONS.forEach(function(r){ if (okChat(j.chat[r])) chat[r]=j.chat[r]; });
     if (j && j.branchRegion) BRANCHES.forEach(function(b){ if (REGIONS.indexOf(j.branchRegion[b])>=0) branchRegion[b]=j.branchRegion[b]; });
@@ -1290,7 +1305,21 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
       j.notices.forEach(function(n, i){
         var d=el('details','notice-item'), s=el('summary'); d.open=i===0;
         s.appendChild(document.createTextNode((n.pin?'📌 ':'')+n.title)); s.appendChild(el('span','ndate',n.date));
-        d.appendChild(s); d.appendChild(el('p','pre',n.text)); nb.appendChild(d);
+        d.appendChild(s);
+        // (2026-12-23) 내용 속 주소는 누를 수 있게, 그 아래에 사진과 링크 버튼
+        var p=el('p','pre'); linkify(p,n.text); d.appendChild(p);
+        var ph=(n.photos instanceof Array?n.photos:[]).filter(function(u){ return typeof u==='string' && /^https:\/\/[^\s<>"'\\]+$/i.test(u); });
+        if(ph.length){
+          var pb=el('div','nphotos');
+          ph.forEach(function(u,k){
+            var a=outLink(u), im=el('img'); im.alt=n.title+' 사진 '+(k+1)+' (누르면 크게 보기)'; im.loading='lazy'; im.referrerPolicy='no-referrer';
+            im.onerror=function(){ a.style.display='none'; }; im.src=u; a.appendChild(im); pb.appendChild(a);
+          });
+          d.appendChild(pb);
+        }
+        var lk=(n.links instanceof Array?n.links:[]).filter(function(x){ return x && okLink(x.url); });
+        if(lk.length){ var lb=el('div','nlinks'); lk.forEach(function(x){ var a=outLink(x.url); a.className='btn'; a.textContent=x.label||'자세히 보기'; lb.appendChild(a); }); d.appendChild(lb); }
+        nb.appendChild(d);
       });
     }
     if (j && j.karrot) BRANCHES.forEach(function(b){ if (okKarrot(j.karrot[b])) karrot[b]=j.karrot[b]; });
