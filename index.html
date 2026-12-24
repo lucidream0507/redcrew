@@ -577,16 +577,6 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
   </div>
 </div>
 
-<!-- (2026-12-24) 첫 화면 곡 달력: 모집 중인 클래스에서 자동으로 채워요. 보여 줄 수업이 없으면 구역째 숨겨요 -->
-<section id="songs" class="empty">
-  <div class="wrap">
-    <p class="eyebrow">Songs</p>
-    <h2 id="songsTitle">이번 달 함께 출 노래</h2>
-    <p id="songsHelp">날짜를 누르면 그날 수업을 보고 바로 신청할 수 있어요.</p>
-    <div class="cal" id="songCal"></div>
-  </div>
-</section>
-
 <!-- 숫자 카운트업·후기 미리보기: 첫 화면 바로 아래 -->
 <section class="firstfacts" aria-label="함께한 인원과 진행한 수업">
   <div class="wrap">
@@ -623,6 +613,16 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
       <div class="photo">사진: 크루 단체 사진</div>
     </div>
     <p class="aicredit">※ 사진은 회원님들께서 실제 사진을 AI로 바꿔 주신 이미지예요.</p>
+  </div>
+</section>
+
+<!-- (2026-12-24) 첫 화면 곡 달력: 모집 중인 클래스에서 자동으로 채워요. 보여 줄 수업이 없으면 구역째 숨겨요 -->
+<section id="songs" class="empty">
+  <div class="wrap">
+    <p class="eyebrow">Songs</p>
+    <h2 id="songsTitle">이번 달 함께 출 노래</h2>
+    <p id="songsHelp">날짜를 누르면 그날 수업을 보고 바로 신청할 수 있어요.</p>
+    <div class="cal" id="songCal"></div>
   </div>
 </section>
 
@@ -1998,7 +1998,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
    주소 끝(#recruit 등)으로 어느 묶음을 볼지 정해요. 로그인 후 돌아오기(#apply)·마이페이지 링크(#grade)도 그대로 동작해요. */
 (function(){
   var GROUPS={
-    home:['songs','about'],
+    home:['about','songs'],
     about:['about','rules','first','review'],
     cls:['recruit','apply','classes'],
     community:['notice','chat','karrot','grade'],
