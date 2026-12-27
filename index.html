@@ -512,6 +512,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
 /* (2026-12-22) 4번째 사진이 없으면 '처음 오시는 회원님들께' 아래 사진 자리와 설명을 숨겨요. 관리자페이지에서 사진을 넣으면 다시 보여요 */
 #firstPhoto:not(:has(.hasimg)),#firstPhoto:not(:has(.hasimg))+.aicredit{display:none !important}
 </style>
+<script src="news.js"></script>
 </head>
 <body>
 
@@ -1571,6 +1572,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
   function renderAuth(){
     var a=getAuth(), on=!!a;
     if(window.RC_home) window.RC_home.onAuth();
+    if(window.RCNews) RCNews.set(on && me ? me.news : null, function(key){ var t=getAuth(); if(t) post({action:'news_seen',token:t.token,key:key}).catch(function(){}); });   // (2026-12-27) 수강권 알림
     document.body.classList.toggle('member',on);   // 로그인하면 회원가입·로그인 메뉴(.guest)를 숨겨요
     $('authOut').hidden=on; $('authIn').hidden=!on; renderMemberLinks();
     $('topLogin').textContent = on ? '로그아웃' : '로그인';

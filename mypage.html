@@ -93,6 +93,7 @@ img[src*="logo-redcrew-red"]{filter:brightness(1.7)}   /* 검은 바탕에서 �
 .oldapps{margin-top:12px}
 .oldapps summary{cursor:pointer;padding:8px 0;font-size:15px}
 @media(max-width:480px){.bar .in{padding:8px 12px;gap:6px}.bar img{height:52px;margin:-6px 0}.mini{padding:0 10px}}
+@media(max-width:560px){.bar .in>a{flex:0 1 auto;min-width:0}.bar .in>div{flex:none;gap:6px !important}.bar img{height:auto !important;width:100%;max-width:128px;margin:0 !important}}   /* (2026-12-27) '알림' 버튼 자리 */
 @media(max-width:360px){.bar img{height:42px;margin:-2px 0}.mini{padding:0 8px;font-size:13px}}
 /* ===== 글꼴 (2026-12-22): 제목·버튼 = 굵은 고딕(Noto Sans KR), 본문 = 돋움(고운돋움) ===== */
 :root{
@@ -123,6 +124,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
 .hero h1 .h1s b{font-family:inherit}
 /* ===== 글꼴 끝 ===== */
 </style>
+<script src="news.js"></script>
 </head>
 <body>
 <header class="bar"><div class="in">
@@ -312,7 +314,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
             if(j && j.error==='auth') return {keep:function(){ i.value=''; miss('비밀번호가 맞지 않아요. 다시 한 번 적어 주세요. (아직 탈퇴되지 않았어요)',i); }};
             if(!j||!j.ok) return {title:'탈퇴하지 못했어요', text:(j&&j.message)||'잠시 후 다시 시도해 주세요.'};
             try{ localStorage.removeItem(AUTH_KEY); }catch(e){}
-            $('content').hidden=true; $('needLogin').hidden=false; $('hello').textContent='마이페이지';
+            if(window.RCNews) RCNews.set(null); $('content').hidden=true; $('needLogin').hidden=false; $('hello').textContent='마이페이지';
             var home=el('a','btn','홈페이지로'); home.href='index.html'; return {title:'그동안 함께해 주셔서 고마워요', text:'탈퇴가 끝났어요. 언제든 다시 놀러 오세요.', links:[home]};
           });
       }});
@@ -342,6 +344,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
 
   function render(d){
     left=d.credit.remaining;
+    if(window.RCNews) RCNews.set(d.news, function(key){ var t=getAuth(); if(t) fetch(MY.APPS_SCRIPT_URL,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'news_seen',token:t.token,key:key})}).catch(function(){}); });   // (2026-12-27) 수강권 알림
     d.applications.forEach(function(a){ a.className=noDate(a.className,a.startDate); }); d.attendance.forEach(function(x){ x.className=noDate(x.className,x.date); });
     if(d.chat && /^https:\/\/open\.kakao\.com\//i.test(d.chat.url||'')) MY.OPENCHAT[d.me.branch]=d.chat.url;
     $('hello').textContent=d.me.name+' 님, 반가워요!';
