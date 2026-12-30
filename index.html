@@ -1387,11 +1387,22 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
   /* 장소 안내를 받는 곳: 오픈채팅방이 있으면 그 방, 없으면 그 지점의 당근 커뮤니티 */
   function guideName(b){ return !okChat(chat[regionOf(b)]) && okKarrot(karrot[b]) ? '당근 커뮤니티' : '오픈채팅방'; }
   function noPlace(c){ return !c.place || /^오픈채팅방(으로|에서)? ?안내/.test(c.place); }   // 장소를 아직 안 적은 수업
-  function placeText(c){ return noPlace(c) ? guideName(c.branch)+'에서 안내해요' : c.place; }
+  /* (2026-12-31) 장소 칸에 '플레이온 스튜디오 https://naver.me/…'처럼 지도 주소를 같이 적으면 이름과 지도 링크로 나눠요 */
+  function splitPlace(p){
+    var m=/https?:\/\/[A-Za-z0-9\-._~:\/?#@!$&*+,;=%]+/i.exec(p||''); if(!m) return {name:String(p||''),url:''};
+    var u=m[0].replace(/[.,!?:;]+$/,'');
+    return {name:(p.slice(0,m.index)+' '+p.slice(m.index+u.length)).replace(/\[네이버 ?지도\]/g,' ').replace(/\(\s*\)/g,' ').replace(/\s+/g,' ').replace(/ [.,]$/,'').trim(), url:u};
+  }
+  function mapLabel(u){ return /^https?:\/\/(naver\.me|(m\.)?map\.naver\.com|m\.place\.naver\.com|pcmap\.place\.naver\.com)(\/|$)/i.test(u) ? '네이버지도로 보기' : '지도 보기'; }
+  function placeText(c){ return noPlace(c) ? guideName(c.branch)+'에서 안내해요' : (splitPlace(c.place).name || '지도 링크를 확인해 주세요'); }
   /* 장소를 적은 수업은 그대로, 안 적은 수업은 눌러서 들어가는 링크로 (2026-12-24) */
   function placeNode(c){
     var u=chat[regionOf(c.branch)]; if(!okChat(u)) u=karrot[c.branch];
-    if(!noPlace(c) || !(okChat(u)||okKarrot(u))) return placeText(c);
+    if(!noPlace(c)){
+      var sp=splitPlace(c.place); if(!sp.url) return sp.name;
+      var w=el('span',null,sp.name?sp.name+' ':''), k=outLink(sp.url); k.className='placelink'; k.textContent=mapLabel(sp.url); k.setAttribute('aria-label',(sp.name?sp.name+' ':'')+mapLabel(sp.url)+' (새 창)'); w.appendChild(k); return w;
+    }
+    if(!(okChat(u)||okKarrot(u))) return placeText(c);
     var s=el('span'), a=outLink(u); a.className='placelink'; a.textContent=brLabel(c.branch)+' '+guideName(c.branch); s.appendChild(a); s.appendChild(document.createTextNode('에서 안내해요')); return s;
   }
   var memberLinks=null;   // 로그인한 회원만 보는 공지 링크. null = 아직 안 받음
@@ -1658,7 +1669,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
         return post({action:'apply',token:a.token,classIds:[c.id],consent:true,refundAgree:true}).then(function(j){
           if(!j || !j.ok) return failAsk(j,'신청하지 못했어요');
           var r=regionOf(c.branch), links=(r && (okChat(chat[r]) || okKarrot(karrot[c.branch]))) ? [guideButton(r,true)] : [];
-          return loadMe().then(function(){ return {title:'신청이 확정됐어요', text:(!c.deduct?'횟수는 차감되지 않아요.':late?c.deduct+'회가 차감됐어요.':'횟수는 수업 2일 전에 자동으로 차감돼요.')+(typeof j.availableAfter==='number'?' 더 신청할 수 있는 횟수: '+Math.max(0,j.availableAfter)+'회':'')+(!noPlace(c)?'\n장소: '+c.place:links.length?'\n자세한 장소는 '+guideName(c.branch)+'에서 알려 드려요.':''), links:links}; });
+          return loadMe().then(function(){ return {title:'신청이 확정됐어요', text:(!c.deduct?'횟수는 차감되지 않아요.':late?c.deduct+'회가 차감됐어요.':'횟수는 수업 2일 전에 자동으로 차감돼요.')+(typeof j.availableAfter==='number'?' 더 신청할 수 있는 횟수: '+Math.max(0,j.availableAfter)+'회':'')+(!noPlace(c)?'\n장소: '+placeText(c):links.length?'\n자세한 장소는 '+guideName(c.branch)+'에서 알려 드려요.':''), links:links}; });
         });
       }});
   }

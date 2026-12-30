@@ -323,25 +323,41 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
   });
 
   /* 신청한 수업: 앞으로 있을 수업은 카드로, 시작일이 지났거나 취소한 것은 접어서 */
+  /* (2026-12-31) 장소 칸에 '플레이온 스튜디오 https://naver.me/…'처럼 지도 주소를 같이 적으면 이름과 지도 링크로 나눠요 */
+  function splitPlace(p){
+    var m=/https?:\/\/[A-Za-z0-9\-._~:\/?#@!$&*+,;=%]+/i.exec(p||''); if(!m) return {name:String(p||''),url:''};
+    var u=m[0].replace(/[.,!?:;]+$/,'');
+    return {name:(p.slice(0,m.index)+' '+p.slice(m.index+u.length)).replace(/\[네이버 ?지도\]/g,' ').replace(/\(\s*\)/g,' ').replace(/\s+/g,' ').replace(/ [.,]$/,'').trim(), url:u};
+  }
+  function mapLabel(u){ return /^https?:\/\/(naver\.me|(m\.)?map\.naver\.com|m\.place\.naver\.com|pcmap\.place\.naver\.com)(\/|$)/i.test(u) ? '네이버지도로 보기' : '지도 보기'; }
+  function mapLink(u,label){ var k=el('a',null,label); k.href=u; k.target='_blank'; k.rel='noopener noreferrer'; k.style.cssText='color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:4px;display:inline-block;padding:4px 0'; return k; }
+  /* 신청자 안내 글 속의 주소도 눌러지게 */
+  function linkText(box,text){
+    var re=/https?:\/\/[A-Za-z0-9\-._~:\/?#@!$&*+,;=%]+/gi, last=0, m; text=String(text||'');
+    while((m=re.exec(text))){ var u=m[0].replace(/[.,!?:;]+$/,''), lb=mapLabel(u); box.appendChild(document.createTextNode(text.slice(last,m.index))); box.appendChild(mapLink(u,lb==='지도 보기'?u:lb)); last=m.index+u.length; }
+    box.appendChild(document.createTextNode(text.slice(last))); return box;
+  }
   /* (2026-12-31) 구글 캘린더에 추가: 수업 이름·시간·장소만 채워요. 출입 비밀번호는 넣지 않아요. 시간을 읽을 수 없으면 버튼이 없어요 */
   function calUrl(a){
     var t=/(\d{1,2}):(\d{2})\s*~\s*(\d{1,2}):(\d{2})/.exec(a.schedule||''), d=String(a.startDate||'').replace(/-/g,'');
     if(!t || !/^\d{8}$/.test(d)) return '';
     function p2(n){ return ('0'+n).slice(-2); }
     var none=!a.place || /^오픈채팅방(으로|에서)? ?안내/.test(a.place);
+    var sp=splitPlace(none?'':a.place);
     var q={action:'TEMPLATE', text:'[REDCREW] '+a.className, dates:d+'T'+p2(t[1])+t[2]+'00/'+d+'T'+p2(t[3])+t[4]+'00', ctz:'Asia/Seoul',
-      details:(none?'장소는 '+brLabel(a.branch)+' '+guideOf(a.branch).name+'에서 안내해요.\n':'')+'신청 확인·취소와 들어오는 방법은 마이페이지에서 볼 수 있어요.\nhttps://redcrew.onrender.com/mypage.html'};
-    if(!none) q.location=a.place;
+      details:(none?'장소는 '+brLabel(a.branch)+' '+guideOf(a.branch).name+'에서 안내해요.\n':'')+(sp.url?'지도: '+sp.url+'\n':'')+'신청 확인·취소와 들어오는 방법은 마이페이지에서 볼 수 있어요.\nhttps://redcrew.onrender.com/mypage.html'};
+    if(sp.name) q.location=sp.name;
     return 'https://calendar.google.com/calendar/render?'+Object.keys(q).map(function(k){ return k+'='+encodeURIComponent(q[k]); }).join('&');
   }
   function appCard(a){
     var c=el('div','appc'), t=el('p','t'); t.appendChild(el('span',null,a.className)); t.appendChild(chip(a.status,a.status==='확정'?'ok':(a.status==='취소'?'warn':''))); c.appendChild(t);
     c.appendChild(el('p',null,[a.startDate,a.schedule].filter(Boolean).join(' · ')||'일정은 문의해 주세요'));
-    var g=guideOf(a.branch), none=!a.place || /^오픈채팅방(으로|에서)? ?안내/.test(a.place), pl=el('p',null,'장소: '+(none?'':a.place));
+    var g=guideOf(a.branch), none=!a.place || /^오픈채팅방(으로|에서)? ?안내/.test(a.place), sp=splitPlace(none?'':a.place), pl=el('p',null,'장소: '+sp.name+(sp.name&&sp.url?' ':''));
+    if(sp.url){ var mk=mapLink(sp.url,mapLabel(sp.url)); mk.setAttribute('aria-label',(sp.name?sp.name+' ':'')+mapLabel(sp.url)+' (새 창)'); pl.appendChild(mk); }
     if(none){ if(g.url){ var k=el('a',null,brLabel(a.branch)+' '+g.name); k.href=g.url; k.target='_blank'; k.rel='noopener noreferrer'; k.style.cssText='color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:4px;display:inline-block;padding:4px 0'; pl.appendChild(k); } else pl.appendChild(document.createTextNode(g.name)); pl.appendChild(document.createTextNode('에서 안내해요')); }
     c.appendChild(pl);
     // (2026-12-31) 확정된 신청자에게만 서버가 보내 줘요
-    if(a.guide){ var gb0=el('div','aguide'); gb0.appendChild(el('b',null,'🔒 신청자 안내')); gb0.appendChild(el('p',null,a.guide)); gb0.appendChild(el('p','muted','신청하신 분만 볼 수 있어요. 다른 분께 알려 주지 마세요.')); c.appendChild(gb0); }
+    if(a.guide){ var gb0=el('div','aguide'); gb0.appendChild(el('b',null,'🔒 신청자 안내')); gb0.appendChild(linkText(el('p'),a.guide)); gb0.appendChild(el('p','muted','신청하신 분만 볼 수 있어요. 다른 분께 알려 주지 마세요.')); c.appendChild(gb0); }
     else if(a.guideFrom){ var gm=a.guideFrom.split('-'); c.appendChild(el('p','muted','🔒 들어오는 방법은 '+(+gm[1])+'월 '+(+gm[2])+'일부터 여기에서 볼 수 있어요.')); }
     c.appendChild(el('p','muted',[brLabel(a.branch),'신청일 '+a.ts.slice(0,10)].filter(Boolean).join(' · ')));
     var bs=el('div','btns'), gb=a.cancel && !none ? guideBtn(a.branch) : null; bs.style.marginTop='0'; if(gb) bs.appendChild(gb);   // 앞으로 있을 수업만 장소 안내 버튼
