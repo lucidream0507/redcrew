@@ -90,6 +90,7 @@ img[src*="logo-redcrew-red"]{filter:brightness(1.7)}   /* 검은 바탕에서 �
 .appc .t{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:0;font-family:var(--title);font-weight:700}
 .appc p{margin:4px 0 0;font-size:15px}
 .appc .btn{margin-top:10px}
+.aguide{border:1px solid var(--point-text);padding:10px 12px;margin:10px 0 0}.aguide b{font-weight:700}.aguide p{white-space:pre-line;overflow-wrap:anywhere}.aguide p:not(.muted){font-size:17px}
 .oldapps{margin-top:12px}
 .oldapps summary{cursor:pointer;padding:8px 0;font-size:15px}
 @media(max-width:480px){.bar .in{padding:8px 12px;gap:6px}.bar img{height:52px;margin:-6px 0}.mini{padding:0 10px}}
@@ -141,6 +142,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
     <!-- (2026-12-22) 가장 자주 보는 '신청한 수업'을 맨 위에 카드로 -->
     <section class="card" aria-labelledby="t_app"><h2 id="t_app">신청한 수업</h2>
       <div class="apps" id="appList"></div>
+      <p class="muted" id="calNote" style="margin:10px 0 0" hidden>캘린더에 추가한 일정은 저절로 바뀌지 않아요. 수업을 취소하거나 시간이 바뀌면 캘린더에서도 직접 고쳐 주세요.</p>
       <div id="appEmpty" hidden><p class="empty">아직 신청한 수업이 없어요. 마음에 드는 한 곡, 같이 춰 볼까요?</p><div class="btns"><a class="btn" href="index.html#recruit">수업 고르러 가기</a></div></div>
       <details class="oldapps" id="appOld" hidden><summary id="appOldT"></summary><div class="apps" id="appOldList"></div></details>
       <p class="muted" style="margin:12px 0 0">수업일 기준 3일 전까지는 차감 없이 취소돼요. 1회권은 원하시면 환불해 드리니 문의로 알려 주세요. 2일 전이 되면 횟수가 자동으로 차감되고, 취소해도 돌려받을 수 없어요. 정원이 찬 수업은 '대기'로 보이고, 자리가 나면 순서대로 '확정'으로 바뀌어요.</p>
@@ -321,14 +323,30 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
   });
 
   /* 신청한 수업: 앞으로 있을 수업은 카드로, 시작일이 지났거나 취소한 것은 접어서 */
+  /* (2026-12-31) 구글 캘린더에 추가: 수업 이름·시간·장소만 채워요. 출입 비밀번호는 넣지 않아요. 시간을 읽을 수 없으면 버튼이 없어요 */
+  function calUrl(a){
+    var t=/(\d{1,2}):(\d{2})\s*~\s*(\d{1,2}):(\d{2})/.exec(a.schedule||''), d=String(a.startDate||'').replace(/-/g,'');
+    if(!t || !/^\d{8}$/.test(d)) return '';
+    function p2(n){ return ('0'+n).slice(-2); }
+    var none=!a.place || /^오픈채팅방(으로|에서)? ?안내/.test(a.place);
+    var q={action:'TEMPLATE', text:'[REDCREW] '+a.className, dates:d+'T'+p2(t[1])+t[2]+'00/'+d+'T'+p2(t[3])+t[4]+'00', ctz:'Asia/Seoul',
+      details:(none?'장소는 '+brLabel(a.branch)+' '+guideOf(a.branch).name+'에서 안내해요.\n':'')+'신청 확인·취소와 들어오는 방법은 마이페이지에서 볼 수 있어요.\nhttps://redcrew.onrender.com/mypage.html'};
+    if(!none) q.location=a.place;
+    return 'https://calendar.google.com/calendar/render?'+Object.keys(q).map(function(k){ return k+'='+encodeURIComponent(q[k]); }).join('&');
+  }
   function appCard(a){
     var c=el('div','appc'), t=el('p','t'); t.appendChild(el('span',null,a.className)); t.appendChild(chip(a.status,a.status==='확정'?'ok':(a.status==='취소'?'warn':''))); c.appendChild(t);
     c.appendChild(el('p',null,[a.startDate,a.schedule].filter(Boolean).join(' · ')||'일정은 문의해 주세요'));
     var g=guideOf(a.branch), none=!a.place || /^오픈채팅방(으로|에서)? ?안내/.test(a.place), pl=el('p',null,'장소: '+(none?'':a.place));
     if(none){ if(g.url){ var k=el('a',null,brLabel(a.branch)+' '+g.name); k.href=g.url; k.target='_blank'; k.rel='noopener noreferrer'; k.style.cssText='color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:4px;display:inline-block;padding:4px 0'; pl.appendChild(k); } else pl.appendChild(document.createTextNode(g.name)); pl.appendChild(document.createTextNode('에서 안내해요')); }
     c.appendChild(pl);
+    // (2026-12-31) 확정된 신청자에게만 서버가 보내 줘요
+    if(a.guide){ var gb0=el('div','aguide'); gb0.appendChild(el('b',null,'🔒 신청자 안내')); gb0.appendChild(el('p',null,a.guide)); gb0.appendChild(el('p','muted','신청하신 분만 볼 수 있어요. 다른 분께 알려 주지 마세요.')); c.appendChild(gb0); }
+    else if(a.guideFrom){ var gm=a.guideFrom.split('-'); c.appendChild(el('p','muted','🔒 들어오는 방법은 '+(+gm[1])+'월 '+(+gm[2])+'일부터 여기에서 볼 수 있어요.')); }
     c.appendChild(el('p','muted',[brLabel(a.branch),'신청일 '+a.ts.slice(0,10)].filter(Boolean).join(' · ')));
     var bs=el('div','btns'), gb=a.cancel && !none ? guideBtn(a.branch) : null; bs.style.marginTop='0'; if(gb) bs.appendChild(gb);   // 앞으로 있을 수업만 장소 안내 버튼
+    var cu=a.cancel && (a.status==='확정'||a.status==='입금확인') ? calUrl(a) : '';
+    if(cu){ var ca=el('a','btn ghost calbtn','구글 캘린더에 추가'); ca.href=cu; ca.target='_blank'; ca.rel='noopener noreferrer'; ca.setAttribute('aria-label',a.className+' 구글 캘린더에 추가 (새 창)'); bs.appendChild(ca); }
     if(a.cancel) bs.appendChild(cancelBtn(a));
     if(bs.firstChild) c.appendChild(bs);
     return c;
@@ -339,7 +357,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
     now.sort(function(x,y){ return (x.startDate||'9')<(y.startDate||'9')?-1:1; });
     var b=$('appList'), o=$('appOldList'); clear(b); clear(o);
     now.forEach(function(a){ b.appendChild(appCard(a)); }); old.forEach(function(a){ o.appendChild(appCard(a)); });
-    $('appEmpty').hidden=now.length>0; $('appOld').hidden=!old.length; $('appOldT').textContent='시작일이 지났거나 취소한 수업 '+old.length+'개 보기';
+    $('appEmpty').hidden=now.length>0; $('calNote').hidden=!b.querySelector('.calbtn'); $('appOld').hidden=!old.length; $('appOldT').textContent='시작일이 지났거나 취소한 수업 '+old.length+'개 보기';
   }
 
   function render(d){
