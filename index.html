@@ -409,17 +409,31 @@ dialog.ask .askbtns .btn{margin:0}
 .rv .reply{background:var(--bg3);border-left:4px solid var(--point);padding:8px 12px;margin-top:10px;font-size:15px}
 .rv .reply b{color:#fff}
 .rv .sample{display:inline-block;background:var(--point);color:#fff;padding:0 10px;font-weight:800;font-size:13px;margin-left:6px}
-.hrevs{margin:48px 0 0;text-align:left}
-.hrevs h2{font-size:18px}
-.hrevs .rvlist{margin:10px 0 6px}
-.hrevs .rv{padding:12px 14px}
-.hrevs .rv .txt{font-size:15px}
-.hrevs .more{text-align:left;margin:0}
+.hrevs{margin:64px 0 0;text-align:center}
+.hrevs h2{margin-bottom:6px;border:0;padding:0}
+.hrevs h2::before{display:none}
+.hrevs .sub{color:var(--muted);margin:0 0 18px;word-break:keep-all;text-wrap:balance}
+.hrevs .more{text-align:center;margin:0}
+/* (2027-01-01) 옆으로 넘기는 후기 카드. 글은 5줄까지 보이고 '전체 보기'를 누르면 글·사진·답글이 모두 나와요 */
+.rvrail{display:flex;gap:16px;align-items:flex-start;overflow-x:auto;scroll-snap-type:x proximity;overscroll-behavior-x:contain;margin:16px 0 0;padding:4px 2px 14px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.rvrail .rv{flex:0 0 min(300px,82%);box-sizing:border-box;scroll-snap-align:start;border-radius:12px;padding:20px 22px 10px}
+.rvrail .stars{color:#ffd84d;font-size:22px;letter-spacing:.04em;margin-bottom:10px}
+.rvrail .src{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:1px 12px;font-size:14px;font-weight:800;color:#ffd84d;margin-bottom:9px}
+.rvrail .meta{margin:0 0 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rvrail .open .meta{white-space:normal}
+.rvrail .txt{font-size:16px;line-height:1.6;min-height:8em}
+.rvrail .clip{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;line-clamp:5;overflow:hidden}
+.rvrail .rv:not(.open) .rvphoto,.rvrail .rv:not(.open) .reply{display:none}
+.rvmore{background:none;border:0;color:#fff;text-decoration:underline;text-underline-offset:3px;font:inherit;font-size:15px;min-height:44px;padding:0;cursor:pointer}
+.rvmore:disabled{visibility:hidden}
+.rvnav{display:flex;gap:8px;justify-content:flex-end;margin:6px 0 24px}
+.rvnav button{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--bg2);color:#fff;font-size:20px;line-height:1;cursor:pointer}
+.rvnav .rvpause{width:auto;padding:0 16px;border-radius:99px;font-size:15px}
+.rvnav button:disabled{opacity:.35;cursor:default}
 .rvform{background:var(--bg2);border:1px solid var(--line);padding:22px;margin-top:12px}
 .rvform .cnt{font-size:14px;color:var(--muted);margin:4px 0 0;text-align:right}
 @media(min-width:720px){
   .rvlist{grid-template-columns:repeat(2,1fr)}
-  .hrevs .rvlist{grid-template-columns:repeat(3,1fr)}
   .rlist{grid-template-columns:repeat(2,1fr)}
   .passes{grid-template-columns:repeat(3,1fr)}
   .regionbtns{grid-template-columns:repeat(4,1fr)}
@@ -524,7 +538,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
     <nav class="gnb" id="gnb" aria-label="주 메뉴">
       <ul>
         <li><a class="gnb-top" href="#about" aria-haspopup="true">소개</a>
-          <ul class="gnb-sub" id="gnb1"><li><a href="#about">소개</a></li><li><a href="#rules">규칙</a></li><li><a href="#first">처음 오시는 회원님들께</a></li><li><a href="#review">수강 후기</a></li></ul></li>
+          <ul class="gnb-sub" id="gnb1"><li><a href="#about">소개</a></li><li><a href="#rules">규칙</a></li><li><a href="#first">처음 오시는 회원님들께</a></li><li><a href="#review">참여 후기</a></li></ul></li>
         <li><a class="gnb-top" href="#recruit" aria-haspopup="true">수업 신청</a>
           <ul class="gnb-sub" id="gnb2"><li><a href="#recruit">모집 중인 클래스</a></li><li><a href="#apply">신청 방법</a></li><li><a href="#classes">지역별 시간표·장소</a></li><li><a href="#pass">수강권 가격</a></li><li><a href="popup.html">팝업클래스 수요조사</a></li></ul></li>
         <li><a class="gnb-top" href="#notice" aria-haspopup="true">커뮤니티</a>
@@ -547,7 +561,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
   <!-- 휴대폰: 대메뉴를 누르면 중메뉴가 펼쳐져요 -->
   <nav class="mwrap" aria-label="바로가기">
     <div class="mgroup"><button type="button" class="big" aria-expanded="false" aria-controls="m1"><span class="kr">소개</span><span class="en" aria-hidden="true">About</span></button>
-      <div class="mlist" id="m1" hidden><a href="#about">소개</a><a href="#rules">규칙</a><a href="#first">처음 오시는 회원님들께</a><a href="#review">수강 후기</a></div></div>
+      <div class="mlist" id="m1" hidden><a href="#about">소개</a><a href="#rules">규칙</a><a href="#first">처음 오시는 회원님들께</a><a href="#review">참여 후기</a></div></div>
     <div class="mgroup"><button type="button" class="big" aria-expanded="false" aria-controls="m2"><span class="kr">수업 신청</span><span class="en" aria-hidden="true">Class</span></button>
       <div class="mlist" id="m2" hidden><a href="#recruit">모집 중인 클래스</a><a href="#apply">신청 방법</a><a href="#classes">지역별 시간표·장소</a><a href="#pass">수강권 가격</a><a href="popup.html">팝업클래스 수요조사</a></div></div>
     <div class="mgroup"><button type="button" class="big" aria-expanded="false" aria-controls="m3"><span class="kr">커뮤니티</span><span class="en" aria-hidden="true">Community</span></button>
@@ -586,8 +600,9 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
       <div class="fact"><b class="wait" id="cntSessions">집계 중</b><span class="lb">진행한 수업</span><small>누적 횟수</small></div>
     </div>
     <div class="hrevs" id="heroRevs" hidden>
-      <h2>수강 후기</h2>
-      <div class="rvlist" id="heroRevList"></div>
+      <h2>회원님들의 참여 후기</h2>
+      <p class="sub">일정에 참여해 주신 회원님들이 직접 남겨 주신 후기예요.</p>
+      <div class="rvrail" id="heroRevList" role="group" aria-label="참여 후기 카드" tabindex="0"></div>
       <p class="more"><a href="#review">후기 더 보기</a></p>
     </div>
   </div>
@@ -832,8 +847,8 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
 <section id="review">
   <div class="wrap">
     <p class="eyebrow">REVIEW</p>
-    <h2>수강 후기</h2>
-    <p>수업에 다녀온 분들이 남긴 후기예요. 후기는 운영자가 확인한 뒤에 이 자리에 올라와요.</p>
+    <h2>참여 후기</h2>
+    <p>일정에 참여한 분들이 남긴 후기예요. 후기는 운영자가 확인한 뒤에 이 자리에 올라와요.</p>
     <!-- (2026-12-22) 이 사이트 후기가 많이 모이면 이 안내는 빼도 돼요 -->
     <div class="popask" style="margin:14px 0 18px">
       <p><b>지금은 당근 커뮤니티에 후기가 더 많이 올라와 있어요.</b><br>먼저 다녀온 회원님들의 생생한 이야기가 궁금하다면 들러 보세요.</p>
@@ -841,7 +856,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
     </div>
     <div class="notice" id="reviewDemo" hidden>시험 화면이에요. 아래 3개는 예시 후기이고, 신청 접수 주소가 연결되면 실제로 승인된 후기만 보여요.</div>
     <p class="note" id="reviewMsg" role="status"></p>
-    <div class="rvlist" id="reviewList"></div>
+    <div class="rvrail" id="reviewList" role="group" aria-label="참여 후기 카드" tabindex="0"></div>
 
     <h3>후기 남기기</h3>
     <!-- (2026-12-22) 후기는 로그인한 회원만 쓸 수 있어요 -->
@@ -1065,7 +1080,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
   var DEMO_REVIEWS = [
     { id:'DEMO_R1', nick:'예시 닉네임 1', branch:'상봉', className:'레트로 입문 클래스 (예시)', stars:5, text:'예시 후기예요. 실제 후기가 아니고, 화면이 어떻게 보이는지 확인하는 용도예요. 실제로는 운영자가 승인한 후기만 이 자리에 보여요.', reply:'예시 답글이에요. 운영자가 단 답글은 이렇게 후기 아래에 보여요.', date:'' },
     { id:'DEMO_R2', nick:'예시 닉네임 2', branch:'일산백석', className:'정규 수업·기타', stars:4, text:'이것도 예시 후기예요. 별점과 지점, 클래스 이름이 함께 보여요.', reply:'', date:'' },
-    { id:'DEMO_R3', nick:'예시 닉네임 3', branch:'상봉', className:'레트로 일요일 오후 클래스 (예시)', stars:5, text:'세 번째 예시 후기예요. 길게 쓴 후기는 첫 화면에서 앞부분만 짧게 보여요. 아래 후기 구역에서는 전체가 보여요.', reply:'', date:'' }
+    { id:'DEMO_R3', nick:'예시 닉네임 3', branch:'상봉', className:'레트로 일요일 오후 클래스 (예시)', stars:5, text:'세 번째 예시 후기예요. 길게 쓴 후기는 다섯 줄까지만 보이고, 전체 보기를 누르면 끝까지 볼 수 있어요. 이 줄은 다섯 줄을 넘기려고 조금 더 길게 적은 예시 문장이에요. 실제 후기는 회원님이 직접 써요.', reply:'', date:'' }
   ];
 
   function $(id){ return document.getElementById(id); }
@@ -1163,39 +1178,101 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
     var s=''; for(var i=1;i<=5;i++) s+= i<=n ? '\u2605' : '\u2606';
     w.textContent=s; return w;
   }
-  function reviewCard(r, short, sample){
+  // 당근 커뮤니티 후기: 글쓴이가 홈페이지에 올려도 된다고 허락한 것만 넣어요. 별점은 없어서 '당근 후기'로 표시해요
+  // 예) {date:'2026-10-01',text:'후기 내용'}
+  // (2027-01-01) 대표가 글쓴이 모두에게 허락받은 13개. 빼 달라고 하면 그 줄만 지워요
+  var KARROT_REVIEWS=[
+    {"date":"2026-12-16","text":"초등학교때 H.O.T오빠들 우상였는데 이렇게 마흔이 넘어 캔디를 완곡 배울수있어 완죤 행복합니다. DK님 반복해주셔서 쉽게 따라갈수있었슴돠 ~오늘 오신 크루님들의 간식 챙겨준 사랑은 잊지 못해요♡♡♡또만나요*^^*♡"},
+    {"date":"2026-10-25","text":"제가 레트로 댄스를 배우는 이유는요.\n리즈(?) 시절 음악에 맞춰 즐겁게 땀 흘리고 싶은 본질에, 이왕이면 그루브까지 타며 더 신나게 즐기고 싶다는 욕심 때문인데요.\n…\n뭐 어때요, 진한 육수처럼 베이직 우리고 또 우려내 보렵니다.\n즐겁게 땀 흘릴 수 있다면 그걸로 충분하니까요 🎶"},
+    {"date":"2026-07-25","text":"다녀오고나니 스트레스 싸~악 풀리고 넘 좋아요~♡♡♡\n상체와 하체가 따로 노는건 제 맘대로 안되는지라 어쩔수가 없었지만 재미있으면 된거 아닌가요~ ㅋㅋㅋ"},
+    {"date":"2026-10-25","text":"집 앞 헬스장은 죽어도 안가면서 버스를 두 번이나 갈아타면서 까지 춤추러 오는 제 자신 발견이요.\n몸이 생각처럼 잘 따라주지 않지만 쉽고 재밌게 이끌어주시느라 고생 많으셨어요!"},
+    {"date":"2026-12-14","text":"좋아하는 음악과 이야기로 웃음꽃이 끊이지 않았던 정말 즐거운 시간이었습니다.😄\n\n평소 취미로 함께했던 레트로 모임이 오늘은 더욱 특별하게 느껴졌네요.\n반가운 분들과 함께 이야기 나누다 보니 시간 가는 줄도 몰랐습니다.\n\n함께해 주신 모든 분들 덕분에 한 해를 기분 좋게 마무리할 수 있을 거 같네요😊\n…\n올 한 해 모두 수고 많으셨고, 앞으로 있을 수업에서도 반갑게 뵙겠습니다!😆"},
+    {"date":"2026-07-25","text":"베이직수업 어느새 네번째.\n\n이제 베이직에서는 익숙해졌다고 생각하는 찰나...\n새로운 걸 또 배웠네요.\n흉부를 올렸다가 내리기.\n\n첨엔 안쓰던 근육을 쓰려니 힘들었는데 하다보니 오히려 굳었던 근육이 조금씩 풀리는 느낌이 들면서 흉부 스트레칭을 한것 같았어요.\n진짜 약간 시원한 느낌이 있었음!\n\n이렇게..또 다음번 베이직 수업을 와야겠다고 다짐해봅니다"},
+    {"date":"2026-12-18","text":"생각보다 어려운 춤이였네요 ㅜ\n…\n역시 춤은 제 속도에 직접 춰봐야...\n\n이춤은 한번 더 춰바야 하는 춤이네요\n\n새로오신분들 포함 다들반가웠습니다~\n…"},
+    {"date":"2026-06-25","text":"연속 3일째 즐겁게 출석중입니다~^^\n뭔지 몰라도 일단 해보는 편이라 신청부터하고봤어요.\n\n못하는데도 잼있었어요\n하지만 잘하면 더 잼있을것같아요~ ㅋㅋ\n\n어제 참석했던 베이직반을 꾸준히 참석해서 기초를 다지면 더 성장할수 있을것같아요~"},
+    {"date":"","text":"🍭 오늘도 행복했던 레드크루 ♡\n\n오늘은 H.O.T.의 캔디 완곡에 도전한 날!\n…\n서로 챙겨주시는 따뜻한 마음 덕분에 시작부터 행복했어요.\n…\n완곡의 위력은 대단했지만 힘든 만큼 더 신나고 재미있었던 오늘!\n…\n좋은 사람들과 함께 좋아하는 것을 즐길 수 있다는 게 얼마나 큰 행복인지 요즘 새삼 느낍니다.\n\n우리 오래오래 건강하게 함께 춤추고 웃어요.\n오늘도 덕분에 행복했습니다."},
+    {"date":"2026-09-25","text":"오늘 여러가지 일정들이 계속 생겼지만 모두 제끼고 여기로 왔어요~\n…\n모임장님~ 오늘 불빛 딱 좋았어요~\n즐겁게 참여하고 갑니다~"},
+    {"date":"2026-12-16","text":"한때는 내가 H.O.T. 토니 부인이라며 살았던 시절이 있었는데... 벌써 30년이 흘렀다고요?! 😂\n\n그런데 신기하게도 30년이 지나도 ABC춤은 몸이 기억하고 있더라고요.\n…\n춤도 좋지만 함께 웃고 나누는 이런 시간이 참 좋네요."},
+    {"date":"2026-12-29","text":"연말이라 하루종일 서서 일하느라 다리, 허리가 아파서 쉬어야하나 고민했는데 하길 잘했어요 ㅋㅋ\n…\n연애의 조건도 배우고 싶은데 또 클래스 열어주시면 좋겠어요 ☺️"},
+    {"date":"2026-12-31","text":"어쩌다보니 올해 비의 노래는 다 참석한것 같아요~ 제목이 연말과 잘 어울리네요 ㅎㅎ\n…\n올해 레댄 모임덕분에 즐겁고 소중한 추억 많이 만들었어요.. 내년도 기대해봅니다"}
+  ];
+  // 작성일을 '오늘 · 3일 전 · 2개월 전'처럼 보여요(한국 날짜 기준)
+  function agoText(d){
+    var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d||''); if(!m) return '';
+    var n=Math.floor((Date.now()+9*36e5)/864e5)-Date.UTC(+m[1],m[2]-1,+m[3])/864e5;
+    return n<=0?'오늘':n<7?n+'일 전':n<30?Math.floor(n/7)+'주 전':n<365?Math.floor(n/30)+'개월 전':Math.floor(n/365)+'년 전';
+  }
+  function reviewCard(r, sample){
     var c=el('article','rv');
-    c.appendChild(starsNode(r.stars));
-    var who=el('p','who',(r.gradeIcon?r.gradeIcon+' ':'')+r.nick); if(r.grade) who.title=r.grade+' 회원'; if(sample) who.appendChild(el('span','sample','예시'));
-    c.appendChild(who);
+    c.appendChild(r.karrot ? el('div','src','당근 후기') : starsNode(r.stars));
+    // (2027-01-01 대표 요청) 후기 카드에는 별칭을 보여 주지 않아요
+    if(sample) c.appendChild(el('p','who','(예시)'));
+    var meta=[], ago=agoText(r.date); if(ago) meta.push(ago); if(r.className) meta.push(r.className); if(r.branch) meta.push({'상봉':'서울동부','다산':'구리다산'}[r.branch]||r.branch); /* (2026-12-11) 화면에는 상봉 대신 서울동부 */
+    var mt=el('p','meta',meta.join(' · ')||'\u00a0'); if(r.date && !r.karrot) mt.title=r.date; c.appendChild(mt);
+    var tx=el('p','txt clip',r.text||''); c.appendChild(tx);
     // (K) 회원 후기 사진(선택). 드라이브 주소만 받아요
-    if(!short && r.photo && /^https:\/\/drive\.google\.com\/thumbnail\?id=[\w-]+&sz=w\d+$/.test(r.photo)){
+    var extra=false;
+    if(r.photo && /^https:\/\/drive\.google\.com\/thumbnail\?id=[\w-]+&sz=w\d+$/.test(r.photo)){
       var im=el('img','rvphoto'); im.alt=''; im.loading='lazy'; im.referrerPolicy='no-referrer'; im.src=r.photo;
-      im.onerror=function(){ im.style.display='none'; }; c.appendChild(im);
+      im.onerror=function(){ im.style.display='none'; }; c.appendChild(im); extra=true;
     }
-    var meta=[]; if(r.branch) meta.push({'상봉':'서울동부','다산':'구리다산'}[r.branch]||r.branch); /* (2026-12-11) 화면에는 상봉 대신 서울동부 */ if(r.className) meta.push(r.className); if(r.date) meta.push(r.date);
-    if(meta.length) c.appendChild(el('p','meta',meta.join(' · ')));
-    var t=r.text||'';
-    if(short && t.length>60) t=t.slice(0,60)+'…';
-    c.appendChild(el('p','txt',t));
-    if(!short && r.reply){
-      var rp=el('div','reply'); rp.appendChild(el('b',null,'REDCREW 답글')); rp.appendChild(el('div',null,r.reply)); c.appendChild(rp);
+    if(r.reply){
+      var rp=el('div','reply'); rp.appendChild(el('b',null,'REDCREW 답글')); rp.appendChild(el('div',null,r.reply)); c.appendChild(rp); extra=true;
     }
+    var more=el('button','rvmore','전체 보기'); more.type='button'; more.disabled=!extra; more.setAttribute('aria-expanded','false'); more.setAttribute('aria-label','후기 전체 보기');
+    more.addEventListener('click',function(){ var on=c.classList.toggle('open'); tx.classList.toggle('clip',!on); more.textContent=on?'접기':'전체 보기'; more.setAttribute('aria-expanded',String(on)); more.setAttribute('aria-label','후기 '+(on?'접기':'전체 보기')); });
+    c.appendChild(more);
+    // 글이 5줄을 넘을 때만 '전체 보기'를 보여요
+    c._fit=function(){ if(!c.classList.contains('open') && tx.clientHeight) more.disabled=!extra && tx.scrollHeight<=tx.clientHeight+2; };
     return c;
   }
-  function renderReviews(list, loadedOk){
-    var box=$('reviewList'); clearNode(box);
-    var hb=$('heroRevList'); clearNode(hb);
-    var msg=$('reviewMsg');
-    $('reviewDemo').hidden=!DEMO;
-    if(!list.length){
-      msg.textContent = loadedOk ? '아직 공개된 후기가 없어요. 첫 후기를 남겨 주세요.' : '후기를 불러오지 못했어요. 잠시 후 새로 고침해 주세요.';
-      $('heroRevs').hidden=true; return;
+  // 옆으로 넘기는 줄 + 이전/다음 단추(카드가 화면보다 많을 때만)
+  function rail(box, list){
+    clearNode(box); list.forEach(function(r){ box.appendChild(reviewCard(r,DEMO)); }); box.scrollLeft=0;
+    var nav=box._nav;
+    if(!nav){
+      nav=box._nav=el('div','rvnav'); nav.hidden=true;
+      [[-1,'\u2039','이전 후기'],[1,'\u203a','다음 후기']].forEach(function(v){
+        var b=el('button',null,v[1]); b.type='button'; b.setAttribute('aria-label',v[2]);
+        b.addEventListener('click',function(){ var c=box.firstElementChild; if(c) box.scrollBy({left:v[0]*Math.max(1,Math.floor(box.clientWidth/(c.offsetWidth+16)))*(c.offsetWidth+16),behavior:window.matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}); });
+        nav.appendChild(b);
+      });
+      box.parentNode.insertBefore(nav,box.nextSibling);
+      // 저절로 넘기기: 1초마다 한 장씩 계속 지나가요(대표 요청). '멈추기'를 누르거나 '전체 보기'를 펼친 동안만 멈추고, 손으로 넘기면 3초 뒤에 이어져요
+      var RM=window.matchMedia('(prefers-reduced-motion:reduce)'), off=false, seen=!('IntersectionObserver' in window), hold=0;
+      var pb=el('button','rvpause','멈추기'); pb.type='button'; pb.setAttribute('aria-label','후기 자동 넘김 멈추기'); pb.hidden=RM.matches; nav.insertBefore(pb,nav.lastChild);
+      pb.addEventListener('click',function(){ off=!off; hold=0; pb.textContent=off?'자동 넘김':'멈추기'; pb.setAttribute('aria-label',off?'후기 자동 넘김 다시 시작':'후기 자동 넘김 멈추기'); });
+      var wait=function(){ hold=Date.now()+3000; };
+      ['pointerdown','touchstart','touchmove','wheel','keydown'].forEach(function(n){ box.addEventListener(n,wait,{passive:true}); });
+      nav.firstChild.addEventListener('click',wait); nav.lastChild.addEventListener('click',wait);
+      if(!seen) new IntersectionObserver(function(e){ seen=e[e.length-1].isIntersecting; },{threshold:0.4}).observe(box);
+      setInterval(function(){
+        if(off || RM.matches || !seen || document.hidden || nav.hidden || Date.now()<hold || box.querySelector('.open')) return;
+        var c=box.firstElementChild; if(!c || !box.clientWidth) return;
+        var step=c.offsetWidth+16, max=box.scrollWidth-box.clientWidth, left=box.scrollLeft;
+        if(left+step>max+2){   // 끝에 닿기 전에 지나간 첫 카드를 맨 뒤로 옮겨서 끊기지 않고 이어져요
+          if(left-step<-2){ box.scrollTo({left:left>=max-2?0:max,behavior:'smooth'}); return; }
+          box.appendChild(c); left=Math.max(0,left-step); box.scrollTo({left:left,behavior:'instant'});
+        }
+        box.scrollTo({left:left+step,behavior:'smooth'});
+      },1000);
+      box._upd=function(){
+        var max=box.scrollWidth-box.clientWidth; nav.hidden=max<=2;
+        nav.firstChild.disabled=box.scrollLeft<=2; nav.lastChild.disabled=box.scrollLeft>=max-2;
+      };
+      var fit=function(){ if(!box.clientWidth) return; Array.prototype.forEach.call(box.children,function(c){ if(c._fit) c._fit(); }); box._upd(); };
+      box._fitAll=fit; box.addEventListener('scroll',box._upd,{passive:true});
+      if('ResizeObserver' in window) new ResizeObserver(fit).observe(box); else window.addEventListener('resize',fit);
     }
-    msg.textContent='';
-    list.forEach(function(r){ box.appendChild(reviewCard(r,false,DEMO)); });
-    list.slice(0,3).forEach(function(r){ hb.appendChild(reviewCard(r,true,DEMO)); });
-    $('heroRevs').hidden=false;
+    box._fitAll();
+  }
+  function renderReviews(list, loadedOk){
+    var box=$('reviewList'), hb=$('heroRevList'), msg=$('reviewMsg');
+    $('reviewDemo').hidden=!DEMO;
+    list=list.concat(KARROT_REVIEWS.map(function(k){ return {karrot:true,date:k.date,text:k.text}; }));
+    $('heroRevs').hidden=!list.length; box.hidden=!list.length;
+    msg.textContent = list.length ? '' : loadedOk ? '아직 공개된 후기가 없어요. 첫 후기를 남겨 주세요.' : '후기를 불러오지 못했어요. 잠시 후 새로 고침해 주세요.';
+    rail(box,list); rail(hb,list.slice(0,20));
   }
 
   /* ---------------- 후기 쓰기 ---------------- */
@@ -1756,6 +1833,8 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
     if(c.deduct===0) row('수강권','이벤트 수업이라 없어도 참여할 수 있어요');
     if(c.closed) row('모집', '마감 · '+(REASON[c.reason]||'모집이 마감됐어요'));   // (F) 남은 자리·정원은 보여 주지 않아요
     else row('모집', '모집 중');
+    // (2027-01-01) 신청 인원은 로그인한 회원에게만 보여요. 정원은 보여 주지 않아요
+    if(!meLoading && me && me.people && getAuth()) row('신청 인원', (me.people[c.id]||0)+'명');
     // (2026-12-11) 팝업클래스: 수요조사 신청자 24시간 우선 예약 중
     if(c.priorityUntil && !c.closed) row('우선 예약', String(c.priorityUntil).slice(5,16).replace('-','/')+'까지 수요조사 신청자만 예약할 수 있어요. 그 뒤에 누구나 신청할 수 있어요.');
     b.appendChild(dl);

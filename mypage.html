@@ -316,7 +316,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
             if(j && j.error==='auth') return {keep:function(){ i.value=''; miss('비밀번호가 맞지 않아요. 다시 한 번 적어 주세요. (아직 탈퇴되지 않았어요)',i); }};
             if(!j||!j.ok) return {title:'탈퇴하지 못했어요', text:(j&&j.message)||'잠시 후 다시 시도해 주세요.'};
             try{ localStorage.removeItem(AUTH_KEY); }catch(e){}
-            if(window.RCNews) RCNews.set(null); $('content').hidden=true; $('needLogin').hidden=false; $('hello').textContent='마이페이지';
+            if(window.RCNews) RCNews.set(null); $('content').hidden=true; $('needLogin').hidden=false; $('logoutBtn').style.display='none'; $('hello').textContent='마이페이지';
             var home=el('a','btn','홈페이지로'); home.href='index.html'; return {title:'그동안 함께해 주셔서 고마워요', text:'탈퇴가 끝났어요. 언제든 다시 놀러 오세요.', links:[home]};
           });
       }});
@@ -446,13 +446,13 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
   function load(){
     if(!MY.APPS_SCRIPT_URL){ say('시험 화면이에요. 아래는 예시 회원 정보이고, 연결하면 로그인한 본인 정보가 보여요.',false); render(DEMO); return; }
     var a=getAuth();
-    if(!a){ $('needLogin').hidden=false; return; }
+    if(!a){ $('needLogin').hidden=false; $('logoutBtn').style.display='none'; return; }
     say('불러오는 중...',false);
     fetch(MY.APPS_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'my_page',token:a.token})})
       .then(function(r){ return r.json(); })
       .then(function(j){
         if(j && j.ok){ say('',false); render(j); return; }
-        if(j && j.error==='login_required'){ try{ localStorage.removeItem(AUTH_KEY); }catch(e){} say('',false); $('needLogin').hidden=false; return; }
+        if(j && j.error==='login_required'){ try{ localStorage.removeItem(AUTH_KEY); }catch(e){} say('',false); $('needLogin').hidden=false; $('logoutBtn').style.display='none'; return; }
         say((j&&j.message)||'불러오지 못했어요. 잠시 후 다시 시도해 주세요.',true);
       })
       .catch(function(){ say('연결에 실패했어요. 잠시 후 다시 시도해 주세요.',true); });
