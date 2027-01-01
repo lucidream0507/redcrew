@@ -415,12 +415,13 @@ dialog.ask .askbtns .btn{margin:0}
 .hrevs .sub{color:var(--muted);margin:0 0 18px;word-break:keep-all;text-wrap:balance}
 .hrevs .more{text-align:center;margin:0}
 /* (2027-01-01) 옆으로 넘기는 후기 카드. 글은 5줄까지 보이고 '전체 보기'를 누르면 글·사진·답글이 모두 나와요 */
-.rvrail{display:flex;gap:16px;align-items:flex-start;overflow-x:auto;scroll-snap-type:x proximity;overscroll-behavior-x:contain;margin:16px 0 0;padding:4px 2px 14px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
-.rvrail .rv{flex:0 0 min(300px,82%);box-sizing:border-box;scroll-snap-align:start;border-radius:12px;padding:20px 22px 10px}
+.rvrail{display:flex;gap:16px;align-items:flex-start;overflow-x:auto;overscroll-behavior-x:contain;margin:16px 0 0;padding:4px 2px 14px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.rvrail .rv{flex:0 0 min(300px,82%);box-sizing:border-box;border-radius:12px;padding:20px 22px 10px}
 .rvrail .stars{color:#ffd84d;font-size:22px;letter-spacing:.04em;margin-bottom:10px}
 .rvrail .src{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:1px 12px;font-size:14px;font-weight:800;color:#ffd84d;margin-bottom:9px}
 .rvrail .meta{margin:0 0 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rvrail .open .meta{white-space:normal}
+.rvrail.nometa .meta{display:none}
 .rvrail .txt{font-size:16px;line-height:1.6;min-height:8em}
 .rvrail .clip{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;line-clamp:5;overflow:hidden}
 .rvrail .rv:not(.open) .rvphoto,.rvrail .rv:not(.open) .reply{display:none}
@@ -1197,18 +1198,13 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
     {"date":"2026-12-31","text":"어쩌다보니 올해 비의 노래는 다 참석한것 같아요~ 제목이 연말과 잘 어울리네요 ㅎㅎ\n…\n올해 레댄 모임덕분에 즐겁고 소중한 추억 많이 만들었어요.. 내년도 기대해봅니다"}
   ];
   // 작성일을 '오늘 · 3일 전 · 2개월 전'처럼 보여요(한국 날짜 기준)
-  function agoText(d){
-    var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d||''); if(!m) return '';
-    var n=Math.floor((Date.now()+9*36e5)/864e5)-Date.UTC(+m[1],m[2]-1,+m[3])/864e5;
-    return n<=0?'오늘':n<7?n+'일 전':n<30?Math.floor(n/7)+'주 전':n<365?Math.floor(n/30)+'개월 전':Math.floor(n/365)+'년 전';
-  }
   function reviewCard(r, sample){
     var c=el('article','rv');
     c.appendChild(r.karrot ? el('div','src','당근 후기') : starsNode(r.stars));
     // (2027-01-01 대표 요청) 후기 카드에는 별칭을 보여 주지 않아요
     if(sample) c.appendChild(el('p','who','(예시)'));
-    var meta=[], ago=agoText(r.date); if(ago) meta.push(ago); if(r.className) meta.push(r.className); if(r.branch) meta.push({'상봉':'서울동부','다산':'구리다산'}[r.branch]||r.branch); /* (2026-12-11) 화면에는 상봉 대신 서울동부 */
-    var mt=el('p','meta',meta.join(' · ')||'\u00a0'); if(r.date && !r.karrot) mt.title=r.date; c.appendChild(mt);
+    var meta=[]; /* (2027-01-01 대표 요청) '몇 개월 전' 같은 시간은 보여 주지 않아요 */ if(r.className) meta.push(r.className); if(r.branch) meta.push({'상봉':'서울동부','다산':'구리다산'}[r.branch]||r.branch); /* (2026-12-11) 화면에는 상봉 대신 서울동부 */
+    var mt=el('p','meta',meta.join(' · ')||'\u00a0'); c.appendChild(mt);
     var tx=el('p','txt clip',r.text||''); c.appendChild(tx);
     // (K) 회원 후기 사진(선택). 드라이브 주소만 받아요
     var extra=false;
@@ -1229,36 +1225,44 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
   // 옆으로 넘기는 줄 + 이전/다음 단추(카드가 화면보다 많을 때만)
   function rail(box, list){
     clearNode(box); list.forEach(function(r){ box.appendChild(reviewCard(r,DEMO)); }); box.scrollLeft=0;
+    box.classList.toggle('nometa',list.every(function(r){ return !r.className && !r.branch; }));   // 적을 내용이 없으면 빈 줄도 없애요
     var nav=box._nav;
     if(!nav){
       nav=box._nav=el('div','rvnav'); nav.hidden=true;
       [[-1,'\u2039','이전 후기'],[1,'\u203a','다음 후기']].forEach(function(v){
         var b=el('button',null,v[1]); b.type='button'; b.setAttribute('aria-label',v[2]);
-        b.addEventListener('click',function(){ var c=box.firstElementChild; if(c) box.scrollBy({left:v[0]*Math.max(1,Math.floor(box.clientWidth/(c.offsetWidth+16)))*(c.offsetWidth+16),behavior:window.matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}); });
+        b.addEventListener('click',function(){ var c=box.firstElementChild; if(!c) return; var w=c.offsetWidth+16, k=Math.max(1,Math.floor(box.clientWidth/w)), to=Math.round(box.scrollLeft/w)+v[0]*k; if(box.scrollWidth-box.clientWidth>(k+1)*w) while(to<0){ var x=box.scrollLeft; box.insertBefore(box.lastElementChild,box.firstElementChild); box.scrollLeft=x+w; to++; } box.scrollTo({left:to*w,behavior:window.matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}); });
         nav.appendChild(b);
       });
       box.parentNode.insertBefore(nav,box.nextSibling);
-      // 저절로 넘기기: 1초마다 한 장씩 계속 지나가요(대표 요청). '멈추기'를 누르거나 '전체 보기'를 펼친 동안만 멈추고, 손으로 넘기면 3초 뒤에 이어져요
-      var RM=window.matchMedia('(prefers-reduced-motion:reduce)'), off=false, seen=!('IntersectionObserver' in window), hold=0;
-      var pb=el('button','rvpause','멈추기'); pb.type='button'; pb.setAttribute('aria-label','후기 자동 넘김 멈추기'); pb.hidden=RM.matches; nav.insertBefore(pb,nav.lastChild);
-      pb.addEventListener('click',function(){ off=!off; hold=0; pb.textContent=off?'자동 넘김':'멈추기'; pb.setAttribute('aria-label',off?'후기 자동 넘김 다시 시작':'후기 자동 넘김 멈추기'); });
-      var wait=function(){ hold=Date.now()+3000; };
-      ['pointerdown','touchstart','touchmove','wheel','keydown'].forEach(function(n){ box.addEventListener(n,wait,{passive:true}); });
+      // 저절로 흐르기(2027-01-01 대표 요청): 한 장씩 끊지 않고 일정한 속도로 계속 흘러요. 빠르기는 SPEED(1초에 움직이는 점 수)만 바꾸면 돼요
+      // '멈추기'를 누르거나 '전체 보기'를 펼친 동안만 멈추고, 손으로 넘기면 3초 뒤에 이어져요
+      var SPEED=45, RM=window.matchMedia('(prefers-reduced-motion:reduce)'), off=false, IO='IntersectionObserver' in window, seen=!IO, hold=0, pos=0, v=0, dir=1, last=0, raf=0;
+      var pb=el('button','rvpause','멈추기'); pb.type='button'; pb.setAttribute('aria-label','후기 흐름 멈추기'); pb.hidden=RM.matches; nav.insertBefore(pb,nav.lastChild);
+      pb.addEventListener('click',function(){ off=!off; hold=0; pb.textContent=off?'다시 흐르게':'멈추기'; pb.setAttribute('aria-label',off?'후기 다시 흐르게 하기':'후기 흐름 멈추기'); });
+      var wait=function(){ hold=Date.now()+3000; v=0; };
+      ['pointerdown','touchstart','touchmove','keydown'].forEach(function(n){ box.addEventListener(n,wait,{passive:true}); });
+      box.addEventListener('wheel',function(e){ if(e.shiftKey || Math.abs(e.deltaX)>Math.abs(e.deltaY)) wait(); },{passive:true});   // 화면을 위아래로 내릴 때는 멈추지 않아요
       nav.firstChild.addEventListener('click',wait); nav.lastChild.addEventListener('click',wait);
-      if(!seen) new IntersectionObserver(function(e){ seen=e[e.length-1].isIntersecting; },{threshold:0.4}).observe(box);
-      setInterval(function(){
-        if(off || RM.matches || !seen || document.hidden || nav.hidden || Date.now()<hold || box.querySelector('.open')) return;
-        var c=box.firstElementChild; if(!c || !box.clientWidth) return;
-        var step=c.offsetWidth+16, max=box.scrollWidth-box.clientWidth, left=box.scrollLeft;
-        if(left+step>max+2){   // 끝에 닿기 전에 지나간 첫 카드를 맨 뒤로 옮겨서 끊기지 않고 이어져요
-          if(left-step<-2){ box.scrollTo({left:left>=max-2?0:max,behavior:'smooth'}); return; }
-          box.appendChild(c); left=Math.max(0,left-step); box.scrollTo({left:left,behavior:'instant'});
-        }
-        box.scrollTo({left:left+step,behavior:'smooth'});
-      },1000);
+      var flow=function(t){
+        raf=seen?requestAnimationFrame(flow):0;
+        var dt=Math.min(50,t-last)/1000; last=t;
+        var c=box.firstElementChild;
+        if(RM.matches || nav.hidden || !c || !box.clientWidth || Date.now()<hold || box.querySelector('.open')){ v=0; return; }
+        v+=((off?0:SPEED)-v)*Math.min(1,dt*4); if(off && v<1){ v=0; return; }   // 출발하고 멈출 때 부드럽게
+        var step=c.offsetWidth+16, max=box.scrollWidth-box.clientWidth, now=box.scrollLeft;
+        if(Math.abs(now-pos)>1.5) pos=now;   // 손으로 옮긴 자리에서 이어가요
+        pos+=v*dt*dir;
+        if(max>step+12){   // 다 지나간 첫 카드를 맨 뒤로 옮겨서 끝없이 이어져요
+          dir=1; if(pos>=step+8){ box.appendChild(c); pos-=step; }
+        } else if(pos>=max){ pos=max; dir=-1; } else if(pos<=0){ pos=0; dir=1; }   // 카드가 몇 장 없으면 천천히 오가요
+        box.scrollLeft=pos;
+      };
+      var go=function(){ if(seen && !raf){ last=performance.now(); raf=requestAnimationFrame(flow); } };
+      if(IO) new IntersectionObserver(function(e){ seen=e[e.length-1].isIntersecting; go(); }).observe(box); else go();
       box._upd=function(){
         var max=box.scrollWidth-box.clientWidth; nav.hidden=max<=2;
-        nav.firstChild.disabled=box.scrollLeft<=2; nav.lastChild.disabled=box.scrollLeft>=max-2;
+        var c=box.firstElementChild, w=c?c.offsetWidth+16:0, loop=w>0 && max>(Math.max(1,Math.floor(box.clientWidth/w))+1)*w; nav.firstChild.disabled=!loop && box.scrollLeft<=2; nav.lastChild.disabled=box.scrollLeft>=max-2;
       };
       var fit=function(){ if(!box.clientWidth) return; Array.prototype.forEach.call(box.children,function(c){ if(c._fit) c._fit(); }); box._upd(); };
       box._fitAll=fit; box.addEventListener('scroll',box._upd,{passive:true});
