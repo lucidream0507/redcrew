@@ -413,7 +413,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
       '사용 기한: '+live.map(function(p){ return p.product+' '+p.remaining+'회 → '+(p.expiry?p.expiry+'까지':'첫 수업일부터 '+(p.months||'?')+'개월'); }).join(' / ');
     $('cDetail').textContent='지금 신청할 수 있는 횟수 '+Math.max(0,cr.available)+'회'+(cr.reserved?' (이미 신청해 둔 수업 '+cr.reserved+'회 제외)':'')+(cr.expiredLeft?' · 기한이 지나 못 쓰는 '+cr.expiredLeft+'회':'');
     // (2026-12-11) 가입 승인 절차 없앰: 횟수가 없으면 입금 안내만
-    if(cr.remaining===0 && !cr.reserved){ $('cUntil').textContent=''; $('cDetail').textContent='수강권을 입금하시면 운영자가 확인 후 횟수를 넣어 드려요. 수강권이 필요 없는 이벤트 수업은 지금도 신청할 수 있어요.'; }
+    if(cr.remaining===0 && !cr.reserved){ $('cUntil').textContent=''; $('cDetail').textContent='수강권을 입금하시면 운영자가 확인 후 횟수를 넣어 드려요.'; }
     // 내 정보
     var mb=$('meBody'); clear(mb);
     [['별칭',d.me.name],['이름(본명)',d.me.realName||'-'],['회원번호',d.me.id],['연락처',d.me.phone],['주 지점',brLabel(d.me.branch)||'-'],['회원 상태',d.me.status==='가입신청'?'이용중':d.me.status],['가입일',d.me.joinDate||'-']]

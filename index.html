@@ -727,7 +727,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
   <div class="wrap">
     <p class="eyebrow">APPLY</p>
     <h2>클래스 신청 방법</h2>
-    <p><b>수업 신청은 로그인한 회원만 할 수 있어요.</b> 수강권 수업은 남은 횟수가 있어야 하고, 수강권이 필요 없는 이벤트 수업은 가입하고 바로 신청할 수 있어요.</p>
+    <p><b>수업 신청은 로그인한 회원만 할 수 있어요.</b> 수강권 횟수가 남아 있어야 신청할 수 있어요.</p>
     <ol class="steps">
       <li class="guest"><a href="join.html">회원가입</a>을 해요.
         <div class="authbox" style="margin:10px 0" id="authOut">
@@ -950,7 +950,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
       <p>연습실을 대관하면 정확한 장소를 서울동부는 <a href="#chat">오픈채팅방</a>, 구리다산·의정부·일산백석은 <a href="#karrot">당근 커뮤니티</a>에서 알려 드려요.</p></details>
     <details><summary>오픈채팅방은 어디에 들어가면 되나요?</summary><p>서울동부 수업은 '커뮤니티' 메뉴의 <a href="#chat">지역별 오픈채팅방</a>에서 들어올 수 있어요. 구리다산·의정부·일산백석 수업은 <a href="#karrot">당근 커뮤니티</a>에서 자세한 장소를 알려 드려요.</p></details>
     <details><summary>수업료는 얼마인가요?</summary><p><span id="faqPrice"></span>자세한 내용은 <a href="#pass">수강권 안내</a>에서 볼 수 있어요.</p></details>
-    <details><summary>어떻게 신청하나요?</summary><p>회원가입 후 수강권을 입금하면 운영자가 확인하고 횟수를 넣어 드려요. 그다음 로그인해서 '모집 중인 클래스'에서 원하는 수업의 '신청'을 누르면 바로 확정돼요. 수강권이 필요 없는 이벤트 수업은 입금 없이 바로 신청할 수 있어요.</p></details>
+    <details><summary>어떻게 신청하나요?</summary><p>회원가입 후 수강권을 입금하면 운영자가 확인하고 횟수를 넣어 드려요. 그다음 로그인해서 '모집 중인 클래스'에서 원하는 수업의 '신청'을 누르면 바로 확정돼요.</p></details>
     <details><summary>무엇을 준비해 가야 하나요?</summary><p>실내용 운동화와 마실 물을 챙겨 오세요. 옷은 춤추기 편한 복장도 좋고, 음악에 맞춰 멋있게 입고 오셔도 좋아요.</p></details>
     <details><summary>수업은 얼마나 하나요?</summary><p>한 타임 55분이고, 한 곡의 1절을 배워요.</p></details>
     <details><summary>혼자 가도 어색하지 않을까요?</summary><p>혼자 오시는 분이 대부분이에요. 편하게 오세요.</p></details>
@@ -1674,7 +1674,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
     if(loaded) renderList();   // 신청/신청취소 버튼을 로그인 상태에 맞춰요
     if(on){
       $('meName').textContent=a.name||'회원';
-      if(me) $('meCredit').textContent = (me.remaining===0 && !me.reserved) ? '아직 수강권 횟수가 없어요. 수강권이 필요 없는 이벤트 수업은 바로 신청할 수 있고, 수강권 수업은 입금이 확인되면 횟수가 들어가요.'   // (2026-12-11) 가입 승인 절차 없앰
+      if(me) $('meCredit').textContent = (me.remaining===0 && !me.reserved) ? '아직 수강권 횟수가 없어요. 수강권 금액을 입금하시면 운영자가 확인 후 횟수를 넣어 드려요.'   // (2026-12-11) 가입 승인 절차 없앰
         : ('유효한 남은 횟수 '+me.remaining+'회'+(me.reserved?', 이미 신청해 둔 수업 '+me.reserved+'회':'')+' → 지금 신청할 수 있는 횟수 '+Math.max(0,me.available)+'회'+(me.soonestExpiry?' (가장 빠른 만료 '+me.soonestExpiry+')':''));
       // (K) 내 등급과 다음 등급까지 남은 조건(등급용 카운트 기준)
       var gb=$('meGrade'); clearNode(gb); gb.hidden=!(me && me.grade);
