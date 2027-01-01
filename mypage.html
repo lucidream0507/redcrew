@@ -91,11 +91,20 @@ img[src*="logo-redcrew-red"]{filter:brightness(1.7)}   /* 검은 바탕에서 �
 .appc p{margin:4px 0 0;font-size:15px}
 .appc .btn{margin-top:10px}
 .aguide{border:1px solid var(--point-text);padding:10px 12px;margin:10px 0 0}.aguide b{font-weight:700}.aguide p{white-space:pre-line;overflow-wrap:anywhere}.aguide p:not(.muted){font-size:17px}
-.oldapps{margin-top:12px}
-.oldapps summary{cursor:pointer;padding:8px 0;font-size:15px}
+.subtabs{display:flex;gap:8px;margin:0 0 14px}
+.subtabs button{flex:1;min-height:48px;padding:4px 8px;border:1px solid var(--line-soft);border-radius:99px;background:transparent;color:var(--muted);font-family:var(--title);font-weight:700;font-size:16px;cursor:pointer}
+.subtabs button[aria-pressed="true"]{border-color:#fff;background:#fff;color:#000}
 @media(max-width:480px){.bar .in{padding:8px 12px;gap:6px}.bar img{height:52px;margin:-6px 0}.mini{padding:0 10px}}
 @media(max-width:560px){.bar .in>a{flex:0 1 auto;min-width:0}.bar .in>div{flex:none;gap:6px !important}.bar img{height:auto !important;width:100%;max-width:128px;margin:0 !important}}   /* (2026-12-27) '알림' 버튼 자리 */
 @media(max-width:360px){.bar img{height:42px;margin:-2px 0}.mini{padding:0 8px;font-size:13px}}
+/* (2027-01-01) 대메뉴 */
+.mytabs{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:0 0 18px;border:1px solid var(--line)}
+.mytabs button{min-height:54px;padding:6px 2px;border:0;border-left:1px solid var(--line-soft);background:var(--bg2);color:#fff;font-family:var(--title);font-weight:700;font-size:17px;line-height:1.3;cursor:pointer}
+.mytabs button:first-child{border-left:0}
+.mytabs button:hover{background:var(--bg3)}
+.mytabs button[aria-selected="true"]{background:var(--point)}
+.mytabs button:focus-visible{outline-offset:-5px}
+@media(max-width:400px){.mytabs button{font-size:15px}}
 /* ===== 글꼴 (2026-12-22): 제목·버튼 = 굵은 고딕(Noto Sans KR), 본문 = 돋움(고운돋움) ===== */
 :root{
   --title:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;
@@ -139,23 +148,30 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
   <p class="notice" id="msg" role="status" hidden></p>
 
   <div id="content" hidden>
-    <!-- (2026-12-22) 가장 자주 보는 '신청한 수업'을 맨 위에 카드로 -->
-    <section class="card" aria-labelledby="t_app"><h2 id="t_app">신청한 수업</h2>
-      <div class="apps" id="appList"></div>
-      <p class="muted" id="calNote" style="margin:10px 0 0" hidden>캘린더에 추가한 일정은 저절로 바뀌지 않아요. 수업을 취소하거나 시간이 바뀌면 캘린더에서도 직접 고쳐 주세요.</p>
-      <div id="appEmpty" hidden><p class="empty">아직 신청한 수업이 없어요. 마음에 드는 한 곡, 같이 춰 볼까요?</p><div class="btns"><a class="btn" href="index.html#recruit">수업 고르러 가기</a></div></div>
-      <details class="oldapps" id="appOld" hidden><summary id="appOldT"></summary><div class="apps" id="appOldList"></div></details>
-      <p class="muted" style="margin:12px 0 0">수업일 기준 3일 전까지는 차감 없이 취소돼요. 1회권은 원하시면 환불해 드리니 문의로 알려 주세요. 2일 전이 되면 횟수가 자동으로 차감되고, 취소해도 돌려받을 수 없어요. 정원이 찬 수업은 '대기'로 보이고, 자리가 나면 순서대로 '확정'으로 바뀌어요.</p>
+    <!-- (2027-01-01) 대메뉴를 누르면 그 메뉴 내용만 보여요. 주소 끝에 #class #pass #grade #me 를 붙이면 그 메뉴가 바로 열려요 -->
+    <div class="mytabs" role="tablist" aria-label="마이페이지 메뉴">
+      <button type="button" role="tab" id="tab_class" aria-controls="pn_class" aria-selected="true">내 수업</button>
+      <button type="button" role="tab" id="tab_pass" aria-controls="pn_pass" aria-selected="false" tabindex="-1">수강권</button>
+      <button type="button" role="tab" id="tab_grade" aria-controls="pn_grade" aria-selected="false" tabindex="-1">등급·후기</button>
+      <button type="button" role="tab" id="tab_me" aria-controls="pn_me" aria-selected="false" tabindex="-1">내 정보</button>
+    </div>
+    <div role="tabpanel" id="pn_class" aria-labelledby="tab_class">
+    <section class="card" aria-label="내 수업">
+      <div class="subtabs" role="group" aria-label="수업 나눠 보기"><button type="button" id="sbSoon" aria-pressed="true">수강예정 <span id="nSoon"></span></button><button type="button" id="sbDone" aria-pressed="false">수강완료 <span id="nDone"></span></button></div>
+      <div id="bxSoon">
+        <div class="apps" id="appList"></div>
+        <p class="muted" id="calNote" style="margin:10px 0 0" hidden>캘린더에 추가한 일정은 저절로 바뀌지 않아요. 수업을 취소하거나 시간이 바뀌면 캘린더에서도 직접 고쳐 주세요.</p>
+        <div id="appEmpty" hidden><p class="empty">예정된 수업이 없어요. 마음에 드는 한 곡, 같이 춰 볼까요?</p><div class="btns"><a class="btn" href="index.html#recruit">수업 고르러 가기</a></div></div>
+        <p class="muted" style="margin:12px 0 0">수업일 기준 3일 전까지는 차감 없이 취소돼요. 1회권은 원하시면 환불해 드리니 문의로 알려 주세요. 2일 전이 되면 횟수가 자동으로 차감되고, 취소해도 돌려받을 수 없어요. 정원이 찬 수업은 '대기'로 보이고, 자리가 나면 순서대로 '확정'으로 바뀌어요.</p>
+      </div>
+      <div id="bxDone" hidden>
+        <div class="apps" id="doneList"></div>
+        <p class="empty" id="doneEmpty" hidden>아직 수강한 수업이 없어요.</p>
+        <p class="muted" style="margin:12px 0 0">참석한 수업과, 2일 전부터 취소해서 횟수가 차감된 수업이 보여요.</p>
+      </div>
     </section>
-
-    <div class="grid">
-      <section class="card" aria-labelledby="t_grade">
-        <h2 id="t_grade">내 등급</h2>
-        <p class="big" id="gName"></p>
-        <p class="muted" id="gBenefit"></p>
-        <div id="gNext"></div>
-        <p class="muted" style="margin:8px 0 0">조건을 모두 채우면 자동으로 올라가요. 후기는 로그인하고 띄어쓰기 빼고 50자 이상 쓴 글이 인정돼요. <a href="index.html#grade">등급 안내</a></p>
-      </section>
+    </div>
+    <div role="tabpanel" id="pn_pass" aria-labelledby="tab_pass" hidden>
       <section class="card" aria-labelledby="t_credit">
         <h2 id="t_credit">남은 횟수 · 사용 기한</h2>
         <p class="big" id="cAvail"></p>
@@ -165,31 +181,26 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
         <p class="muted" id="payLine" style="margin:14px 0 0">수강권 입금 계좌: <b id="payInfo"></b><br>입금자명은 본명으로 해 주세요. <a href="index.html#pass">수강권 가격 보기</a></p>
         <div class="btns"><button type="button" class="btn ghost" id="copyBtn">계좌번호 복사</button></div>
       </section>
-    </div>
-
-    <section class="card" aria-labelledby="t_att"><h2 id="t_att">참석·차감 기록</h2>
-      <p class="muted" id="attSum" style="margin:0 0 6px"></p>
-      <div class="tw"><table><thead><tr><th>수업일</th><th>클래스</th><th>지점</th><th>구분</th><th>차감</th></tr></thead><tbody id="attBody"></tbody></table></div>
-      <p class="empty" id="attEmpty" hidden>아직 기록이 없어요.</p>
-    </section>
-
-    <section class="card" aria-labelledby="t_me">
-      <h2 id="t_me">내 정보</h2>
-      <div class="tw"><table><tbody id="meBody"></tbody></table></div>
-      <p class="muted" style="margin:8px 0 0">정보를 바꾸려면 오픈채팅이나 문의로 알려 주세요.</p>
-      <div class="btns" id="chatBtns"></div>
-      <div class="btns"><button type="button" class="btn ghost" id="leaveBtn">회원탈퇴</button></div>
-    </section>
-
     <section class="card" aria-labelledby="t_pass"><h2 id="t_pass">내 수강권 내역</h2>
       <div class="tw"><table><thead><tr><th>수강권</th><th>입금일</th><th>첫 수업일</th><th>사용 기한</th><th>남은/총</th><th>상태</th></tr></thead><tbody id="passBody"></tbody></table></div>
       <p class="empty" id="passEmpty" hidden>아직 수강권이 없어요. 입금하시면 운영자가 확인 후 넣어 드려요.</p>
       <p class="muted" style="margin:6px 0 0">1회권·4회권 모두 첫 수업에 참여한 날부터 2개월 안에 사용해요. 4회는 이용 횟수이며 신청 인원이 아닙니다. 4회권은 중간 환불이 어렵습니다.</p>
     </section>
-
-
-
-    <div class="grid">
+    <section class="card" aria-labelledby="t_att"><h2 id="t_att">참석·차감 기록</h2>
+      <p class="muted" id="attSum" style="margin:0 0 6px"></p>
+      <div class="tw"><table><thead><tr><th>수업일</th><th>클래스</th><th>지점</th><th>구분</th><th>차감</th></tr></thead><tbody id="attBody"></tbody></table></div>
+      <p class="empty" id="attEmpty" hidden>아직 기록이 없어요.</p>
+    </section>
+    </div>
+    <div role="tabpanel" id="pn_grade" aria-labelledby="tab_grade" hidden>
+      <section class="card" aria-labelledby="t_grade">
+        <h2 id="t_grade">내 등급</h2>
+        <p class="big" id="gName"></p>
+        <p class="muted" id="gBenefit"></p>
+        <div id="gNext"></div>
+        <p class="muted" style="margin:8px 0 0">조건을 모두 채우면 자동으로 올라가요. 후기는 로그인하고 띄어쓰기 빼고 50자 이상 쓴 글이 인정돼요. <a href="index.html#grade">등급 안내</a></p>
+      </section>
+      <div class="grid">
       <section class="card" aria-labelledby="t_rv"><h2 id="t_rv">내 후기</h2>
         <div class="tw"><table><thead><tr><th>날짜</th><th>내용</th><th>공개</th><th>등급 인정</th></tr></thead><tbody id="rvBody"></tbody></table></div>
         <p class="empty" id="rvEmpty" hidden>아직 쓴 후기가 없어요.</p>
@@ -199,6 +210,16 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
         <div class="tw"><table><thead><tr><th>날짜</th><th>내용</th></tr></thead><tbody id="evBody"></tbody></table></div>
         <p class="empty" id="evEmpty" hidden>아직 기록이 없어요.</p>
       </section>
+      </div>
+    </div>
+    <div role="tabpanel" id="pn_me" aria-labelledby="tab_me" hidden>
+    <section class="card" aria-labelledby="t_me">
+      <h2 id="t_me">내 정보</h2>
+      <div class="tw"><table><tbody id="meBody"></tbody></table></div>
+      <p class="muted" style="margin:8px 0 0">정보를 바꾸려면 오픈채팅이나 문의로 알려 주세요.</p>
+      <div class="btns" id="chatBtns"></div>
+      <div class="btns"><button type="button" class="btn ghost" id="leaveBtn">회원탈퇴</button></div>
+    </section>
     </div>
   </div>
 
@@ -322,7 +343,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
       }});
   });
 
-  /* 신청한 수업: 앞으로 있을 수업은 카드로, 시작일이 지났거나 취소한 것은 접어서 */
+  /* 내 수업 카드 */
   /* (2026-12-31) 장소 칸에 '플레이온 스튜디오 https://naver.me/…'처럼 지도 주소를 같이 적으면 이름과 지도 링크로 나눠요 */
   function splitPlace(p){
     var m=/https?:\/\/[A-Za-z0-9\-._~:\/?#@!$&*+,;=%]+/i.exec(p||''); if(!m) return {name:String(p||''),url:''};
@@ -367,14 +388,38 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
     if(bs.firstChild) c.appendChild(bs);
     return c;
   }
-  function renderApps(d){
-    var now=[], old=[];
-    d.applications.forEach(function(a){ (a.status!=='취소' && (a.cancel || !a.startDate || !d.today || a.startDate>=d.today) ? now : old).push(a); });
-    now.sort(function(x,y){ return (x.startDate||'9')<(y.startDate||'9')?-1:1; });
-    var b=$('appList'), o=$('appOldList'); clear(b); clear(o);
-    now.forEach(function(a){ b.appendChild(appCard(a)); }); old.forEach(function(a){ o.appendChild(appCard(a)); });
-    $('appEmpty').hidden=now.length>0; $('calNote').hidden=!b.querySelector('.calbtn'); $('appOld').hidden=!old.length; $('appOldT').textContent='시작일이 지났거나 취소한 수업 '+old.length+'개 보기';
+  /* (2027-01-01 대표 요청) 수강예정 / 수강완료로 나눠요.
+     수강완료 = 참석한 수업 + 2일 전부터 취소해서 차감된 수업 + 날짜가 지난 신청. 3일 전까지 차감 없이 취소한 수업은 보여 주지 않아요 */
+  function doneCard(x){
+    var c=el('div','appc'), t=el('p','t'); t.appendChild(el('span',null,x.className||'수업')); c.appendChild(t);   // (대표 요청) 참석·취소 구분은 따로 적지 않아요
+    c.appendChild(el('p',null,[x.date,x.schedule].filter(Boolean).join(' · ')));
+    c.appendChild(el('p','muted',[brLabel(x.branch),x.delta<0?-x.delta+'회 차감':''].filter(Boolean).join(' · ')));
+    return c;
   }
+  function renderApps(d){
+    var now=[], done=[], key=function(n,dt){ return n+'|'+dt; }, sch={}, att={}, cut={}, at={};
+    d.applications.forEach(function(a){ if(a.schedule) sch[key(a.className,a.startDate)]=a.schedule; });
+    d.attendance.forEach(function(x){
+      var k=key(x.className,x.date);
+      if(x.type==='출석') att[k]=true; else if(x.type==='취소(차감)') cut[k]=true; else return;
+      if(at[k]){ at[k].delta+=x.delta; return; }   // 같은 수업은 한 장으로
+      at[k]={className:x.className,date:x.date,schedule:sch[k],branch:x.branch,delta:x.delta}; done.push(at[k]);
+    });
+    d.applications.forEach(function(a){
+      var k=key(a.className,a.startDate); if(a.status==='취소' || att[k]) return;
+      if(a.cancel || !a.startDate || !d.today || a.startDate>=d.today){ now.push(a); return; }
+      if(a.status==='대기' || cut[k]) return;   // 자리가 나지 않은 대기는 수강한 수업이 아니에요
+      var h=d.attendance.filter(function(x){ return x.type==='신청 차감' && key(x.className,x.date)===k; })[0];
+      done.push({className:a.className,date:a.startDate,schedule:a.schedule,branch:a.branch,delta:h?h.delta:0});
+    });
+    now.sort(function(x,y){ return (x.startDate||'9')<(y.startDate||'9')?-1:1; }); done.sort(function(x,y){ return x.date<y.date?1:-1; });
+    var b=$('appList'), o=$('doneList'); clear(b); clear(o);
+    now.forEach(function(a){ b.appendChild(appCard(a)); }); done.forEach(function(x){ o.appendChild(doneCard(x)); });
+    $('appEmpty').hidden=now.length>0; $('calNote').hidden=!b.querySelector('.calbtn'); $('doneEmpty').hidden=done.length>0;
+    $('nSoon').textContent=now.length; $('nDone').textContent=done.length;
+  }
+  function showDone(on){ $('sbSoon').setAttribute('aria-pressed',String(!on)); $('sbDone').setAttribute('aria-pressed',String(on)); $('bxSoon').hidden=on; $('bxDone').hidden=!on; }
+  $('sbSoon').addEventListener('click',function(){ showDone(false); }); $('sbDone').addEventListener('click',function(){ showDone(true); });
 
   function render(d){
     left=d.credit.remaining;
@@ -426,7 +471,7 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
     renderApps(d);
     var nAtt=d.attendance.filter(function(x){ return x.type==='출석'; });
     $('attSum').textContent = nAtt.length ? ('지금까지 '+nAtt.length+'번 참석했어요. 최근 참석 '+nAtt[0].date+(nAtt[0].className?' · '+nAtt[0].className:'')) : '';
-    fill('attBody','attEmpty',d.attendance,function(x){ return [x.date,x.className||'-',brLabel(x.branch)||'-',x.type,x.delta?x.delta+'회':'0']; });
+    fill('attBody','attEmpty',d.attendance.filter(function(x){ return x.type!=='취소(환불)'; }),function(x){ return [x.date,x.className||'-',brLabel(x.branch)||'-',x.type,x.delta?x.delta+'회':'0']; });
     fill('rvBody','rvEmpty',d.reviews,function(r){ return [r.date,(r.text.length>40?r.text.slice(0,40)+'…':r.text),r.state,chip(r.recog,r.recog==='인정'?'ok':'')]; });
     var ev=[]; d.events.forEach(function(e){ ev.push({date:e.date,t:'🎉 행사 참여: '+e.name}); }); g.history.forEach(function(h){ ev.push({date:h.date,t:'등급 '+h.from+' → '+h.to}); });
     ev.sort(function(a,b){ return a.date<b.date?1:-1; });
@@ -462,6 +507,18 @@ th,dt,.rinfo dt,.contact dt,.done dt,.box dt,.leave label{font-family:var(--titl
     if(a && MY.APPS_SCRIPT_URL) fetch(MY.APPS_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'logout',token:a.token})}).catch(function(){});
     location.href='index.html';
   });
+  /* (2027-01-01) 대메뉴: 누른 메뉴만 보여 줘요 */
+  var TABS=['class','pass','grade','me'];
+  function openTab(k,focus){
+    if(TABS.indexOf(k)<0) k='class';
+    TABS.forEach(function(t){ var on=t===k, b=$('tab_'+t); b.setAttribute('aria-selected',String(on)); b.tabIndex=on?0:-1; $('pn_'+t).hidden=!on; if(on&&focus) b.focus(); });
+  }
+  TABS.forEach(function(t,n){
+    $('tab_'+t).addEventListener('click',function(){ openTab(t); try{ history.replaceState(null,'','#'+t); }catch(e){} });
+    $('tab_'+t).addEventListener('keydown',function(ev){ var m={ArrowRight:1,ArrowLeft:-1}[ev.key]; if(!m) return; ev.preventDefault(); openTab(TABS[(n+m+4)%4],true); });
+  });
+  window.addEventListener('hashchange',function(){ openTab(location.hash.slice(1)); });
+  openTab(location.hash.slice(1));
   load();
 })();
 </script>
